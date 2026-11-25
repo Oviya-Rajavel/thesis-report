@@ -2,6 +2,32 @@
 \documentclass[report.tex]{subfiles}
 \begin{document}
     \chapter{State of the Art}
+    For Engagement estimation multiple methods have been found from the conducted literature survey. The engagment estimation models can be broadly classified into: dynamic Bayesian network-based, traditional and deep machine learning based and transformer-based. In this section the dififernt engament estimation models will be dicussed along with their drawbacks and limitations.
+
+    \section{Related Work}
+
+    \subsection{Dynamic Bayesian network based models}
+    As discussed in the R\&D project \cite{rndProject}, the authors of \cite{ritschel2017adapting} considered the user's head and body poses as features and employed a Dynamic Bayesian Network model for engament estimation. In this study, the robot was narrating ``Alice's Adventures in Wonderland'' story to the users and the users's engagment was estimated. 
+    % The authors use engagement as a reward signal to update the robot's personality with the aim of maintaining the user's engagement.
+    Similarly, the authors of  \cite{feng2017engagement} also use dynamic Bayesian network to model engagment for the use case of giving therapy to children with autism spectrum disorder (ASD). The features considered for engagment estimation includes the face orientation of the child, acoustical and interpersonal distance between the robot and the child.
+
+    \subsection{Traditional and deep machine learning based models}
+
+    In the previously done R\&D project \cite{rndProject}, multiple traditional machine models and their features for engament were compared. The Support vector machine (SVM) and Random forest (RF) was selected to model engagment with the following features: head and body pose, facial expressions, and eye gaze direction. These features where manually extracted and given to the model. The best performance was achived on the SEMPI dataset, a F1-score 0f 0.61 with the RF classifier.
+
+    In \cite{hadfield2019deep} Long Short-Term Memory (LSTM) was used to estimate the engagment of children with ASD in their therapy sessions. The aurtors used multi model inputs, including degree of collaboration demonstrated during the task, body posture and eye gaze direction.
+
+
+    \subsection{Transformer based models}
+    In \cite{tran2025student}, Video Swin transformer along with a custom frequency-weighted mapping function was used to estimate students engagment from classroom videos. From the videos, the sstudent faces were detected using the RetinaFace model and tracked across consecutive video frames using DeepSORT-Realtime. The extracted facial regions were then organized into temporal sequences of 15 consecutive frames and were fed to the swin transformer to recognize seven emotion categories: surprise, excited, angry, happy, sad, calm, and bored. Subsequently the mapping function was used to convert the emotion clases into four engaement classes (strong, high, medium and low). Each emotion was assigned a base impact weight according to its corresponding engagement category. This weight was multiplied by the frequency of occurrence of that emotion within a time window for each student. The weighted impacts were then aggregated and normalized for each engagement category, and the category with the highest resulting score was selected as the estimated engagement level.
+
+    The authors of \cite{alarefah2025transformer} introduce a hybrid architecture that integrates a Vision Transformer (ViT) with Long Short-Term Memory (LSTM) networks under a few-shot learning (FSL) framework for engagement estimation. In their approach, the TransFace ViT model is utilized for spatial feature extraction, while the LSTM component models temporal dependencies across video frames. The incorporation of few-shot learning allows the model to generalize effectively under limited labeled data conditions.
+
+
+
+
+
+
 
     \section{Background}
     \subsection{t-SNE}

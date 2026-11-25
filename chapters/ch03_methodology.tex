@@ -14,6 +14,9 @@
 
     \section{Setup}
 
+    \section{LoRA (Low-rank adaptation) }
+    LoRA \cite{huan2025fine} is PEFT finetuning method, which feezes the weights of the pretrainined model and injects a trainable rank matix in the transfomrmer layers to finetune the model, without having to train large number of parameters and also mitigate catostropic forgetting. 
+
     \section{Adapters}
 
     In this project we are using AdaptFormer \cite{chen2022adaptformer}, as one of the PEFT finetuning methods. In their work, Chen et al. propose an adapter architecture specifically designed for Vision Transformers (ViTs), targeting both image and video recognition tasks.The proposed approach is evaluated using ViT-Base models, with the image-based model pretrained on ImageNet-21K and the video-based model pretrained using VideoMAE.
