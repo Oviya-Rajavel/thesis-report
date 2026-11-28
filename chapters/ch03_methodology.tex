@@ -15,7 +15,46 @@
     % \section{Setup}
 
     \section{Proposed Method}
-    The basic idea of this project is to 
+    In the R\&D project [16], head and body pose, facial expressions, and eye gaze direction were utilized to estimate engagement. Using the manually engineered features,the best performance achieved was an F1-score of 0.61 on the SEMPI dataset with a random forest classifier. Building upon these results, this work aims to move beyond manual feature selection. Instead of predefining handcrafted features, we propose to employ Transformer-based models, specifically Vision Transformers (ViTs), to automatically learn and extract discriminative visual representations.
+    One of the primary limitations identified in the previous R\&D project was the absence of sufficient temporal information in the selected features. For example, certain videos labeled as disengaged contained individual frames in which the participant appeared engaged (e.g., sitting upright, looking at the camera, maintaining a neutral facial expression). However, when considering the full temporal and spatial context of the video, the disengagement label became justifiable. This suggests that frame-level handcrafted features may confuse the model when spatial context is not adequately represented. Therefore, this project proposes incorporating Video Transformers to better capture the spatial and temporal relationships within frames and evaluate whether this leads to improved engagement estimation performance.
+
+    Based on the conducted literature review, four Vision Transformer architectures are selected: Cross-Covariance Image Transformer (XCiT), Swin Transformer, Shuffle Transformer, and Swin V2 Transformer. Additionally, three Video Transformer architectures are selected: Video Swin Transformer, MViTv2-L, and ViViT. These architectures employ different attention mechanisms and feature representation strategies, enabling a comparative investigation of their suitability for engagement estimation.
+
+    The proposed methodology begins with the preparation of the three selected engagement datasets: DAiSEE, EngageNet, and SEMPI. Since these datasets differ in their engagement annotation schemes, their labels are binarized into two common classes, engaged and disengaged, to establish a consistent classification framework and facilitate cross-dataset evaluation. Subsequently, the datasets are partitioned into training, validation, and test sets using a subject-independent splitting strategy while approximately preserving their original class distributions. The resulting subsets are then preprocessed according to the input requirements of the respective transformer architectures.
+
+    To investigate the generalization capability of the models three experimental configurations: single-dataset model, dual-dataset model and combined-dataset model (Further details about the configuration are discussed in the sections bellow). For each selected transformer architecture, a linear probing baseline is established by freezing the pretrained backbone and training only the classification layer.Subsequently, two Parameter-Efficient Fine-Tuning (PEFT) techniques, namely Low-Rank Adaptation (LoRA) and adapters, are employed to adapt the pretrained models to the engagement estimation task. Figure~\ref{fig:lora} shows the overview of the methodology.
+
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\textwidth]{images/methodology1.pdf}
+        \caption{Overview of the proposed methodological framework for transformer-based engagement estimation}
+        \label{fig:methodology}
+    \end{figure}
+
+    The subsequent sections provide a detailed description of the dataset preparation procedures, training configurations, parameter-efficient fine-tuning techniques and setup of the models.
+
+
+
+    % \begin{itemize}
+    %     \item \textbf{Single-dataset training:} Models are trained 
+    %     on one dataset and evaluated independently on the test 
+    %     sets of all three datasets.
+
+    %     \item \textbf{Dual-dataset training:} Models are trained 
+    %     on a combination of two datasets and evaluated independently 
+    %     on the test sets of all three datasets.
+
+    %     \item \textbf{Multi-dataset training:} Models are trained 
+    %     on a combination of all three datasets and evaluated 
+    %     independently on their respective test sets.
+    % \end{itemize}
+
+
+
+
+    % The 4 selected vision transformers include: Cross-Covariance Image Transformers (XCiT), Swin Transformer, Shuffle Transformer, Swin V2 TRansformer. And the selected video transformers include: Video Swin Transformer, MViTv2-L and ViViT. The first step involves binarization of the lables of the selected datasets. As cross dataset validation is planned to further understand the models generaliabilty.Then the datasets are splited with  subject-independent splitting and preprocessed based on the model used. For cross dataset validation, three types of models are selected (trained on one tested on three, then trained on two and tested on three and finally trained on all three and tested on all three). 
+    %  The selected PEFT methods: LoRa and Adapters along with the baseline models are trained and compared against each other. IN the section bellow there is are more detailed description of the datasetpreparation, peft methods and model setup explained.    
 
     \section{Dataset Preparation}
 
@@ -49,7 +88,7 @@
 
     \subsection{Dataset Splitting}
 
-    The datasets are partitioned into three subsets: a training set, a validation set, and a test set, with target proportions of 60\%, 20\%, and 20\%, respectively. To ensure a reliable  evaluation of the engagement estimation models, a subject-independent splitting approach is implemented. All samples belonging to a particular subject are assigned exclusively to one subset. This prevents subject-level data leakage between the subsets and ensures that the model is evaluated on previously unseen subjects only, thereby reducing the influence of learned subject-specific characteristics, such as facial appearance and individual behavioral patterns.
+    The datasets are partitioned into three subsets: a training set, a validation set, and a test set. To ensure a reliable  evaluation of the engagement estimation models, a subject-independent splitting approach is implemented. All samples belonging to a particular subject are assigned exclusively to one subset. This prevents subject-level data leakage between the subsets and ensures that the model is evaluated on previously unseen subjects only, thereby reducing the influence of learned subject-specific characteristics, such as facial appearance and individual behavioral patterns.
 
     Considering the class imbalance present in the datasets, a greedy subject-level splitting algorithm is employed to approximately preserve the original class distribution across the resulting subsets. 
 
@@ -58,16 +97,89 @@
 
     A subject is assigned to the validation set if its inclusion reduces the overall deviation from the target sample counts. Otherwise, the subject is assigned to the training set. This process is repeated until all subjects have been assigned to a subset. The algorithm therefore aims to approximate the desired splitting ratio while preserving the original class distribution and maintaining subject independence.
     
-    % To achive this first the number of each engagned and disengaged samples per subject is counted and based on the validation split,  the number of how samples of each class  that should ideally be in the validation dataset is calcualted. Then subjects are sorted based on the number of samples and the subjects with the lowest sample are alloted first, so finer adjustments could be made when trying to reach the validation target.For each subject, the algorithm calculates the deviation between the current and target class distributions in the validation set. The deviation is defined as the sum of the absolute differences between the current and target sample counts for both engagement classes.
+   
+
+    The partitioning into training, validation, and test sets is performed in two stages using the greedy subject-level splitting algorithm. In the first stage, approximately 20\% of the dataset is allocated to the test set, while the remaining 80\% is retained for training and validation. In the second stage, the remaining data is further partitioned using an 80:20 splitting ratio. This results in a target distribution of 64\% for training, 16\% for validation, and 20\% for testing relative to the original dataset.
+
+    Since subjects contribute varying numbers of samples and cannot be distributed across multiple subsets, achieving the exact target splitting ratios is not always feasible, hence , the algorithm approximates the intended ratios. The resulting sample-level splitting  are presented in Table~\ref{tab:dataset_splits}.
+
+    \begin{table}[H]
+        \centering
+        \caption{Sample-level distribution of the training, 
+        validation, and test sets for each dataset.}
+        \label{tab:dataset_splits}
+        \begin{tabular}{|c|c|c|c|}
+        \hline
+        \textbf{Dataset}   & \textbf{Train Split (\%)} & \textbf{Validation Split  (\%)} & \textbf{Test Split  (\%)} \\ \hline
+        \textbf{EngageNet} & 63.44                     & 16.5                            & 20.07                     \\ \hline
+        \textbf{DaiSEE}    & 63.82                     & 15.75                           & 20.43                     \\ \hline
+        \textbf{SEMPI}     & 63.94                     & 16.32                           & 19.73                     \\ \hline
+        \end{tabular}
+    \end{table}
+
+     % To achive this first the number of each engagned and disengaged samples per subject is counted and based on the validation split,  the number of how samples of each class  that should ideally be in the validation dataset is calcualted. Then subjects are sorted based on the number of samples and the subjects with the lowest sample are alloted first, so finer adjustments could be made when trying to reach the validation target.For each subject, the algorithm calculates the deviation between the current and target class distributions in the validation set. The deviation is defined as the sum of the absolute differences between the current and target sample counts for both engagement classes.
 
     % A subject is assigned to the validation set if its inclusion reduces the overall deviation from the target sample counts. Otherwise, the subject is assigned to the training set. This process is repeated until all subjects have been assigned to a subset. This approach aims to preserve the original class distribution while maintaining subject independence across the subsets and also approximate the best to reach the split value.
+    
+    \section{Training Configurations}
+ 
+   Given the number of selected transformer architectures, comprising four Vision Transformers (ViTs) and three Video Transformers (VTs), and the availability of three engagement datasets, evaluating all possible dataset combinations would require substantial computational resources and training time. Therefore, considering the time constraints of this work, three representative training configurations are selected:
 
-    The partitioning of the datasets into training, validation, and test sets is performed in two stages using the greedy subject-level splitting algorithm. In the first stage, the dataset is divided into two subsets, separating the test set from the remaining data. In the second stage, the remaining data is further partitioned into training and validation sets using the same algorithm with an adjusted splitting ratio.
+   \begin{itemize}
+        \item \textbf{Single-dataset model:} Trained and validated on the EngageNet dataset and tested on all three dataset's test sets.
+
+        \item \textbf{Dual-dataset model:} Trained and validated on a combination of the EngageNet and DAiSEE datasets and tested on all three dataset's test sets.
+
+        \item \textbf{Combined-dataset model:} Trained and validated on a combination of all three datasets and tested on all three dataset's test sets.
+    \end{itemize}
+
+
+    EngageNet is selected for training and validation in the single-dataset configuration due to its relatively large number of subjects and high-quality visual data. With 127 subjects, EngageNet contains the largest number of subjects among the three selected datasets. Furthermore, EngageNet reports a Cohen's Kappa of $\geq 0.73$, compared to $\geq 0.5$ reported for DAiSEE, indicating a higher level of inter-annotator agreement and greater consistency in the engagement annotations. For these reason EngageNet dataset was selected to train the Single-dataset model configuration.
+
+    The selection of datasets for the dual-dataset configuration is motivated by the differences in the type of engagement represented in the selected datasets.While EngageNet and SEMPI provide annotations associated with behavioral engagement, DAiSEE provides annotations associated with affective engagement. Therefore, EngageNet and DAiSEE are combined in the dual-dataset configuration to investigate whether incorporating complementary dimensions of engagement during training enables the models to learn more diverse and generalizable representations.
+
+    Finally, in the combined-dataset configuration, all three datasets are utilized for training and validation. This configuration is designed to investigate whether increasing the quantity and diversity of the training data leads to improved engagement estimation performance.
+
+    The single-dataset configuration establishes a reference for assessing the generalization capability of models trained on a single data source. The dual-dataset configuration investigates whether incorporating both behavioral and affective engagement annotations improves generalization. Finally, the combined-dataset configuration assesses the benefits of utilizing all available datasets during training. 
     
     
+    
+    % Together, these configurations provide insights into the relationship between training data diversity, classification performance, and cross-dataset generalization.
 
 
-    \section{LoRA (Low-rank adaptation) }
+
+
+
+    % Since 4 Vit models, 3 Vts models and three datasets are used in this project, due to time constraint instead of doing all the possible configurations, three configurations were selected:
+
+    % \begin{itemize}
+    %     \item Single-dataset model: Trained and validated on EngageNet dataset and tested on all three datasets 
+    %     \item Dual-dataset model : Trained and validated on EngageNet and DaiSEE dataset and tested on all three datasets
+    %     \item Combined-dataset model: Trained and validated on all three datasets and tested on all three datasets
+    % \end{itemize} 
+    % The EngageNet dataset contains 127 subjects and is largest dataset of the selected datasets with high quality images. It also reports Cohen’s Kappa $\ge$ 0.73, which was higher than the DAiSEE's datasets Cohen’s Kappa $\ge$ 0.5, showing a better higher annotation reliability and stornger consistency in the labeling. So this dataset was chosen to be the one used in the Single-dataset model for training and validation. Since both the SEMPI dataset and EngageNet dataset have behavioural engagment labels and the DAiSEE dataset have affective engagment laebels in the second model, EngageNet and DaiSEE datasets were combined together and tested on the three dataswts to see if the model capabalilites increase and finally the thrrd model, is trained on all three datasets and tested on all three datasets, Ideally should be the best performing model as it is introduced on all three datasets.
+
+    % By comparing these three cofigurations we could understand the gernaisabilty of the models better. The first model trained on on ENgagNEt how it generalise on the other two datasets, in the second model combining both behavioural and affective engament to see if the models generalization performance inscreases or not and finally the third configuration which has been trained on all three datasets.
+
+
+
+    \section{Parameter-Efficient Fine-Tuning Methods}
+
+    This section describes the two selected Parameter-Efficient Fine-Tuning (PEFT) methods employed to adapt the pretrained transformer models to the engagement estimation task:
+
+    \begin{itemize}
+        \item Low-Rank Adaptation (LoRA)
+        \item Adapters
+    \end{itemize}
+
+    Both methods enable task-specific adaptation while keeping the pretrained backbone parameters frozen, thereby reducing the number of trainable parameters compared to full fine-tuning. However, they differ in their mechanisms for introducing trainable parameters into the pretrained architecture, which are discussed in the following subsections.
+
+
+    % In this section, the workings of the two selected Parameter efficient finetuning methods are disscussed:
+    % 1. LoRA
+    % 2. Adapters
+
+    \subsection{LoRA (Low-rank adaptation)}
     Low-Rank Adaptation (LoRA) \cite{hu2021lora} is PEFT finetuning method, that freezes the weights of the pretrained model and injects a trainable low-rank matrices in the transfomrmer layers to finetune the model. This approach enables the adaptation of pretrained models to downstream tasks without updating a large number of parameters, thereby mitigating catastrophic forgetting.
 
     In LoRA, instead of updating the entire pretrained weight matrix $W_0 \in \mathbb{R}^{d \times k}$, the weight update  $\Delta W$ is parameterized as the product of two trainable low-rank matrices, $A$ and $B$, such that
@@ -131,18 +243,18 @@
 
     
 
-    \section{Adapters}
+    \subsection{Adapters}
 
     In this project we are using AdaptFormer \cite{chen2022adaptformer}, as one of the PEFT finetuning methods. In their work, Chen et al. propose an adapter architecture specifically designed for Vision Transformers (ViTs), targeting both image and video recognition tasks.The proposed approach is evaluated using ViT-Base models, with the image-based model pretrained on ImageNet-21K and the video-based model pretrained using VideoMAE.
 
     According to the experimental results presented in the paper, AdaptFormer, through its proposed AdaptMLP modules, improves the transferability of Vision Transformers compared to full fine-tuning and prompt tuning, while requiring only approximately 2\% of the total model parameters to be trained \cite{chen2022adaptformer}. By restricting fine-tuning to a small number of additional parameters, the method also helps mitigate catastrophic forgetting.
 
-    \subsection{Structure}
+    \subsubsection{Structure}
     Each Transformer encoder block primarily consists of two sublayers: a Multi-Head Self-Attention (MHSA) layer and a Multi-Layer Perceptron (MLP) layer. AdaptFormer introduces an additional lightweight adaptation branch alongside the original MLP, forming a modified MLP structure referred to as AdaptMLP.The AdaptMLP consists of two parallel branches. The first branch retains the original MLP structure, preserving the pretrained representations, while the second branch introduces a lightweight adapter module with a bottleneck architecture and a nonlinear activation function.
 
     \begin{figure}[htbp]
         \centering
-        \includegraphics[width=0.8\textwidth]{images/adaptMLP.pdf}
+        \includegraphics[width=0.5\textwidth]{images/adaptMLP.pdf}
         \caption{Architecture of the AdaptMLP module.}
         \label{fig:adapmlp}
     \end{figure}
