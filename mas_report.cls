@@ -71,6 +71,7 @@
 
 
 \usepackage{svg}
+\usepackage{float}
 
 \onehalfspacing
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

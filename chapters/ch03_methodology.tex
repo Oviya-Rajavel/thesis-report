@@ -12,10 +12,124 @@
         \item Included warmup steps for inital phase to overcome LR from shooting up the begining
     \end{itemize}
 
-    \section{Setup}
+    % \section{Setup}
+
+    \section{Proposed Method}
+    The basic idea of this project is to 
+
+    \section{Dataset Preparation}
+
+    \subsection{Binarization of the datasets}
+    In this project 3 datasets are used for engagment estimation namely: DAiSEE \cite{gupta2016daisee}, EngageNet \cite{singh2023have} and SEMPI \cite{siniukov2024sempi}. The Engagnet dataset and the DAiSEE dataset have mutliclass classification and SEMPI dataset has engagment scores labels. These differences in annotation schemes pose a challenge when performing cross-dataset validation. 
+    
+    
+    Furthermore, the datasets differ in their annotation methodologies and reported inter-annotator agreement scores. The DAiSEE dataset employs crowdsourcing for annotating the lables whereas the EngageNet dataset utilizes 3 annotators and the SEMPI dataset uses questionnaire to label the ground truth. EngageNet dataset reports Cohen’s Kappa $\ge$ 0.73 whereas DaiSEE reports a $\ge$ 0.5 and SEMPI reports a Krippendorff’s Alpha $\ge$ 0.688. These agreement scores are not directly comparable due to differences in the statistical measures and annotation protocols employed, they highlight the heterogeneity of the annotation processes. Consequently, a direct correspondence between the engagement levels of different datasets cannot be assumed. For instance, the ``Engaged'' category in EngageNet may not necessarily represent the same degree of engagement as the corresponding engagement level in DAiSEE.
+
+    To facilitate cross-dataset validation, the engagement labels of all three datasets are transformed into a unified binary classification scheme consisting of two classes: \texttt{engaged} and \texttt{disengaged}. This transformation establishes a common label space, enabling models trained on one dataset to be evaluated on another without requiring dataset-specific output layers or direct correspondence between different engagement intensity levels. For the DAiSEE dataset, the labels ``Very Low'' and ``Low'' engagement are categorized as \texttt{disengaged}, whereas the labels ``High'' and ``Very High'' engagement are categorized as \texttt{engaged}. Similarly, for the EngageNet dataset, the labels ``Engaged'' and ``Highly Engaged'' are categorized as \texttt{engaged}, whereas the labels ``Not Engaged'' and ``Barely Engaged'' are categorized as \texttt{disengaged}. In the SEMPI dataset, engagement is annotated on a continuous scale ranging from $-1$ to $1$, with higher values indicating higher levels of engagement. A threshold of $0$ is selected as the decision boundary. Engagement scores greater than $0$ are categorized as \texttt{engaged}, whereas scores less than or equal to $0$ are categorized as \texttt{disengaged}.
+
+    However, binarization of labels results in a loss of information regarding the intensity of engagement. By merging different engagement levels into two classes, subtle variations in engagement are no longer captured. Also there is a chance for the labels close to the decision boundary may exhibit similar behavioral characteristics despite being assigned to different classes. This may introduce label ambiguity, making it more challenging for the model to distinguish between the two classes and potentially affecting its classification performance.
+
+    Despite the drawbacks of binarisation of the datasets, it is adopted to overcome the challenges for cross-dataset validation. It provides a consistent framework for model training, evaluation, and comparison across datasets. It also simplifies the interpretation and comparison of evaluation metrics of different datasets together.
+
+    Another motivation for binarization is the limited availability of annotated engagement data. The collection and annotation of such datasets are time-consuming and labor-intensive. Moreover, as data collection involves human participants, ethical and data protection requirements, such as obtaining informed consent and ensuring secure storage of personal data, must be satisfied. These requirements further increase the complexity of large-scale data collection. As discussed in Section \textbf{\textcolor{orange}{LINK related work DATASET explanation}}, the datasets also exhibit class imbalance, with certain engagement categories being underrepresented. Combining  adjacent engagement categories increases the number of training samples available within each resulting binary class, thereby reducing class-level data sparsity. However, this does not necessarily eliminate class imbalance.
+
+    Additionally, transforming the engagement estimation task into a binary classification problem reduces its complexity by simplifying the decision boundaries that the model is required to learn. This may facilitate the learning of more robust and generalizable feature representations, particularly when the availability of training data is limited.
+
+    Therefore, binarization of the labels is done with a trade-off between preserving the granularity of engagement annotations and establishing a consistent classification framework for investigating model generalizability across the selected 3 datasets.
+    
+    
+    
+    % . Also collecting these data requires a lot of time and labor and as these scenarios include a human, it is necessary to follow the ethical guidelines as well (getting consent forms signed, secure storage, etc.) the training data is limited. And as seen in section \textbf{\textcolor{orange}{LINK related work DATASET explanation}} the datasets are imbalanced and especially in specific classes. Thereby combining adjacent engagement categories increases the number of training samples available within each resulting binary classes. Binarization of the labels also reduces the task complexity reduces as the number of decision boundaries the model needs to learn also reduces, potentially improving robustness when training data is limited.
+
+    
+    
+    
+    % In this project we are planning to do cross dataset validation across the three datasets to better understand the generaliabilty of the model.  Eventhough binarzing the labels of the dataset from multilabels and scroes, could lead to loss of some data, to do cross dataset validation it was done. For the Daisee dataset the labels ’very low’ and ’low’ engagement were categorized as \texttt{disengaged} and the labels ’high’ and ’very high’ were categorized as \texttt{engaged} . In the engagnet dataset the labels "Engaged" and "Highly Engaged" were catogorised as \texttt{engaged} and the labels  "Not Engaged" "Barely Engaged" were categorized as \texttt{disengaged}.
+    % For SEMPI dataset the engament is labeled on a continuous scale ranging from -1 to 1. Higher the value greater the engagment. The labels with value greater than 0.0 was categorized as \texttt{engaged} and the lables with value less than or equal to 0.0 where categorized as \texttt{disengaged}.
+
+    \subsection{Dataset Splitting}
+
+    The datasets are partitioned into three subsets: a training set, a validation set, and a test set, with target proportions of 60\%, 20\%, and 20\%, respectively. To ensure a reliable  evaluation of the engagement estimation models, a subject-independent splitting approach is implemented. All samples belonging to a particular subject are assigned exclusively to one subset. This prevents subject-level data leakage between the subsets and ensures that the model is evaluated on previously unseen subjects only, thereby reducing the influence of learned subject-specific characteristics, such as facial appearance and individual behavioral patterns.
+
+    Considering the class imbalance present in the datasets, a greedy subject-level splitting algorithm is employed to approximately preserve the original class distribution across the resulting subsets. 
+
+
+    Initially, the number of engaged and disengaged samples belonging to each subject is calculated. Based on the desired splitting ratio, the target number of samples for each engagement class in the validation set is determined. The subjects are then sorted in ascending order according to  their total number of samples. Subjects with fewer samples are considered first, allowing for smaller incremental adjustments towards the target sample counts. For each subject, the algorithm calculates the deviation between the current and target class-specific sample counts in the validation set. This deviation is defined as the sum of the absolute differences between the current and target sample counts for both engagement classes.
+
+    A subject is assigned to the validation set if its inclusion reduces the overall deviation from the target sample counts. Otherwise, the subject is assigned to the training set. This process is repeated until all subjects have been assigned to a subset. The algorithm therefore aims to approximate the desired splitting ratio while preserving the original class distribution and maintaining subject independence.
+    
+    % To achive this first the number of each engagned and disengaged samples per subject is counted and based on the validation split,  the number of how samples of each class  that should ideally be in the validation dataset is calcualted. Then subjects are sorted based on the number of samples and the subjects with the lowest sample are alloted first, so finer adjustments could be made when trying to reach the validation target.For each subject, the algorithm calculates the deviation between the current and target class distributions in the validation set. The deviation is defined as the sum of the absolute differences between the current and target sample counts for both engagement classes.
+
+    % A subject is assigned to the validation set if its inclusion reduces the overall deviation from the target sample counts. Otherwise, the subject is assigned to the training set. This process is repeated until all subjects have been assigned to a subset. This approach aims to preserve the original class distribution while maintaining subject independence across the subsets and also approximate the best to reach the split value.
+
+    The partitioning of the datasets into training, validation, and test sets is performed in two stages using the greedy subject-level splitting algorithm. In the first stage, the dataset is divided into two subsets, separating the test set from the remaining data. In the second stage, the remaining data is further partitioned into training and validation sets using the same algorithm with an adjusted splitting ratio.
+    
+    
+
 
     \section{LoRA (Low-rank adaptation) }
-    LoRA \cite{huan2025fine} is PEFT finetuning method, which feezes the weights of the pretrainined model and injects a trainable rank matix in the transfomrmer layers to finetune the model, without having to train large number of parameters and also mitigate catostropic forgetting. 
+    Low-Rank Adaptation (LoRA) \cite{hu2021lora} is PEFT finetuning method, that freezes the weights of the pretrained model and injects a trainable low-rank matrices in the transfomrmer layers to finetune the model. This approach enables the adaptation of pretrained models to downstream tasks without updating a large number of parameters, thereby mitigating catastrophic forgetting.
+
+    In LoRA, instead of updating the entire pretrained weight matrix $W_0 \in \mathbb{R}^{d \times k}$, the weight update  $\Delta W$ is parameterized as the product of two trainable low-rank matrices, $A$ and $B$, such that
+
+    \begin{equation}
+        \Delta W = BA,
+    \end{equation}
+
+    where $A \in \mathbb{R}^{r \times k}$ is the down-projection matrix and $B \in \mathbb{R}^{d \times r}$ is the up-projection matrix. Here, $k$ and $d$ denote the input and output dimensions, respectively, and $r$ denotes the rank, where $r \ll \min(d,k)$. The rank controls the number of trainable parameters and the adaptation capacity of LoRA. A higher rank increases the number of trainable parameters, whereas a lower rank provides greater parameter efficiency.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{images/lora.pdf}
+        \caption{Low-Rank Adaptation (LoRA), 
+        adapted from \cite{hu2021lora}, where $x$ denotes the 
+        input feature vector and $h$ denotes the output 
+        feature vector.}
+        \label{fig:lora}
+    \end{figure}
+
+
+    As illustrated in Figure~\ref{fig:lora}, during fine-tuning, the original pretrained weight matrix $W_0$ remains frozen,while the low-rank matrices $A$ and $B$ in the parallel branch are trainable. The output of the low-rank branch is scaled by a factor of $\frac{\alpha}{r}$ and added to the output of the frozen pretrained transformation. The forward computation is in Equation~\ref{eq:lora}
+    
+    \begin{equation}
+        h = W_0x + \frac{\alpha}{r}BAx,
+        \label{eq:lora}
+    \end{equation}
+
+    where $\alpha$ is a scaling hyperparameter that controls the contribution of the low-rank adaptation to the pretrained transformation. The number of trainable parameters introduced by LoRA can be calculated using Equation~\ref{eq:lora_parameters}
+    
+
+    \begin{equation}
+        |\Theta_{\text{LoRA}}| = 
+        2 \times L_{\text{LoRA}} \times d_{\text{model}} \times r,
+        \label{eq:lora_parameters}
+    \end{equation}
+
+
+    where $L_{\text{LoRA}}$ denotes the number of weight matrices to which LoRA is applied, $d_{\text{model}}$ denotes the model's hidden dimension, and $r$ denotes the rank of the low-rank decomposition.
+
+    Instead of updating all the parameters of the pretrained model, LoRA updates only the introduced low-rank matrices within the adapted layers. This substantially reduces the number of trainable parameters and computational cost. Furthermore, keeping the pretrained weights frozen can help mitigate catastrophic forgetting during fine-tuning.
+
+
+
+
+
+    % In LoRA, instead of updating the entire weight matrix, the matrix is split into two matrix A and B. Matrix A is very wide flat matrix of shape $\mathbb{R}^{r \times k}$ where r is a small number called rank and k is the input size. The rank r decides the number of trainable parameters, higher rank value, more number of trainable parameters. Whereas the matrix B is a tall and skinny matrix of shape $\mathbb{R}^{k \times r}$. 
+
+    % \begin{figure}[htbp]
+    %     \centering
+    %     \includegraphics[width=0.8\textwidth]{images/lora.pdf}
+    %     \caption{LoRA architecture \cite{huan2025fine} where x is the input feature and h is the output feature}
+    %     \label{fig:lora}
+    % \end{figure}
+
+    % During the training process the original pretrained weights are frozen and a parallel layer with two matrix of A and B are set to be trainable, the output layer will get the summation of original frozen layer and the trainbale matrix. The trainable layer is scaled by ($\frac{\alpha}{r}$). Where $\alpha$  is a constant and r is a hyper parameter which decides number of trainable paprameters
+
+    % $$h = W_0x + \frac{\alpha}{r}BAx$$
+
+    % the above equation shows the output of the LoRA
+
+    
 
     \section{Adapters}
 
