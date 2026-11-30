@@ -101,7 +101,7 @@
 
     The partitioning into training, validation, and test sets is performed in two stages using the greedy subject-level splitting algorithm. In the first stage, approximately 20\% of the dataset is allocated to the test set, while the remaining 80\% is retained for training and validation. In the second stage, the remaining data is further partitioned using an 80:20 splitting ratio. This results in a target distribution of 64\% for training, 16\% for validation, and 20\% for testing relative to the original dataset.
 
-    Since subjects contribute varying numbers of samples and cannot be distributed across multiple subsets, achieving the exact target splitting ratios is not always feasible, hence , the algorithm approximates the intended ratios. The resulting sample-level splitting  are presented in Table~\ref{tab:dataset_splits}.
+    Since subjects contribute varying numbers of samples and cannot be distributed across multiple subsets, achieving the exact target splitting ratios is not always feasible, hence the algorithm approximates the intended ratios. The resulting sample-level splitting  are presented in Table~\ref{tab:dataset_splits}.
 
     \begin{table}[H]
         \centering
@@ -252,9 +252,9 @@
     \subsubsection{Structure}
     Each Transformer encoder block primarily consists of two sublayers: a Multi-Head Self-Attention (MHSA) layer and a Multi-Layer Perceptron (MLP) layer. AdaptFormer introduces an additional lightweight adaptation branch alongside the original MLP, forming a modified MLP structure referred to as AdaptMLP.The AdaptMLP consists of two parallel branches. The first branch retains the original MLP structure, preserving the pretrained representations, while the second branch introduces a lightweight adapter module with a bottleneck architecture and a nonlinear activation function.
 
-    \begin{figure}[htbp]
+    \begin{figure}[!ht]
         \centering
-        \includegraphics[width=0.5\textwidth]{images/adaptMLP.pdf}
+        \includegraphics[width=0.8\textwidth]{images/adaptMLP.pdf}
         \caption{Architecture of the AdaptMLP module.}
         \label{fig:adapmlp}
     \end{figure}
@@ -283,6 +283,163 @@
 
     % During the fine-tuning process, the pretrained Transformer backbone is kept frozen, and only the parameters of the adapter branch within the AdaptMLP module are updated. Specifically, the down-projection and up-projection layers are trainable, while the original MLP branch and the remaining backbone parameters remain unchanged. Since the adapter branch introduces only a small number of additional trainable parameters, task-specific adaptation could be achieved efficiently without modifying the majority of the pretrained model parameters.
 
+    \section{Transformer model setups}
+
+    This section explains the experimental setup of the linear probing, LoRA fine-tuning, and adapter-based fine-tuning approaches. To ensure consistency and comparability across the different training approaches and pretrained transformer architectures, a common set of hyperparameters and training conditions was established, as presented in Table~\ref{tab:common_hyperparameters}.
+
+    \begin{table}[H]
+    \centering
+    \caption{Common hyperparameters and training conditions used
+    across the transformer experiments.}
+        \label{tab:common_hyperparameters}
+        \begin{tabular}{|l|l|}
+            \hline
+            \textbf{Hyperparameter} & \textbf{Value} \\ \hline
+            Backbone parameters & Frozen \\ \hline
+            Number of output classes & 2 \\ \hline
+            Optimizer & AdamW \\ \hline
+            Batch size & 4 \\ \hline
+            Maximum epochs & 20 \\ \hline
+            Early stopping & Enabled \\ \hline
+            Early stopping criterion & Validation loss \\ \hline
+            Loss function & Cross-entropy loss \\ \hline
+            Training data & Class-balanced \\ \hline
+            Validation and test data & Original class distribution \\ \hline
+        \end{tabular}
+    \end{table}
+
+
+
+    The number of outputs is set to 2 for binary classification (\texttt{engaged} and \texttt{disengaged}). The Adaptive Moment Estimation with Decoupled Weight Decay (AdamW) optimizer was selected due to its widespread adoption in the training of the selected transformer architectures \cite{liu2022swin,liu2021swin,liu2022video,ali2021xcit,huang2021shuffle,li2022mvitv2}. A batch size of 4 was selected to accommodate the available GPU memory and avoid out-of-memory errors during training. The loss function used is Cross-entropy loss. An early stopping mechanism based on validation loss was incorporated into the training process to mitigate overfitting and avoid unnecessary training iterations. Following each training epoch, the model was evaluated on the corresponding validation set and the validation loss was used as the early stopping criterion.
+
+    Furthermore, the training datasets were balanced with respect to the two engagement classes to mitigate the influence of class imbalance and reduce potential bias towards the majority class. In contrast, the original class distributions of the validation and test datasets were preserved to evaluate model performance under the naturally occurring class distributions of the datasets.
+    
+    
+    
+    
+    
+    
+    % This section explains the detailed setup of the linear probing models, lora finetuned models and the adapters fine tunned models. To maintain a consistent experimental setup the following are maintained through out all the experiments as cited in the Tabel~\ref{tab:common_hyperparameters}:
+    % \begin{table}[H]
+    % \centering
+    % \caption{Common Hyperparameter setup used in the experiments}
+    % \label{tab:common_hyperparameters}
+    % \begin{tabular}{|l|l|l}
+    %     \cline{1-2}
+    %     \multicolumn{1}{|c|}{\textbf{Hyperparameter}} & \multicolumn{1}{c|}{\textbf{Value}} &  \\ \cline{1-2}
+    %     \textbf{Backbone parameters}                  & Frozen                              &  \\ \cline{1-2}
+    %     \textbf{Number of output classes}             & 2                                   &  \\ \cline{1-2}
+    %     \textbf{Optimizer}                            & AdamW                               &  \\ \cline{1-2}
+    %     % \textbf{Weight decay}                         & \(1\times10^{-4}\)                  &  \\ \cline{1-2}
+    %     \textbf{Batch size}                           & 4                                   &  \\ \cline{1-2}
+    %     \textbf{Maximum epochs}                       & 20                                  &  \\ \cline{1-2}
+    %     \textbf{Early stopping}                       & yes                                 &  \\ \cline{1-2}
+    %     \textbf{Early stopping criterion}             & Validation loss                     &  \\ \cline{1-2}
+    %     \textbf{Loss function}                        & Cross-entropy loss                  &  \\ \cline{1-2}
+    %     \textbf{Training data}                        & Balanced                            &  \\ \cline{1-2}
+    %     \textbf{Validation and test data}             & Unbalanced                          &  \\ \cline{1-2}
+    %     \end{tabular}
+    % \end{table}
+    
+    
+    % whereas the optimer used is AdamW. The Adaptive Moment Estimation with Decoupled Weight Decay (AdamW) optimizer was chosen as it was used in the majority of the  selected pretrained transformer models [\cite{liu2022swin}, \cite{liu2021swin}, \cite{liu2022video}, \cite{ali2021xcit}, \cite{huang2021shuffle},\cite{li2022mvitv2}, \cite{liu2022video}] for pretraining. The batch size was 4 to ensure the training process does not die due to out of memeory error. The loss function used is 
+    % Cross-entropy loss, which is used all of the pretrained transformers. early stooping is used to ensure the model does not overfit and the criteion ised for it is the validation losss calculated with the validation dataset, while evaluating the trained epoch. The training dataset is balanced to make sure the model does not over fit on a specific class, but the validation and the test set remain the same mirroing the real dataset and to see how trhe trained model performs with real time data.   
+
+
+
+
+    
+    \subsection{Linear Probing Model Setup (Baseline Models)}
+
+    For the linear probing model the pretrained vision models (ViTs and VTs) backbones were frozen and was used to extract the features of the image, and the final layer is set for training. The objective of this approach was to evaluate the effectiveness of the learned visual representations for binary engagement classification without modifying the pre-trained backbone parameters.
+    The baseline models were trained and evaluated under all three experimental configurations: the single-dataset, dual-dataset, and combined-dataset configurations. For each configuration, the individual training datasets were balanced with respect to the engaged and disengaged classes before being combined. The corresponding validation and test datasets were retained without class balancing.
+
+    The linear classification heads were implemented and trained using the PyTorch deep learning framework. For each experimental configuration, the pretrained backbone was independently initialized with its pretrained weights and subsequently frozen. Only the weights and biases of the linear classification head were supplied to the optimizer. The AdamW optimizer was configured with a learning rate of \(1\times10^{-4}\) and a weight decay coefficient of \(1\times10^{-4}\).
+
+    During each training iteration, a batch of preprocessed input samples was passed through the frozen backbone to obtain the corresponding feature representations. These representations were subsequently passed to the linear classification head to generate the class logits. The classification loss was computed using the cross-entropy loss function, and backpropagation was performed exclusively on the trainable parameters of the classification head. Consequently, the pretrained feature extraction parameters remained unchanged throughout the training process. Following each training epoch, the model was evaluated on the corresponding validation set. 
+    
+    % An early stopping mechanism based on validation loss was employed as mentioned earlier.
+
+    \subsubsection{Classification Head Architecture Selection}
+
+    Initally the classification head used was a fully connected layer. It was used for all the pretrained models. It was trained and evaluated along with the early stoping mechanism. In addition to the linear classification head (consisting of only a fully connected layer), a grid search over different Multi-Layer Perceptron (MLP) architectures was conducted to investigate whether introducing non-linear transformations to the pretrained feature representations could improve engagement classification performance.
+
+    Five classification head configurations with varying depths and hidden-layer dimensions were investigated. The configurations considered during the grid search are presented in Table~\ref{tab:mlp_configurations}.
+
+    \begin{table}[H]
+    \centering
+    \caption{Classification head architectures considered
+    during the grid search.}
+    \label{tab:mlp_configurations}
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \textbf{Configuration} &
+        \textbf{Hidden layers} &
+        \textbf{Hidden dimensions} &
+        \textbf{Output dimension} \\ \hline
+        % A & 0 & -- & 2 \\ \hline
+        A & 1 & 50 & 2 \\ \hline
+        B & 2 & 100, 50 & 2 \\ \hline
+        C & 2 & 256, 128 & 2 \\ \hline
+        D & 3 & 512, 256, 128 & 2 \\ \hline
+    \end{tabular}
+    \end{table}
+
+    Each hidden layer consisted of a fully connected layer and a Gaussian Error Linear Unit (GELU) activation function which introduces non-linearity into the classification head.  The final output layer consisted of two neurons corresponding to the engaged and disengaged classes.
+
+
+    All classification head configurations were trained on the class-balanced EngageNet training set using the AdamW optimizer with a learning rate of \(1\times10^{-4}\), a weight decay coefficient of 0.01 and the other common hyperparameters mentioned in Table~\ref{tab:common_hyperparameters}. A cosine learning rate scheduler with a linear warm-up phase covering the initial 5\% of the planned optimization steps was employed. During the warm-up phase, the learning rate was gradually increased to its configured maximum value, after which it was progressively reduced according to a cosine decay schedule.
+
+
+    The optimal classification head architecture and its corresponding checkpoint were selected primarily based on the balanced accuracy achieved on the EngageNet validation set. Balanced accuracy was selected as the primary criterion to account for the potential class imbalance in the validation dataset by assigning equal importance to both engagement classes. When the difference in balanced accuracy between two checkpoints or configurations was within the predefined threshold of 0.001, the configuration with the lower validation loss was preferred. Only the selected model was subsequently evaluated on the independent test sets of EngageNet, DAiSEE, and SEMPI.
+
+
+    \subsection{Low-Rank Adaptation (LoRA) Fine-Tuning}
+
+    To investigate whether adapting the internal feature representations of pretrained transformer models improves engagement classification performance, Low-Rank Adaptation (LoRA), introduced by Hu et al. (2022), was employed as a parameter-efficient fine-tuning (PEFT) approach. Unlike conventional full fine-tuning, in which all pretrained model parameters are updated, LoRA introduces trainable low-rank matrices into selected layers of the pretrained network while keeping the original model parameters frozen. This approach reduces the number of trainable parameters and the associated optimization and memory requirements while enabling the adaptation of pretrained representations to the downstream engagement classification task.
+
+    In this study, LoRA was implemented using the Hugging Face PEFT library. The original parameters of the pretrained transformer backbones were frozen, and low-rank adaptation matrices were introduced into the selected attention projection layers. For the Swin V2 architecture, the query, key, and value projection layers of the self-attention mechanism were targeted. A rank of 8 and a scaling parameter of 16 were employed, resulting in a scaling factor of 2. The LoRA parameters were initialized using the Gaussian initialization strategy provided by the PEFT library, and a dropout probability of 0.1 was applied within the LoRA modules as a regularization mechanism. The original bias parameters remained frozen.
+
+    The classification heads were attached to the output feature representations of the pretrained backbones to perform binary engagement classification. Depending on the model configuration, a linear classification head or a multi-layer perceptron was employed. The classification heads remained fully trainable, and the intended optimization procedure jointly optimized the classification head parameters and the introduced low-rank adaptation matrices while preserving the original pretrained backbone parameters.
+
+    For the LoRA fine-tuning experiments, the original, uncropped images were used as input without applying YOLO-based person detection or cropping. The images were converted to RGB format and processed using the corresponding pretrained model's image processor to satisfy its input requirements. Unlike the classification head architecture selection experiments, which utilized precomputed feature representations, the feature representations were generated dynamically during each forward pass to enable the adaptation of the internal representations through LoRA.
+
+    The same three dataset configurations employed in the linear probing experiments were considered for LoRA fine-tuning. These configurations consisted of EngageNet alone, a combination of EngageNet and DAiSEE, and a combination of EngageNet, DAiSEE, and SEMPI. To mitigate the influence of class imbalance, the training partition of each dataset was balanced independently before combining the datasets. The original class distributions of the validation and test partitions were preserved to evaluate the models under their existing data distributions.
+
+    The AdamW optimizer was employed with a learning rate of 0.0002 and a weight decay coefficient of 0.01. The cross-entropy loss function was used as the optimization objective, and training was performed using a batch size of four for a maximum of 20 epochs. A cosine learning rate scheduler with a warm-up phase covering the initial 5% of the planned optimization steps was employed. During the warm-up phase, the learning rate was gradually increased to the specified learning rate, after which it was progressively reduced according to a cosine decay schedule.
+
+    To mitigate overfitting and reduce unnecessary computational expenditure, an early stopping mechanism based on validation loss was implemented. A patience of three epochs and a minimum improvement threshold of 0.001 were employed. Following each training epoch, the model was evaluated on the validation set, and the model parameters were retained whenever the validation loss decreased by more than the specified threshold.
+
+    Following training, the selected checkpoint was restored, and the learned low-rank weight updates were merged into the corresponding pretrained weight matrices. This merging procedure eliminates the need to execute separate low-rank transformations during inference. Finally, the resulting models were independently evaluated on the held-out test sets of EngageNet, DAiSEE, and SEMPI using accuracy, balanced accuracy, precision, recall, F1-score, and confusion matrices. Computational efficiency was additionally assessed using training duration, evaluation time, and average latency per sample.
+        
+    
+    
+    
+    
+    
+    
+    
+    % The base line model was run on all three configurations to maintain a baseline architecture for comparision. For each configuration, the training datasets were individually balanced with respect to the engaged and disengaged classes before being combined. The original validation and test sets were used without class balancing, preserving their existing class distributions.  
+
+    % The linear classification heads were trained using the PyTorch deep learning framework. For each experimental configuration (single-dataset model, dual-dataset model, combined-dataset model), the pretrained backbone was initialized and frozen, and only the parameters of the linear classification head were supplied to the optimizer. The AdamW optimizer was employed with a learning rate of \(1\times10^{-4}\) and a weight decay of \(1\times10^{-4}\). During each training iteration, a batch of preprocessed images was passed through the frozen backbone to obtain feature representations. These representations were subsequently passed through the linear classification head to generate class logits. The classification loss was calculated using the cross-entropy loss function.
+
+    % Backpropagation was performed exclusively for the trainable classification head, leaving the pretrained feature extraction parameters unchanged. After each training epoch, the model was evaluated on the corresponding validation set. An early stopping mechanism was implemented to terminate training when the validation loss failed to improve, to prevent overfittng.
+
+    % Initally for the classification head a fully connected layer was used and it was trained. Along with it a grid search was also done to to select a MLP final layer to see if it would improve the performance. The selected MLP for grid search include:
+    % \begin{itemize}
+    %     \item 2 layers: 1 connecting layer with 50 nerons , 2 classification layer
+    %     \item 3 layers: first layer with 100 neurons, second connecting layer with 50 neurons and linal classification layer
+    %     \item 3 layers: first layer with 256 neurons, second connecting layer with 128 neurons and linal classification layer
+    %     \item 4 layers: first layer with 512 neurons, second connecting layer with 256, third connecting layer with 128 neurons and linal classification layer
+    % \end{itemize}
+    
+    %  Each hidden layer consisted of a fully connected layer followed by layer normalization, a Gaussian Error Linear Unit (GELU) activation function, and dropout with a probability of 0.2. The output layer consisted of two neurons corresponding to the engaged and disengaged classes. All configurations were trained on the class-balanced EngageNet training set using the AdamW optimizer with a learning rate of  \(1\times10^{-4}\), a weight decay coefficient of 0.01, and a batch size of four for a maximum of ten epochs. A cosine learning rate scheduler with a warm-up phase covering the initial 5% of the planned optimization steps was employed. An early stopping mechanism with a patience of three epochs and a minimum improvement threshold of 0.001 was implemented to limit unnecessary training. 
+
+    % The optimal classification head architecture and its corresponding checkpoint were selected primarily based on balanced accuracy on the EngageNet validation set, with lower validation loss serving as a tie-breaking criterion when the difference in balanced accuracy was within 0.001. Balanced accuracy was selected to account for potential class imbalance in the validation set by assigning equal importance to both engagement classes. Finally, only the selected classification head was evaluated on the independent test sets of EngageNet, DAiSEE, and SEMPI, ensuring that the test sets were not involved in the architecture selection process.
+    
+    % % To maintain a consistent experimental setup, the same training procedure and hyperparameters were employed across all baseline models. The linear classification head was optimized using the AdamW optimizer with a learning rate of \(10^{-4}\) and a weight decay of \(10^{-4}\). Cross-entropy loss was employed as the objective function for binary engagement classification.
+
+    
     \subsection{Setup}
 
     To ensure a consistent adaptation strategy across vision models with different hidden dimensions, we adopt a fixed bottleneck reduction ratio of 12 rather than a fixed bottleneck dimension. Accordingly, the bottleneck dimension is determined proportionally to the hidden dimension of each backbone. This choice maintains a consistent relative adapter capacity across architectures while allowing the number of adapter parameters to scale with the size of the underlying model. Although AdaptFormer uses a bottleneck dimension of 64 in its default experimental configuration, this corresponds to a reduction factor of 12 for a ViT-Base model with a hidden dimension of 768. We therefore generalize the relative bottleneck configuration to the different vision backbones considered in this study.
