@@ -3,14 +3,14 @@
 \begin{document}
     \chapter{Methodology}
 
-    \begin{itemize}
-        \item The selected learning rate is 2e-4 (paper), rank selected is 8, alpha is 16 
-        \item cosine learning rate schduler (paper)
-        \item AdamW optimizer
-        \item batch\_size = 4
-        \item gradient\_accumulation\_steps = 4 (so bath size is 16) (balances the slightly higher lr)
-        \item Included warmup steps for inital phase to overcome LR from shooting up the begining
-    \end{itemize}
+    % \begin{itemize}
+    %     \item The selected learning rate is 2e-4 (paper), rank selected is 8, alpha is 16 
+    %     \item cosine learning rate schduler (paper)
+    %     \item AdamW optimizer
+    %     \item batch\_size = 4
+    %     \item gradient\_accumulation\_steps = 4 (so bath size is 16) (balances the slightly higher lr)
+    %     \item Included warmup steps for inital phase to overcome LR from shooting up the begining
+    % \end{itemize}
 
     % \section{Setup}
 
@@ -20,9 +20,9 @@
 
     Based on the conducted literature review, four Vision Transformer architectures are selected: Cross-Covariance Image Transformer (XCiT), Swin Transformer, Shuffle Transformer, and Swin V2 Transformer. Additionally, three Video Transformer architectures are selected: Video Swin Transformer, MViTv2-L, and ViViT. These architectures employ different attention mechanisms and feature representation strategies, enabling a comparative investigation of their suitability for engagement estimation.
 
-    The proposed methodology begins with the preparation of the three selected engagement datasets: DAiSEE, EngageNet, and SEMPI. Since these datasets differ in their engagement annotation schemes, their labels are binarized into two common classes, engaged and disengaged, to establish a consistent classification framework and facilitate cross-dataset evaluation. Subsequently, the datasets are partitioned into training, validation, and test sets using a subject-independent splitting strategy while approximately preserving their original class distributions. The resulting subsets are then preprocessed according to the input requirements of the respective transformer architectures.
+    The proposed methodology begins with the preparation of the three selected engagement datasets: DAiSEE, EngageNet, and SEMPI. Since these datasets differ in their engagement annotation schemes, their labels are binarized into two common classes, engaged and disengaged, to establish a consistent classification framework and facilitate cross-dataset evaluation. The datasets are partitioned into training, validation, and test sets using a subject-independent splitting strategy while approximately preserving their original class distributions. The resulting subsets are then preprocessed according to the input requirements of the respective transformer architectures.
 
-    To investigate the generalization capability of the models three experimental configurations: single-dataset model, dual-dataset model and combined-dataset model (Further details about the configuration are discussed in the sections bellow). For each selected transformer architecture, a linear probing baseline is established by freezing the pretrained backbone and training only the classification layer.Subsequently, two Parameter-Efficient Fine-Tuning (PEFT) techniques, namely Low-Rank Adaptation (LoRA) and adapters, are employed to adapt the pretrained models to the engagement estimation task. Figure~\ref{fig:lora} shows the overview of the methodology.
+    To investigate the generalization capability of the models three experimental configurations: single-dataset model, dual-dataset model and combined-dataset model (Further details about the configuration are discussed in the sections bellow). For each selected transformer architecture, a linear probing baseline is established by freezing the pretrained backbone and training only the classification layer. Two Parameter-Efficient Fine-Tuning (PEFT) techniques, namely Low-Rank Adaptation (LoRA) and adapters, are employed to adapt the pretrained models to the engagement estimation task. Figure~\ref{fig:lora} shows the overview of the methodology.
 
 
     \begin{figure}[H]
@@ -62,7 +62,7 @@
     In this project 3 datasets are used for engagment estimation namely: DAiSEE \cite{gupta2016daisee}, EngageNet \cite{singh2023have} and SEMPI \cite{siniukov2024sempi}. The Engagnet dataset and the DAiSEE dataset have mutliclass classification and SEMPI dataset has engagment scores labels. These differences in annotation schemes pose a challenge when performing cross-dataset validation. 
     
     
-    Furthermore, the datasets differ in their annotation methodologies and reported inter-annotator agreement scores. The DAiSEE dataset employs crowdsourcing for annotating the lables whereas the EngageNet dataset utilizes 3 annotators and the SEMPI dataset uses questionnaire to label the ground truth. EngageNet dataset reports Cohen’s Kappa $\ge$ 0.73 whereas DaiSEE reports a $\ge$ 0.5 and SEMPI reports a Krippendorff’s Alpha $\ge$ 0.688. These agreement scores are not directly comparable due to differences in the statistical measures and annotation protocols employed, they highlight the heterogeneity of the annotation processes. Consequently, a direct correspondence between the engagement levels of different datasets cannot be assumed. For instance, the ``Engaged'' category in EngageNet may not necessarily represent the same degree of engagement as the corresponding engagement level in DAiSEE.
+    Furthermore, the datasets differ in their annotation methodologies and reported inter-annotator agreement scores. The DAiSEE dataset employs crowdsourcing for annotating the lables whereas the EngageNet dataset utilizes 3 annotators and the SEMPI dataset uses questionnaire to label the ground truth. EngageNet dataset reports Cohen’s Kappa $\ge$ 0.73 whereas DaiSEE reports a $\ge$ 0.5 and SEMPI reports a Krippendorff’s Alpha $\ge$ 0.688. These agreement scores are not directly comparable due to differences in the statistical measures and annotation protocols employed. Consequently, a direct correspondence between the engagement levels of different datasets cannot be assumed. For instance, the ``Engaged'' category in EngageNet may not necessarily represent the same degree of engagement as the corresponding engagement level in DAiSEE.
 
     To facilitate cross-dataset validation, the engagement labels of all three datasets are transformed into a unified binary classification scheme consisting of two classes: \texttt{engaged} and \texttt{disengaged}. This transformation establishes a common label space, enabling models trained on one dataset to be evaluated on another without requiring dataset-specific output layers or direct correspondence between different engagement intensity levels. For the DAiSEE dataset, the labels ``Very Low'' and ``Low'' engagement are categorized as \texttt{disengaged}, whereas the labels ``High'' and ``Very High'' engagement are categorized as \texttt{engaged}. Similarly, for the EngageNet dataset, the labels ``Engaged'' and ``Highly Engaged'' are categorized as \texttt{engaged}, whereas the labels ``Not Engaged'' and ``Barely Engaged'' are categorized as \texttt{disengaged}. In the SEMPI dataset, engagement is annotated on a continuous scale ranging from $-1$ to $1$, with higher values indicating higher levels of engagement. A threshold of $0$ is selected as the decision boundary. Engagement scores greater than $0$ are categorized as \texttt{engaged}, whereas scores less than or equal to $0$ are categorized as \texttt{disengaged}.
 
@@ -165,12 +165,7 @@
 
     \section{Parameter-Efficient Fine-Tuning Methods}
 
-    This section describes the two selected Parameter-Efficient Fine-Tuning (PEFT) methods employed to adapt the pretrained transformer models to the engagement estimation task:
-
-    \begin{itemize}
-        \item Low-Rank Adaptation (LoRA)
-        \item Adapters
-    \end{itemize}
+    This section describes the two selected Parameter-Efficient Fine-Tuning (PEFT) methods employed to adapt the pretrained transformer models to the engagement estimation task: Low-Rank Adaptation (LoRA),  Adapters.
 
     Both methods enable task-specific adaptation while keeping the pretrained backbone parameters frozen, thereby reducing the number of trainable parameters compared to full fine-tuning. However, they differ in their mechanisms for introducing trainable parameters into the pretrained architecture, which are discussed in the following subsections.
 
@@ -250,9 +245,10 @@
     According to the experimental results presented in the paper, AdaptFormer, through its proposed AdaptMLP modules, improves the transferability of Vision Transformers compared to full fine-tuning and prompt tuning, while requiring only approximately 2\% of the total model parameters to be trained \cite{chen2022adaptformer}. By restricting fine-tuning to a small number of additional parameters, the method also helps mitigate catastrophic forgetting.
 
     \subsubsection{Structure}
-    Each Transformer encoder block primarily consists of two sublayers: a Multi-Head Self-Attention (MHSA) layer and a Multi-Layer Perceptron (MLP) layer. AdaptFormer introduces an additional lightweight adaptation branch alongside the original MLP, forming a modified MLP structure referred to as AdaptMLP.The AdaptMLP consists of two parallel branches. The first branch retains the original MLP structure, preserving the pretrained representations, while the second branch introduces a lightweight adapter module with a bottleneck architecture and a nonlinear activation function.
 
-    \begin{figure}[!ht]
+    Each Transformer encoder block primarily consists of two sublayers: a Multi-Head Self-Attention (MHSA) layer and a Multi-Layer Perceptron (MLP) layer. AdaptFormer introduces an additional lightweight adaptation branch alongside the original MLP, forming a modified MLP structure referred to as AdaptMLP. The AdaptMLP consists of two parallel branches. The first branch retains the original MLP structure, preserving the pretrained representations, while the second branch introduces a lightweight adapter module with a bottleneck architecture and a nonlinear activation function.
+
+    \begin{figure}[!htbt]
         \centering
         \includegraphics[width=0.8\textwidth]{images/adaptMLP.pdf}
         \caption{Architecture of the AdaptMLP module.}
@@ -261,27 +257,66 @@
 
     As illustrated in Figure~\ref{fig:adapmlp}, the adapter branch consists of three main components: a trainable down-projection layer, a ReLU activation function, and a trainable up-projection layer. The down-projection reduces the dimensionality of the input features, while the up-projection maps the resulting representation back to the original feature dimension.
 
-    Let $d$ denote the feature dimension and $\hat{d}$ the bottleneck dimension, where $\hat{d} \ll d$. For a given input feature representation $x_0^l$, the adapter branch generates an adapted feature representation $\tilde{x}^l$, which can be expressed as:
+    % Let $d$ denote the feature dimension and $\hat{d}$ the bottleneck dimension, where $\hat{d} \ll d$. For a given input feature representation $x_0^l$, the adapter branch generates an adapted feature representation $\tilde{x}^l$, which can be expressed as:
 
-    \[
-    \tilde{x}^l =
-    \operatorname{ReLU}\left(
-    \operatorname{LN}(x_0^l) W_{\mathrm{down}}
-    \right) W_{\mathrm{up}}.
-    \]
+    % \[
+    % \tilde{x}^l =
+    % \operatorname{ReLU}\left(
+    % \operatorname{LN}(x_0^l) W_{\mathrm{down}}
+    % \right) W_{\mathrm{up}}.
+    % \]
 
-    Here, $\operatorname{LN}$ denotes layer normalization, while $W_{\mathrm{down}}$ and $W_{\mathrm{up}}$ represent the trainable down-projection and up-projection weight matrices, respectively.
+    Let $d$ denote the feature dimension and $\hat{d}$ the bottleneck dimension, where $\hat{d} \ll d$. For a given input feature representation $x'_{\ell}$, the bottleneck branch produces the adapted feature  representation $\tilde{x}_{\ell}$, as defined in Equation (3) of \cite{chen2022adaptformer}:
 
-    Finally, the output of the original MLP branch and the adapted features are combined through residual connections with a scaling factor \(s\). The resulting output is given by:
-    \[
-        x^l = \operatorname{MLP}\left(\operatorname{LN}(x_0^l)\right)
-        + s \cdot \tilde{x}^l + x_0^l.
-        \]
+    \begin{equation}
+        \tilde{x}_{\ell} =
+        \operatorname{ReLU}
+        \left(
+            \operatorname{LN}(x'_{\ell})
+            \cdot W_{\mathrm{down}}
+        \right)
+        \cdot W_{\mathrm{up}},
+        \label{eq:adaptmlp_bottleneck}
+    \end{equation}
+
+    where $\operatorname{LN}$ denotes layer normalisation, 
+    $\operatorname{ReLU}$ denotes the rectified linear unit 
+    activation function, and $\ell$ denotes the transformer 
+    layer index. The matrices 
+    $W_{\mathrm{down}} \in \mathbb{R}^{d \times \hat{d}}$ 
+    and 
+    $W_{\mathrm{up}} \in \mathbb{R}^{\hat{d} \times d}$ 
+    represent the trainable down-projection and up-projection 
+    weight matrices, respectively.
+
+    Finally, the adapted feature representation is scaled by a factor $s$ and combined with the output of the original frozen MLP branch and the residual input. The resulting output of the transformer block is expressed as 
+    \cite[Eq.~(4)]{chen2022adaptformer}:
+
+    \begin{equation}
+        x_{\ell} =
+        \operatorname{MLP}
+        \left(\operatorname{LN}(x'_{\ell})\right)
+        + s \cdot \tilde{x}_{\ell}
+        + \tilde{x}_{\ell},
+        \label{eq:adaptmlp_output}
+    \end{equation}
 
 
-    The first term represents the output of the original MLP, which retains the feature transformations learned during pretraining. The second term represents the adapted features produced by the lightweight adapter module, weighted by a scaling factor \(s\). This factor controls the influence of the adapter on the resulting feature representation. Finally, the original input \(x_0^l\) is added through a residual connection, preserving the input information and facilitating stable feature propagation. During fine-tuning, only the parameters of the adapter branch are updated, while the pretrained MLP and the remaining backbone parameters are kept frozen.
+
+    % Here, $\operatorname{LN}$ denotes layer normalization, while $W_{\mathrm{down}}$ and $W_{\mathrm{up}}$ represent the trainable down-projection and up-projection weight matrices, respectively.
+
+    % Finally, the output of the original MLP branch and the adapted features are combined through residual connections with a scaling factor \(s\). The resulting output is given by:
+    % \[
+    %     x^l = \operatorname{MLP}\left(\operatorname{LN}(x_0^l)\right)
+    %     + s \cdot \tilde{x}_{\ell} + x_0^l.
+    %     \]
+
+
+    The first term represents the output of the original MLP, which retains the feature transformations learned during pretraining. The second term represents the adapted features produced by the lightweight adapter module, weighted by a scaling factor \(s\). This factor controls the influence of the adapter on the resulting feature representation. Finally, the original input $x'_{\ell}$ is added through a residual connection, preserving the input information and facilitating stable feature propagation. During fine-tuning, only the parameters of the adapter branch are updated, while the pretrained MLP and the remaining backbone parameters are kept frozen.
 
     % During the fine-tuning process, the pretrained Transformer backbone is kept frozen, and only the parameters of the adapter branch within the AdaptMLP module are updated. Specifically, the down-projection and up-projection layers are trainable, while the original MLP branch and the remaining backbone parameters remain unchanged. Since the adapter branch introduces only a small number of additional trainable parameters, task-specific adaptation could be achieved efficiently without modifying the majority of the pretrained model parameters.
+
+    
 
     \section{Transformer model setups}
 
@@ -394,31 +429,7 @@
     The optimal classification head architecture and its corresponding checkpoint were selected primarily based on the balanced accuracy achieved on the EngageNet validation set. Balanced accuracy was selected as the primary criterion to account for the potential class imbalance in the validation dataset by assigning equal importance to both engagement classes. When the difference in balanced accuracy between two checkpoints or configurations was within the predefined threshold of 0.001, the configuration with the lower validation loss was preferred. Only the selected model was subsequently evaluated on the independent test sets of EngageNet, DAiSEE, and SEMPI.
 
 
-    \subsection{Low-Rank Adaptation (LoRA) Fine-Tuning}
-
-    To investigate whether adapting the internal feature representations of pretrained transformer models improves engagement classification performance, Low-Rank Adaptation (LoRA), introduced by Hu et al. (2022), was employed as a parameter-efficient fine-tuning (PEFT) approach. Unlike conventional full fine-tuning, in which all pretrained model parameters are updated, LoRA introduces trainable low-rank matrices into selected layers of the pretrained network while keeping the original model parameters frozen. This approach reduces the number of trainable parameters and the associated optimization and memory requirements while enabling the adaptation of pretrained representations to the downstream engagement classification task.
-
-    In this study, LoRA was implemented using the Hugging Face PEFT library. The original parameters of the pretrained transformer backbones were frozen, and low-rank adaptation matrices were introduced into the selected attention projection layers. For the Swin V2 architecture, the query, key, and value projection layers of the self-attention mechanism were targeted. A rank of 8 and a scaling parameter of 16 were employed, resulting in a scaling factor of 2. The LoRA parameters were initialized using the Gaussian initialization strategy provided by the PEFT library, and a dropout probability of 0.1 was applied within the LoRA modules as a regularization mechanism. The original bias parameters remained frozen.
-
-    The classification heads were attached to the output feature representations of the pretrained backbones to perform binary engagement classification. Depending on the model configuration, a linear classification head or a multi-layer perceptron was employed. The classification heads remained fully trainable, and the intended optimization procedure jointly optimized the classification head parameters and the introduced low-rank adaptation matrices while preserving the original pretrained backbone parameters.
-
-    For the LoRA fine-tuning experiments, the original, uncropped images were used as input without applying YOLO-based person detection or cropping. The images were converted to RGB format and processed using the corresponding pretrained model's image processor to satisfy its input requirements. Unlike the classification head architecture selection experiments, which utilized precomputed feature representations, the feature representations were generated dynamically during each forward pass to enable the adaptation of the internal representations through LoRA.
-
-    The same three dataset configurations employed in the linear probing experiments were considered for LoRA fine-tuning. These configurations consisted of EngageNet alone, a combination of EngageNet and DAiSEE, and a combination of EngageNet, DAiSEE, and SEMPI. To mitigate the influence of class imbalance, the training partition of each dataset was balanced independently before combining the datasets. The original class distributions of the validation and test partitions were preserved to evaluate the models under their existing data distributions.
-
-    The AdamW optimizer was employed with a learning rate of 0.0002 and a weight decay coefficient of 0.01. The cross-entropy loss function was used as the optimization objective, and training was performed using a batch size of four for a maximum of 20 epochs. A cosine learning rate scheduler with a warm-up phase covering the initial 5% of the planned optimization steps was employed. During the warm-up phase, the learning rate was gradually increased to the specified learning rate, after which it was progressively reduced according to a cosine decay schedule.
-
-    To mitigate overfitting and reduce unnecessary computational expenditure, an early stopping mechanism based on validation loss was implemented. A patience of three epochs and a minimum improvement threshold of 0.001 were employed. Following each training epoch, the model was evaluated on the validation set, and the model parameters were retained whenever the validation loss decreased by more than the specified threshold.
-
-    Following training, the selected checkpoint was restored, and the learned low-rank weight updates were merged into the corresponding pretrained weight matrices. This merging procedure eliminates the need to execute separate low-rank transformations during inference. Finally, the resulting models were independently evaluated on the held-out test sets of EngageNet, DAiSEE, and SEMPI using accuracy, balanced accuracy, precision, recall, F1-score, and confusion matrices. Computational efficiency was additionally assessed using training duration, evaluation time, and average latency per sample.
         
-    
-    
-    
-    
-    
-    
-    
     % The base line model was run on all three configurations to maintain a baseline architecture for comparision. For each configuration, the training datasets were individually balanced with respect to the engaged and disengaged classes before being combined. The original validation and test sets were used without class balancing, preserving their existing class distributions.  
 
     % The linear classification heads were trained using the PyTorch deep learning framework. For each experimental configuration (single-dataset model, dual-dataset model, combined-dataset model), the pretrained backbone was initialized and frozen, and only the parameters of the linear classification head were supplied to the optimizer. The AdamW optimizer was employed with a learning rate of \(1\times10^{-4}\) and a weight decay of \(1\times10^{-4}\). During each training iteration, a batch of preprocessed images was passed through the frozen backbone to obtain feature representations. These representations were subsequently passed through the linear classification head to generate class logits. The classification loss was calculated using the cross-entropy loss function.
@@ -439,10 +450,168 @@
     
     % % To maintain a consistent experimental setup, the same training procedure and hyperparameters were employed across all baseline models. The linear classification head was optimized using the AdamW optimizer with a learning rate of \(10^{-4}\) and a weight decay of \(10^{-4}\). Cross-entropy loss was employed as the objective function for binary engagement classification.
 
+
+    \subsection{Low-Rank Adaptation (LoRA) Fine-Tuning}
+
+    Low-Rank Adaptation (LoRA) has been applied to various downstream tasks, including image classification, natural language generation, and natural language understanding. Several variants of LoRA have also been proposed to improve its adaptation capabilities and parameter efficiency. In \cite{he2026unified}, a systematic evaluation of LoRA and its variants was conducted across these three task categories to investigate the influence of key hyperparameters on model performance. 
+
+    The hyperparameter selection in this thesis was guided by the empirical findings of this study. For image classification, the authors evaluated LoRA and its variants using CLIP-ViT-B/16 across seven image classification datasets. Their findings identified the learning rate as a particularly influential hyperparameter, with standard LoRA achieving an average classification accuracy of 90.03\% at a learning rate of \(2 \times 10^{-4}\). Furthermore, the results demonstrated that standard LoRA could achieve comparable or superior performance to most of its variants. A LoRA rank of 8, an alpha value of 16, and a cosine learning rate scheduler were maintained as fixed experimental settings in the study. Based on these empirical findings, the corresponding hyperparameter configuration was adopted in this thesis for adapting pretrained transformer models to the downstream task of engagement estimation.
+
+    LoRA was implemented using the Hugging Face Parameter-Efficient Fine-Tuning (PEFT) library. The original parameters of the pretrained transformer backbones were frozen, and trainable low-rank adaptation matrices were introduced into selected attention projection layers. As previously mentioned, a rank (r) of 8 and an alpha (\ alpha) value of 16 were employed, resulting in a scaling factor of 2. The low-rank matrices were initialized using the Gaussian initialization strategy provided by the PEFT library, and a dropout probability of 0.1 was configured within the LoRA modules as a regularization mechanism. The original bias parameters of the pretrained backbones remained frozen.
+
+
+    In \cite{he2026unified} based on the evaluation done on image classification, standard LoRA achieved an average classification accuracy of 90.03\% at a learning rate of \(2\times10^{-4}\). Furthermore, the study demonstrated that standard LoRA could match or outperform most of its variants. In the paper Rank 8, alpha 16 and the cosine learning rate scheduler were fixed experimental settings, for achiving these results, so in the the thesis to the above mentioned setup is adopted for finetuning LoRA for the task of engagement estimation.
+
+
+    % LoRA has been applied for different tasks such as image classification, natural language generation and natural language understanding  tasks and multiple versions of LoRA are also avialble. In \cite{he2026unified} an evaluation was done on image classification, natural language generation and natural language understanding tasks for explaoring the key hyperparameters systematically. The hyperparameter selection was guided by the empirical findings of \cite{he2026unified}. The authors evaluated LoRA and its variants using CLIP-ViT-B/16 across seven image classification datasets. Their results demonstrated that the learning rate was a particularly influential hyperparameter. Standard LoRA achieved an average classification accuracy of 90.03\% at a learning rate of \(2\times10^{-4}\). Furthermore, the study demonstrated that standard LoRA could match or outperform most of its variants. In the paper Rank 8, alpha 16 and the cosine learning rate scheduler were fixed experimental settings, for achiving these results, so in the the thesis to the above mentioned setup is adopted for finetuning LoRA for the task of engagement estimation.
+
+    The classification heads were attached to the output feature representations of the pretrained backbones to perform binary engagement classification. A linear classification head and a multi-layer perceptron were employed. The classification heads remained fully trainable.
+
+    The same three configurations employed in the linear probing experiments were considered for LoRA fine-tuning.The AdamW optimizer was employed with a learning rate of 0.0002 and a weight decay coefficient of 0.01. The cross-entropy loss function was used and training was performed using a batch size of four for a maximum of 20 epochs. A cosine learning rate scheduler with a warm-up phase covering the initial 5\% of the planned optimization steps was employed. The early stopping mechanism based on validation loss was implemented. After training the best performing moel was saved and evaluated on the test sets of EngageNet, SEMPI and DAiSEE.
+
+    \subsubsection{LoRA Fine-Tuning with Person-Centred Image Preprocessing}
+
+    In addition to the experiments conducted using the original, uncropped images, a separate set of experiments was designed to investigate the influence of person-centred image preprocessing on engagement classification performance.The motivation for this approach was derived from \cite{vedernikov2026priornet}, in which the authors proposed a framework that uniformly samples 16 frames from each video and employs an OpenCV Single Shot MultiBox Detector (SSD) with a ResNet-10 backbone and a confidence threshold of 0.5 for face detection. The detected facial regions were cropped using their corresponding bounding boxes and resized before performing LoRA-based fine-tuning of the frozen SVFAP backbone. The authors suggested that face-centred preprocessing enables the model to focus on engagement-relevant facial features while reducing the influence of irrelevant background information.
+
+    Inspired by this approach, a person-centred preprocessing strategy was incorporated into the experimental pipeline of this thesis. However, rather than restricting the input to the facial region, the entire visible region of the individual was retained. This design choice was motivated by the consideration that engagement may be reflected not only through facial expressions but also through body posture and gestures.
+
+    A YOLO-based person detection model was employed to identify individuals within the input images. The detected person regions were subsequently cropped using their corresponding bounding boxes and supplied to the transformer models for LoRA fine-tuning. The objective of this preprocessing strategy was to reduce the influence of irrelevant background information while preserving both facial and bodily features potentially relevant to engagement estimation.
+
+    The remaining experimental settings, including the dataset configurations, classification head architectures, LoRA hyperparameters and optimization procedure were maintained consistently with the corresponding experiments conducted using the original images.
+
+
+
+
+
+    % In this study, LoRA was implemented using the Hugging Face PEFT library. The original parameters of the pretrained transformer backbones were frozen, and low-rank adaptation matrices were introduced into the selected attention projection layers.As mentioned earlier, a rank of 8 and a scaling parameter of 16 were employed, resulting in a scaling factor of 2. The LoRA parameters were initialized using the Gaussian initialization strategy provided by the PEFT library, and a dropout probability of 0.1 was applied within the LoRA modules as a regularization mechanism. The original bias parameters remained frozen.
+
+    % The classification heads were attached to the output feature representations of the pretrained backbones to perform binary engagement classification. A linear classification head and a multi-layer perceptron were employed. The classification heads remained fully trainable.
+
+    % The same three configurations employed in the linear probing experiments were considered for LoRA fine-tuning.The AdamW optimizer was employed with a learning rate of 0.0002 and a weight decay coefficient of 0.01. The cross-entropy loss function was used and training was performed using a batch size of four for a maximum of 20 epochs. A cosine learning rate scheduler with a warm-up phase covering the initial 5\% of the planned optimization steps was employed. The early stopping mechanisma was also imlemented in the lora finetunning, were the validatoin loss was used as the early stopping criteria.
+
+    % After, training the best performing checkpoint on the validation set, based on the balanced accurcy is saved and was evaluated on the test sets of EngageNet, SEMPI and DAiSEE.
+
+    % In \cite{vedernikov2026priornet} proposes a framework , which uniformly samples 16 frames from each video and employs an OpenCV SSD-based face detector with a ResNet-10 backbone and a confidence threshold of 0.5. Detected faces are cropped using their bounding boxes and resized before doing LoRA finetunning the frozen SVFAP backbone . The authors claims that the face-centered preprocessing allows the model to focus on engagement-relevant facial features while reducing irrelevant background information. The idea from this paper was adopted to in the pipeline, but instead of cropping just the face the entire user was cropped.  YOLO- based person detction was used to detect and crop the person, then instead of the full images, the cropeed images were used for training in these experminents while rest of the set up remains the same.
+
+
+    \subsection{Adapter-Based Fine-Tuning}
+
+    In this project the AdaptFormer \cite{chen2022adaptformer} was implemented as an another PEFT finetunning method.  The adapter modules were implemented directly using PyTorch and integrated in parallel with the existing feed-forward networks of the transformer blocks. Each adapter consisted of a down-projection layer, a Rectified Linear Unit (ReLU) activation function, and an up-projection layer. The down-projection layer reduced the dimensionality of the input feature representation to a lower-dimensional bottleneck representation, while the up-projection layer restored it to its original dimensionality.
+
+
+    In \cite{chen2022adaptformer}, the authors investigated the influence of bottleneck dimensionality on downstream task performance and adopted a bottleneck dimension of 64 in their experimental configuration. However, the vision transformer architectures considered in this thesis have different hidden dimensions. Therefore, rather than employing a fixed bottleneck dimension across all architectures, a fixed reduction ratio of 12 was adopted. For the ViT-Base architecture employed in \cite{chen2022adaptformer}, which has a hidden dimension of 768, a bottleneck dimension of 64 corresponds to a reduction ratio of 12. This relative bottleneck configuration was generalized to the different vision transformer architectures considered in this thesis.
+
+    Following the initialization strategy described in \cite{chen2022adaptformer}, the weights and biases of the adapter's up-projection layer were initialized to zero, while the down-projection layer retained the default PyTorch initialization. The adapter output was multiplied by a fixed scaling factor of 0.1 before being added to the output of the original feed-forward network. Consequently, the initial contribution of the adapter branch was zero, preserving the original transformation of the pretrained transformer block at initialization and allowing task-specific transformations to be progressively learned during training.
+
+    The original parameters of the pretrained transformer backbones remained frozen throughout the training process, while the parameters of the introduced adapter modules and the classification heads remained trainable. The same three dataset configurations defined for the linear probing and LoRA fine-tuning experiments were adopted for adapter-based fine-tuning. The training partitions of the individual datasets were balanced independently before concatenation, while the original class distributions of the validation and test partitions were preserved. The input images were converted to RGB format and processed using the corresponding pretrained model's image processor.
+
+    To maintain consistency with the LoRA fine-tuning experiments and facilitate a comparison between the two parameter-efficient adaptation approaches, the same optimization hyperparameters were employed. The AdamW optimizer was configured with a learning rate of  \(2\times10^{-4}\) and a weight decay coefficient of 0.01. Cross-entropy loss was the used loss function, and training was performed using a batch size of four for a maximum of 20 epochs. A cosine learning rate scheduler with a warm-up phase covering the initial 5\% of the planned optimization steps was employed. During training, the optimizer exclusively updated the parameters of the adapter modules and the classification heads.
+
+    As in the LoRA fine-tuning experiments, an early stopping mechanism based on validation loss was implemented with a patience of three epochs and a minimum improvement threshold of 0.001. Upon completion of training, the selected model checkpoint was restored based on validation loss and independently evaluated on the held-out test sets of EngageNet, SEMPI, and DAiSEE. Unlike LoRA, the introduced adapter modules were retained within the transformer architecture during inference due to the non-linear transformations employed within the adapter branches.
+
+
+
+
+
+
+    % In the \cite{chen2022adaptformer} AdaptFormer uses a bottleneck dimension of 64 as a hyperparametr and the models woth this performed better. To ensure a consistent adaptation strategy across vision models with different hidden dimensions, we adopt a fixed bottleneck reduction ratio of 12 rather than a fixed bottleneck dimension. Accordingly, the bottleneck dimension is determined proportionally to the hidden dimension of each backbone. This choice maintains a consistent relative adapter capacity across architectures while allowing the number of adapter parameters to scale with the size of the underlying model. Although AdaptFormer uses a bottleneck dimension of 64 in its default experimental configuration, this corresponds to a reduction factor of 12 for a ViT-Base model with a hidden dimension of 768. We therefore generalize the relative bottleneck configuration to the different vision backbones considered in this study. As per the setup in \cite{chen2022adaptformer} the adapters weights and biases of the adapter's up-projection layer were initialized to zero, while the down-projection layer retained the default PyTorch initialization. Consequently, the initial contribution of the adapter branch was zero, allowing the task-specific transformations to be progressively learned during training without introducing an immediate modification to the pretrained feature representations.
+
+    % The original parameters of the pretrained transformer backbones remained frozen throughout the training process, while the parameters of the introduced adapter modules and the task-specific classification heads remained trainable. The same three dataset configurations defined for the linear probing and LoRA fine-tuning experiments were considered for adapter-based fine-tuning. The training partitions of the individual datasets were balanced independently before concatenation, while the original class distributions of the validation and test partitions were preserved. Input images were converted to RGB format and processed using the corresponding pretrained model's image processor.
+
+    % To maintain consistency with the LoRA fine-tuning experiments, the AdamW optimizer was employed with a learning rate of \(2 \times 10^{-4}\) and a weight decay coefficient of 0.01. Cross-entropy loss was used as the optimization objective, and training was performed using a batch size of four for a maximum of 20 epochs. A cosine learning rate scheduler with a warm-up phase covering the initial 5\% of the planned optimization steps was employed. The optimizer exclusively updated the parameters of the adapter modules and the classification heads, while the original pretrained backbone parameters remained unchanged.
+
+    % An early stopping mechanism based on validation loss was implemented with a patience of three epochs and a minimum improvement threshold of 0.001. Following training, the selected model checkpoint was restored based on validation loss and independently evaluated on the held-out test sets of EngageNet, SEMPI, and DAiSEE.
+
+% In addition to LoRA, adapter-based fine-tuning was investigated as an alternative parameter-efficient fine-tuning approach for adapting pretrained transformer models to the downstream task of engagement estimation. The adapter architecture employed in this thesis was based on AdaptFormer, proposed by Chen et al. \cite{chen2022adaptformer}. Unlike conventional full fine-tuning, adapter-based fine-tuning introduces lightweight trainable modules into the pretrained transformer architecture while keeping the original model parameters frozen. This enables the adaptation of pretrained feature representations to downstream tasks without requiring the optimization of the entire network.
+
+% The adapters were implemented directly using PyTorch and integrated in parallel with the existing feed-forward networks of the transformer attention blocks. In the Swin Transformer architecture, an adapter module was introduced into every transformer block across all hierarchical stages. Each adapter consisted of a down-projection layer, a Rectified Linear Unit (ReLU) activation function, and an up-projection layer. The down-projection layer reduced the dimensionality of the input feature representation to a lower-dimensional bottleneck representation, while the up-projection layer restored the representation to its original dimensionality. This bottleneck architecture was employed to limit the number of additional trainable parameters while introducing non-linear transformations for task-specific feature adaptation.
+
+% A reduction factor of 12 was employed to determine the dimensionality of the bottleneck representation relative to the input feature dimensionality. Consequently, the bottleneck dimensionality varied across the hierarchical stages of the Swin Transformer according to the corresponding feature dimensions. The adapter received the same layer-normalized feature representation as the original feed-forward network. The output of the adapter was multiplied by a fixed scaling factor of 0.1 and subsequently added to the output of the original feed-forward network. The original residual connection of the transformer block was preserved.
+
+% To preserve the behaviour of the pretrained backbone at the beginning of training, the weights and biases of the adapter's up-projection layer were initialized to zero, while the down-projection layer retained the default PyTorch initialization. Consequently, the initial contribution of the adapter branch was zero, allowing the task-specific transformations to be progressively learned during training without introducing an immediate modification to the pretrained feature representations.
+
+% The original parameters of the pretrained transformer backbones remained frozen throughout the training process, while the parameters of the introduced adapter modules and the task-specific classification heads remained trainable. Gradient propagation through the transformer backbone was enabled to facilitate the optimization of the adapter parameters. The resulting feature representations were supplied directly to the classification heads for binary engagement classification. In the Swin Transformer implementation, the classification head consisted of a fully connected hidden layer with 50 neurons, followed by a Gaussian Error Linear Unit (GELU) activation function and an output layer comprising two neurons corresponding to the engaged and disengaged classes.
+
+% The same three dataset configurations defined for the linear probing and LoRA fine-tuning experiments were considered for adapter-based fine-tuning. The training partitions of the individual datasets were balanced independently before concatenation, while the original class distributions of the validation and test partitions were preserved. Input images were converted to RGB format and processed using the corresponding pretrained model's image processor.
+
+% To maintain consistency with the LoRA fine-tuning experiments, the AdamW optimizer was employed with a learning rate of \(2 \times 10^{-4}\) and a weight decay coefficient of 0.01. Cross-entropy loss was used as the optimization objective, and training was performed using a batch size of four for a maximum of 20 epochs. A cosine learning rate scheduler with a warm-up phase covering the initial 5\% of the planned optimization steps was employed. The optimizer exclusively updated the parameters of the adapter modules and the classification heads, while the original pretrained backbone parameters remained unchanged.
+
+% An early stopping mechanism based on validation loss was implemented with a patience of three epochs and a minimum improvement threshold of 0.001. Following training, the selected model checkpoint was restored based on validation loss and independently evaluated on the held-out test sets of EngageNet, SEMPI, and DAiSEE.
+
+% Unlike LoRA, where the learned low-rank weight updates can be merged into the original weight matrices, the introduced adapter modules remained part of the transformer architecture during inference due to their non-linear transformations. Classification performance and computational efficiency were evaluated to investigate the suitability of adapter-based fine-tuning for engagement estimation and to facilitate comparison with the other adaptation approaches considered in this thesis.
+
+        
     
-    \subsection{Setup}
 
-    To ensure a consistent adaptation strategy across vision models with different hidden dimensions, we adopt a fixed bottleneck reduction ratio of 12 rather than a fixed bottleneck dimension. Accordingly, the bottleneck dimension is determined proportionally to the hidden dimension of each backbone. This choice maintains a consistent relative adapter capacity across architectures while allowing the number of adapter parameters to scale with the size of the underlying model. Although AdaptFormer uses a bottleneck dimension of 64 in its default experimental configuration, this corresponds to a reduction factor of 12 for a ViT-Base model with a hidden dimension of 768. We therefore generalize the relative bottleneck configuration to the different vision backbones considered in this study.
+    
+    % \subsection{Setup}
 
-    \section{Experimental Design}
+    % To ensure a consistent adaptation strategy across vision models with different hidden dimensions, we adopt a fixed bottleneck reduction ratio of 12 rather than a fixed bottleneck dimension. Accordingly, the bottleneck dimension is determined proportionally to the hidden dimension of each backbone. This choice maintains a consistent relative adapter capacity across architectures while allowing the number of adapter parameters to scale with the size of the underlying model. Although AdaptFormer uses a bottleneck dimension of 64 in its default experimental configuration, this corresponds to a reduction factor of 12 for a ViT-Base model with a hidden dimension of 768. We therefore generalize the relative bottleneck configuration to the different vision backbones considered in this study.
+
+    % \section{Experimental Design}
+    % herer here check again
+    % {\textcolor{orange}{Check the linear probing set up again}}
+    % Table~\ref{tab:summary_hyperparameters} summarizes the hyperparameter configurations employed across the different transformer adaptation approaches investigated in this thesis. 
+    % \begin{table}[H]
+    %     \centering
+    %     \caption{Summary of hyperparameter configurations employed
+    %     across the different transformer adaptation approaches.}
+    %     \label{tab:summary_hyperparameters}
+    %     \resizebox{\textwidth}{!}{
+    %     \begin{tabular}{|l|c|c|c|c|}
+    %         \hline
+    %         \textbf{Hyperparameter} &
+    %         \textbf{Linear Probing} &
+    %         \textbf{MLP Grid Search} &
+    %         \textbf{LoRA} &
+    %         \textbf{AdaptFormer} \\ \hline
+
+    %         Original backbone & Frozen & Frozen & Frozen & Frozen \\ \hline
+    %         Optimizer & AdamW & AdamW & AdamW & AdamW \\ \hline
+    %         Learning rate
+    %         & $10^{-4}$ & $10^{-4}$ & $2\times10^{-4}$
+    %         & $2\times10^{-4}$ \\ \hline
+
+    %         Weight decay & 0.0001 & 0.01 & 0.01 & 0.01 \\ \hline
+    %         Batch size & 4 & 4 & 4 & 4 \\ \hline
+    %         Maximum epochs & 20 & 20 & 20 & 20 \\ \hline
+
+    %         Loss function
+    %         & Cross-entropy & Cross-entropy
+    %         & Cross-entropy & Cross-entropy \\ \hline
+
+    %         LR scheduler & -- & Cosine & Cosine & Cosine \\ \hline
+    %         Warm-up ratio & -- & 5\% & 5\% & 5\% \\ \hline
+    %         Early stopping & Yes & Yes & Yes & Yes \\ \hline
+    %         Early stopping patience & 3 & 3 & 3 & 3 \\ \hline
+    %         Minimum improvement & 0.001 & 0.001 & 0.001 & 0.001 \\ \hline
+
+    %         Selection criterion
+    %         & Validation loss
+    %         & Balanced accuracy / loss
+    %         & Validation loss
+    %         & Validation loss \\ \hline
+
+    %         LoRA rank ($r$) & -- & -- & 8 & -- \\ \hline
+    %         LoRA alpha ($\alpha$) & -- & -- & 16 & -- \\ \hline
+    %         LoRA dropout & -- & -- & 0.1 & -- \\ \hline
+    %         LoRA initialization & -- & -- & Gaussian & -- \\ \hline
+
+    %         Adapter reduction ratio ($R$)
+    %         & -- & -- & -- & 12 \\ \hline
+
+    %         Adapter scaling factor ($s$)
+    %         & -- & -- & -- & 0.1 \\ \hline
+
+    %         Adapter activation & -- & -- & -- & ReLU \\ \hline
+
+    %         Adapter initialization
+    %         & -- & -- & -- & Zero \\ \hline
+
+    %         % Additional adapter dropout
+    %         % & -- & -- & -- & None \\ \hline
+
+    %     \end{tabular}
+    %     }
+% \end{table}
 \end{document}

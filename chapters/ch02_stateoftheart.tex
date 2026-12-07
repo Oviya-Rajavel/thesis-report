@@ -19,10 +19,127 @@
 
 
     \subsection{Transformer based models}
-    In \cite{tran2025student}, Video Swin transformer along with a custom frequency-weighted mapping function was used to estimate students engagment from classroom videos. From the videos, the sstudent faces were detected using the RetinaFace model and tracked across consecutive video frames using DeepSORT-Realtime. The extracted facial regions were then organized into temporal sequences of 15 consecutive frames and were fed to the swin transformer to recognize seven emotion categories: surprise, excited, angry, happy, sad, calm, and bored. Subsequently the mapping function was used to convert the emotion clases into four engaement classes (strong, high, medium and low). Each emotion was assigned a base impact weight according to its corresponding engagement category. This weight was multiplied by the frequency of occurrence of that emotion within a time window for each student. The weighted impacts were then aggregated and normalized for each engagement category, and the category with the highest resulting score was selected as the estimated engagement level.
+    In \cite{tran2025student}, Video Swin transformer along with a custom frequency-weighted mapping function was used to estimate students engagment from classroom videos. From the videos, the student faces were detected using the RetinaFace model and tracked across consecutive video frames using DeepSORT-Realtime. The extracted facial regions were then organized into temporal sequences of 15 consecutive frames and were fed to the swin transformer to recognize seven emotion categories: surprise, excited, angry, happy, sad, calm, and bored. Subsequently the mapping function was used to convert the emotion clases into four engaement classes (strong, high, medium and low). Each emotion was assigned a base impact weight according to its corresponding engagement category. This weight was multiplied by the frequency of occurrence of that emotion within a time window for each student. The weighted impacts were then aggregated and normalized for each engagement category, and the category with the highest resulting score was selected as the estimated engagement level.
 
     The authors of \cite{alarefah2025transformer} introduce a hybrid architecture that integrates a Vision Transformer (ViT) with Long Short-Term Memory (LSTM) networks under a few-shot learning (FSL) framework for engagement estimation. In their approach, the TransFace ViT model is utilized for spatial feature extraction, while the LSTM component models temporal dependencies across video frames. The incorporation of few-shot learning allows the model to generalize effectively under limited labeled data conditions.
 
+    In \cite{mandia2025transformer}, the authors introduce a pure multi-view transformer architecture for video based engagment estimation. It utilizes RGB video sequences as input and employs a Multi-task Cascaded Convolutional Neural Network (MTCNN) to detect and extract facial regions from individual video frames. It also uses attention-based sequence pooling to aggregate information from all tokens. The proposed approach was evaluated on multiple benchmark datasets, including DAiSEE, YawDD, BAUM-1, and UTA-RLDD, where it demonstrated state-of-the-art performance.
+
+    In \cite{vedernikov2026priornet} a prior-guided framework for engagement estimation from facial video sequences. The approach employs a pretrained SVFAP (Self-supervised Video Facial Affect Perceiver) backbone adapted through LoRA (Low-rank adaptation), a parameter-efficient fine-tuning technique. The input images were given to a OpenCV SSD based face detector with a ResNet-10 backbone to crop the users faces. Additionally, the framework incorporates a zero-frame placeholders to preserve missing facial information and an uncertainty-aware loss function to address subjective engagement annotations. The proposed method achieved accuracies of 73.58\% and 69.06\% on EngageNet and DAiSEE, respectively, and weighted F1 scores of 0.515 and 0.780 on DREAMS and PAFE, respectively.
+
+    \section{Fine-tuning Transformers}
+
+    Fine-tuning is a transfer learning technique that involves the process of the process of adapting a pre-trained network to a specific task. Vision Transformer (ViT) and Video Transformer (VT) architectures are considered for fine-tuning in the context of engagement estimation in this project. This approach can improve both classification performance and the extraction  of task-relevant features \cite{mai2024fine}. In the context of engagement estimation, fine-tuning may enable the model to be more senstive to the the patterns relevant to engagment.
+
+    Several strategies have been explored for adapting pre-trained transformer-based architectures to downstream classification tasks, including classification head adaptation, full fine-tuning, and  parameter-efficient fine-tuning (PEFT). The number of output classes in a transformer-based classification model is determined by the dataset used for its original training. For example, a model pre-trained on ImageNet-1K predicts among 1,000 classes, while one trained on CIFAR-100 predicts among 100 classes. Classification head adaptation involves replacing the original classification layer with a new layer corresponding to the number of target classes, while keeping the pre-trained backbone frozen. Although this approach is computationally efficient, its ability to adapt the learned feature representations to the downstream task is limited.
+
+    In contrast, full fine-tuning involves updating all the parameters of the pre-trained model using task-specific data. However, full fine-tuning of transformer-based architectures is computationally expensive and resource-intensive due to their large number of parameters \cite{tiwary2025fine}. Furthermore, modifying the pre-trained weights may lead to catastrophic forgetting, a phenomenon in which previously acquired knowledge is partially or substantially lost during adaptation to a new task \cite{bafghi2024parameter}.
+
+    Parameter-efficient fine-tuning (PEFT) methods have been introduced to address these limitations. Rather than updating all the parameters of a pre-trained model, PEFT methods restrict training to a small subset of existing or newly introduced parameters. This reduces computational and memory requirements while helping preserve the knowledge acquired during pre-training \cite{bafghi2024parameter}. Such approaches are particularly relevant when adapting large transformer-based models to downstream tasks with limited annotated data and computational resources \cite{tenagyei2026beyond}.
+
+    Low-Rank Adaptation (LoRA) and adapter-based fine-tuning are two of the PEFT methods which finetunes the transformer model with very few parameters and still achive results similar to full-finetuniing \cite{hu2021lora} \cite{bafghi2024parameter}\cite{chen2022adaptformer}.LoRA adapts a pre-trained model by introducing trainable low-rank matrices while keeping the original weight matrices unchanged. During fine-tuning, only the newly introduced matrices are optimized to learn task-specific adjustments. In adapter-based fine-tuning introduces lightweight trainable modules within the existing network layers. Only the parameters of these additional modules are optimized, while the pre-trained model parameters remain frozen.
+
+    \section{Survey of Vision Transformers}
+
+    Vission transformers can be used for multiple applications including image  classification and object detection to semantic segmentation and low-level visual processing tasks \cite{khan2022transformers}.
+
+    \begin{table}[H]
+        \centering
+        \caption{Performance comparison of Transformer-based architectures based 
+        on Top-1 image classification accuracy and model parameter count.}
+        \label{tab:transformer_comparison}
+        \resizebox{\textwidth}{!}{
+        \begin{tabular}{llcc}
+        \toprule
+        \textbf{Reference} & \textbf{Transformer} & 
+        \textbf{Top-1 Accuracy (\%)} & \textbf{Parameters} \\
+        \midrule
+        % Zhang et al.\cite{zhang2021rest} & ResT & 79.6 & 13.66M \\
+        Yang et al.\cite{yang2021focal} & Focal Transformer & 83.8 & 89.8M \\
+        Wang et al.\cite{wang2023crossformer++} & CrossFormer & 82.5 & 30.7M \\
+        Chen et al.\cite{chen2021regionvit} & RegionViT & 83.4 & 42M \\
+        Zhang et al.\cite{zhang2021multi} & Multi-Scale Vision Longformer & 83.7 & 55.7M \\
+        Chen et al.\cite{chen2021crossvit} & CrossViT & 82.8 & 44.3M \\
+        Li et al.\cite{li2023localvit} & LocalViT & 80.8 & 22.4M \\
+        Zhang et al.\cite{zhang2022nested} & NesT & 83.8 & 68M \\
+        Xu et al.\cite{xu2021co} & CoaT & 81.0 & 10M \\
+        \rowcolor[HTML]{D9EAD3}
+        El-Nouby et al.\cite{ali2021xcit} & Cross-Covariance Image Transformers (XCiT) & 86.0 & 189M \\
+        \rowcolor[HTML]{D9EAD3}
+        Liu et al.\cite{liu2021swin} & Swin Transformer & 87.3 & 197M \\
+        \rowcolor[HTML]{D9EAD3}
+        Huang et al.\cite{huang2021shuffle} & Shuffle Transformer & 84.0 & 88M \\
+        \rowcolor[HTML]{D9EAD3}
+        Liu et al.\cite{liu2022swin} & Swin V2 & 84.0 & 3B \\
+        % \rowcolor[HTML]{D9EAD3}
+        % Sim{\'e}oni et al.\cite{simeoni2025dinov3} & DINOv3 & 87.2 & 7B \\
+        \bottomrule
+        \end{tabular}
+        }
+    \end{table}
+
+    The classification results reported in Table~\ref{tab:transformer_comparison} correspond to evaluations on the ImageNet-1K dataset. Based on the reported Top-1 classification accuracies, four architectures, namely XCiT, Swin Transformer, Shuffle Transformer and Swin Transformer V2 represent the four highest-performing models among those considered in the literature review.
+
+    Cross-Covariance Image Transformers (XCiT) address the quadratic complexity in time and memory limitations  associated with conventional self-attention when processing high-resolution images. Rather than calculating attention between individual image tokens, XCiT employs a transposed attention mechanism that captures dependencies across feature channels. Consequently, the computational complexity scales linearly with the number of tokens, facilitating the processing of larger input images while maintaining competitive classification accuracy \cite{ali2021xcit}.
+
+    The Swin Transformer is a hierarchical transformer. It progressively merges feature maps in deeper layers to build multi-scale representations. Instead of performing global self-attention, the architecture restricts  attention computations to individual, non-overlapping local windows. The window partitioning between consecutive layers are shifted to enable cross-window information exchange, while maintaining computational efficiency [31].
+
+    Swin Transformer V2 extends the original architecture to support larger model capacities and higher input resolutions, with model variant containing up to three billion parameters. Several architectural  modifications are introduced to address the challenges associated with large-scale training. First, residual post-normalization is employed to regulate the magnitude of activations across successive layers. Unlike conventional pre-normalization, this approach applies layer normalization to the output of the residual branch before it is added to the shortcut connection. Second, the conventional dot-product attention mechanism is replaced by scaled cosine attention, which reduces the sensitivity of attention scores to variations in feature magnitudes and contributes to improved training stability. Log-spaced continuous bias technique is used to transfer knowledge from pre-trained models at low-resolution images and windows to their higher resolution counterparts. A lightweight neural network generates relative position biases from logarithmically transformed spatial coordinates, allowing positional information learned during pretraining to be adapted to different window dimensions.
+
+    The Shuffle Transformer [32] captures long-range cross-window interactions by rearranging tokens across local attention windows allowing the model to learn relationships between spatially separated regions. An inverse shuffle restores the original spatial arrangement after attention computation. Additionally, depth-wise convolution within the residual connection reduces grid artifacts caused by limited attention window sizes.
+
+     \section{Survey of Video Transformers}
+
+     Video Transformers (VTs) are particularly effective at capturing motion dynamics, long-range temporal dependencies, and variations in visual appearance over time due to their ability to establish global  relationships across both spatial and temporal dimensions \cite{khan2022transformers}. These properties are particularly relevant to engagement estimation, where engagement levels can be determined through subtle behavioural cues, such as variations in eye gaze, head pose, body orientation, and facial expressions.
+
+     \begin{table}[htbp]
+        \centering
+        \caption{Comparison of video transformer architectures on the 
+        Kinetics-400 dataset.}
+        \label{tab:video_transformer_comparison}
+        \begin{tabular}{llc}
+            \toprule
+            \textbf{Reference} & \textbf{Transformer} & \textbf{Top-1 Accuracy (\%)} \\
+            \midrule
+            Bertasius et al. \cite{bertasius2021space}   & TimeSformer            & 78.1 \\
+            Ranasinghe et al. \cite{ranasinghe2022self}  & SVT                    & 68.1 \\
+            Neimark et al. \cite{neimark2021video}       & VTN                    & 78.6 \\
+            \rowcolor[HTML]{D9EAD3}
+            Arnab et al. \cite{arnab2021vivit}           & ViViT                  & 80.0 \\
+            \rowcolor[HTML]{D9EAD3}
+            Liu et al. \cite{liu2022video}              & Video Swin Transformer & 84.9 \\
+            \rowcolor[HTML]{D9EAD3}
+            Li et al. \cite{li2022mvitv2}               & MViTv2                 & 86.1 \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+
+    The classification results reported in Table~\ref{tab:video_transformer_comparison} correspond to evaluations on the Kinetics-400 dataset. Based on the reported Top-1 classification accuracies, three architectures, namely ViViT , Video Swin Transformer and MViTv2 represent the three highest-performing models among those considered in the literature review.
+
+    Both Video Swin Transformer and MViTv2-L adopt a progressive hierarchical architecture. Such architectures mitigate spatial redundancy by constructing feature representations at multiple scales, allowing deeper network layers to learn increasingly abstract semantic information \cite{selva2023video}. Hierarchical feature representations may be particularly beneficial for modelling fine-grained motion patterns \cite{selva2023video}. This could include changes in gaze direction, micro-expressions, and minor postural variations, which serve as important indicators of engagement. In contrast, factorized spatiotemporal attention facilitates the direct modelling of long-range dependencies and enables broader attention across spatial and temporal dimensions \cite{selva2023video}. This property may improve the model's ability to identify transitions between engaged and disengaged states.
+
+    ViViT, on the other hand, utilizes a factorized spatiotemporal attention mechanism to process video sequences efficiently. Rather than performing self-attention jointly across the entire set of spatiotemporal tokens, the attention operation is decomposed into two separate stages: spatial and temporal attention. Spatial attention is initially performed within individual frames to extract visual features, including object characteristics and structural information. Subsequently, temporal attention is performed across frames to capture  motion patterns and relationships over time. By separating these operations, the computational complexity is reduced while preserving the model's ability to learn meaningful spatial and temporal representations.
+
+    The primary distinctions among these video transformer architectures arise from their respective attention mechanisms and feature extraction strategies. While ViViT relies on factorized spatial and temporal attention, MViTv2-L incorporates pooling-based attention, whereas Video Swin Transformer utilizes shifted-window attention to model spatiotemporal relationships.
+    
+ \section{Limitation and Deficits in the State of the Art}
+
+    As highlighted in the R\&D project \cite{rndProject}, approaches utilizing dynamic Bayesian networks commonly model all contributing factors as binary variables. However, such a representation is inadequate for capturing the complexity of users' emotional states, leading to insufficient modeling of user behavior. These shortcomings concern both the quantity of information, as relatively few features are incorporated into the models \cite{ritschel2017adapting}, and the quality of feature representation, as these factors are reduced to binary variables instead of being expressed through more informative continuous values \cite{ritschel2017adapting, feng2017engagement}.
+
+    Machine learning models that employ continuous numerical representations instead of binary inputs can more effectively capture the complexity of users’ emotional states. Improved performance with such representations has been demonstrated by both conventional machine learning methods (\cite{rndProject}, 61\%) and deep learning approaches (\cite{hadfield2019deep}, 77\%).
+
+    The method proposed in \cite{tran2025student} estimates user engagement exclusively from facial expressions by assuming a fixed relationship between emotion frequency and engagement level. However, the reliance on a frequency-weighted mapping function may limit the robustness of the proposed approach. Although facial expressions serve as a valuable indicator of engagement, complementary behavioral cues, such as gaze direction and body posture, also provide relevant information. The integration of these additional features has been shown to enhance the accuracy of engagement estimation \cite{pellet2023multimodal}\cite{alarefah2025transformer}. In  \cite{alarefah2025transformer}, the authors propose a hybrid architecture that combines LSTM and ViT components. Although integrating these architectures may enhance performance for the intended task, the resulting increase in computational complexity and the sequential nature of LSTM processing may introduce scalability challenges compared to end-to-end transformer-based architectures.
+
+    Engagement estimation in real time is more complex and in within-domain evaluation scenarios,do not always perform well in real time as, in real-life scenarios where domain shifts frequently occur \cite{muller2024multimediate}. Hence cross dataset validation, where a model is trained on one dataset and tested on other will allow us to understand the models genralisation better. This also helps as the data collection for engagment estimation is an expensive process.
+
+    PEFT based finetuning is coputationally less expensive and seems to work good with less data \cite{tenagyei2026beyond}. Also it could mitigate catestropic forgetting. AdaptFormer (adapaters for vision transformers) apply less than 2\% of extra traniable parameters in the models and has significantly outperformed the existing 100\% fully fine-tuned models on action recognition benchmarks \cite{chen2022adaptformer}. wheare as LoRA finetunning has also achived better performance than the fully trained vision transformer models \cite{bafghi2024parameter}. 
+
+
+
+    
+    % which are often characterized by continuous numerical values and are essential for reliable user engagement estimation.
+
+    % This limitation arises both from the quantity of data, where only a small number of features are considered \cite{ritschel2017adapting}, and from the quality of representation, where these features are simplified into binary values rather than richer continuous forms \cite{ritschel2017adapting, feng2017engagement}.
 
 
 

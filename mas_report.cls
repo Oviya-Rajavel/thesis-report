@@ -73,6 +73,14 @@
 \usepackage{svg}
 \usepackage{float}
 
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{color}
+
+\definecolor{lightgreen}{RGB}{200,235,200}
+\definecolor{lightred}{RGB}{255,210,210}
+\definecolor{lightyellow}{RGB}{255,245,180}
+
 \onehalfspacing
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Definitions

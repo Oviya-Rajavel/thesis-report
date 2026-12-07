@@ -1,11 +1,224 @@
 %!TEX root = ../report.tex
 \documentclass[report.tex]{subfiles}
 \begin{document}
-    \chapter{Solution}
+\chapter{Discussion}
+    
+\section{Comparison of Vision Transformer Models}
+This chapter discusses the experimental results presented in the previous chapter, epecifically focusing on the performance of LoRA and adapter fine-tuning against the baseline models and cross-dataset generalisation. Along with the the influence of the classification head architecture. Balanced accuracy is considered the primary evaluation metric due to the class imbalance present in the evaluated datasets. Both pooled and individual dataset balanced accuracy are considered.
 
-    Your main contributions go here
+\subsection{Comparison of Linear Probing and Parameter-Efficient Fine-Tuning}
 
-    \section{Proposed algorithm}
+Table~\ref{tab:adaptation_comparison} presents a comparison between the frozen backbone baseline models and the
+parameter-efficient fine-tuned models under training Configuration 1. This comparison aims to investigate whether adapting the pre-trained feature representations through LoRA or adapter fine-tuning improves engagement classification performance compared with training only the classification head.
 
-    \section{Implementation details}
+\begin{table*}[htbp]
+    \centering
+    \caption{Performance comparison of different adaptation strategies. The table compares the pooled balanced accuracy of the models with configuration 1 (Trained on dataset EngageNet and tested on DaiSEE, EngageNet, SEMPI)}
+    \label{tab:adaptation_comparison}
+    \renewcommand{\arraystretch}{1.2}
+    \resizebox{\textwidth}{!}{
+    \begin{tabular}{lccccc}
+        \hline
+        \textbf{Model} &
+        \shortstack{\textbf{Linear Probing}\\\textbf{with FC}} &
+        \shortstack{\textbf{Linear Probing}\\\textbf{with MLP}} &
+        \textbf{LoRA + FC} &
+        \textbf{LoRA + MLP} &
+        \textbf{Adapter + MLP} \\
+        \hline
+        Shuffle & 0.60 & 0.58 & \cellcolor{lightgreen}0.62 & \cellcolor{lightgreen}0.62 & \cellcolor{lightgreen}0.66 \\
+        Swin    & 0.69 & 0.71 & \cellcolor{lightred}0.67 &\cellcolor{lightred}0.68 & \cellcolor{lightred}0.67 \\
+        SwinV2  & 0.67 & 0.63 & \cellcolor{lightgreen}0.69 & \cellcolor{lightred}0.64 & \cellcolor{lightgreen}0.67 \\
+        XCiT    & 0.55 & 0.57 & \cellcolor{lightgreen}0.60 & \cellcolor{lightred}0.54 & \cellcolor{lightgreen}0.61 \\
+        \hline
+    \end{tabular}
+    }
+\end{table*}
+
+For the Swin transformer, parameter-efficient fine-tuning does not improve pooled balanced accuracy compared with the frozen backbone baseline models. The highest pooled balanced accuracy of 0.71 is achieved using an MLP classification head with a frozen backbone. Furthermore, the MLP classification head outperforms the fully connected classification head by two percentage points in the baseline experiments. This suggests that introducing nonlinear transformations into the classification head may facilitate the extraction of discriminative information from the pre-trained feature representations of Swin.
+
+% For Swin transformer the addition of PEFt finetunning did not improve the performance engagment estimation, the linear probing model with the frozen transformer models had better performance. The MLP classification head performed better than the fully connect layer classification head. In this case the introduction of nonlinear activation in the classification head works in favor.
+
+% Shuffle transformer has improvements with both the peft finetunning methods (LoRA and adapter). The model with adapters finetunning has achived higher balanced accuracy when compared to the shuffle finetunned models with LoRA. Compared to linearp probing with MLP classification head, adapter with MLP scores 8 points higher. In the bseline linear robing model seems to reduce the performance of shuffle by 2 points, whereas the LoRa finetunning with both classification head seeem to maintain the same score of 0.62
+
+In contrast, Shuffle benefits from both LoRA and adapter fine-tuning. The highest pooled balanced accuracy of 0.66 is achieved through adapter fine-tuning with an MLP classification head, representing an improvement of eight percentage points over the corresponding frozen backbone baseline and four percentage points over both LoRA fine-tuned variants. Although introducing an MLP classification head reduces the pooled balanced accuracy of the frozen backbone baseline from 0.60 to 0.58, both LoRA fine-tuned variants achieve a pooled balanced accuracy of 0.62. These observations suggest that adapting the pre-trained feature representations is more beneficial for Shuffle than solely increasing the complexity of the classification head.
+
+SwinV2 transformer seems to perform better with fully connected classification head than the MLP classification head in the baseline linear probing models as well as LoRA finetunned models.These results indicate that increasing the complexity of the classification head does not necessarily improve classification performance for SwinV2
+
+XCiT exhibits mixed results across the evaluated adaptation strategies. LoRA fine-tuning with an MLP classification
+head results in a reduction of three percentage points compared with the corresponding frozen backbone baseline.
+Conversely, LoRA fine-tuning with a fully connected classification head improves pooled balanced accuracy from 0.55 to 0.60. The highest pooled balanced accuracy of 0.61 is achieved through adapter fine-tuning with an MLP classification head, representing an improvement of four percentage points over the corresponding frozen backbone baseline.
+
+Across the four evaluated vision transformer architectures, three achieve their highest pooled balanced accuracy through parameter-efficient fine-tuning. In particular, adapter fine-tuning with an MLP classification head improves performance over the corresponding frozen backbone baseline for three of the four architectures. Similarly, LoRA fine-tuning with a fully connected classification head improves performance over its corresponding baseline for three architectures.
+
+% may add the ones bellow
+
+% Overall, parameter-efficient fine-tuning does not
+% universally outperform the frozen backbone baseline models.
+% While the improvements observed for Shuffle, SwinV2 and
+% XCiT suggest that adapting the pre-trained feature
+% representations can be beneficial, the results obtained
+% for Swin demonstrate that competitive or superior
+% classification performance can also be achieved without
+% backbone adaptation. Furthermore, the effectiveness of
+% increasing the complexity of the classification head
+% varies across the evaluated architectures.
+
+% These findings suggest that the effectiveness of
+% parameter-efficient fine-tuning depends on the underlying
+% transformer architecture, the adaptation mechanism and
+% the suitability of the pre-trained feature representations
+% for the downstream engagement classification task.
+% Consequently, neither a single fine-tuning method nor
+% a single classification head architecture can be
+% considered universally optimal across the evaluated
+% vision transformers.
+
+
+% Conversely, the improvements observed for Shuffle, SwinV2 and XCiT suggest that adapting the pre-trained
+% feature representations can be beneficial for certain architectures. Overall, parameter-efficient fine-tuning does not universally outperform the frozen backbone baseline models. Its effectiveness appears to depend on the underlying transformer architecture and the suitability of its pre-trained feature representations for the downstream engagement classification task.
+
+
+\subsection{Comparison of LoRA and Adapter Fine-Tuning}
+
+Table~\ref{tab:lora_adapter_mlp_comparison} presents a
+comparison of the pooled balanced accuracy achieved by
+LoRA and adapter fine-tuned vision transformers with an
+MLP classification head across the three training
+configurations. The comparison aims to investigate the
+effectiveness of the two parameter-efficient fine-tuning
+methods while maintaining consistency in the classification
+head architecture.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Performance comparison of LoRA and adapter fine-tuned
+    vision transformers with an MLP classification head across
+    different training configurations.}
+    \label{tab:lora_adapter_mlp_comparison}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{llccc}
+    \toprule
+    Configuration & ViT Model & LoRA + MLP & Adapter + MLP & Adapter $-$ LoRA \\
+    \midrule
+
+    \multirow{4}{*}{1}
+    & Shuffle & 0.62 & 0.66 &  0.04 \\
+    & Swin    & 0.68 & 0.67 & $-0.01$ \\
+    & SwinV2  & 0.64 & 0.67 &  0.03 \\
+    & XCiT    & 0.54 & 0.61 &  0.07 \\
+
+    \midrule
+
+    \multirow{4}{*}{2}
+    & Shuffle & 0.61 & 0.60 & $-0.01$ \\
+    & Swin    & 0.66 & 0.64 & $-0.02$ \\
+    & SwinV2  & 0.62 & 0.65 &  0.03 \\
+    & XCiT    & 0.58 & 0.60 &  0.02 \\
+
+    \midrule
+
+    \multirow{4}{*}{3}
+    & Shuffle & 0.59 & 0.62 &  0.03 \\
+    & Swin    & 0.66 & 0.64 & $-0.02$ \\
+    & SwinV2  & 0.67 & 0.63 & $-0.04$ \\
+    & XCiT    & 0.56 & 0.63 &  0.07 \\
+
+    \bottomrule
+    \end{tabular}%
+    }
+\end{table}
+
+When comparing LoRA and adapter fine-tuning with an MLP classification head, adapter fine-tuning achieves higher pooled balanced accuracy in seven of the twele available model and training configuration combinations.
+In particular, XCiT consistently benefits from adapter fine-tuning compared with LoRA across all three training configurations. The largest improvements are observed in Configurations 1 and 3, where adapter fine-tuning outperforms LoRA by seven percentage points.
+
+In contrast, Swin consistently achieves higher pooled balanced accuracy with LoRA across all three training configurations, although the differences are relatively small, ranging from one to two percentage points. This observation is consistent with the hypothesis discussed in the previous section that increasing the number of trainable parameters does not necessarily improve the classification performance of Swin.
+
+For Shuffle, adapter fine-tuning achieves higher pooled balanced accuracy in Configurations 1 and 3, whereas LoRA achieves a marginally higher balanced accuracy in Configuration 2. Similarly, SwinV2 benefits from adapter fine-tuning in Configurations 1 and 2, with improvements of three percentage points in both configurations.However, LoRA outperforms adapter fine-tuning by four percentage points in Configuration 3. These observations suggest that the relative effectiveness of the two fine-tuning methods for Shuffle and SwinV2 is also influenced by the composition of the training data.
+
+Overall, while Swin consistently favours LoRA and XCiT consistently favours adapter fine-tuning, the better performing PEFT method for Shuffle and SwinV2 varies depending on the training configuration. These findings suggest that the relative effectiveness of LoRA and adapter fine-tuning depends not only on the underlying
+transformer architecture but also on the composition of the training data. Consequently, no single PEFT method can be considered universally optimal across the evaluated vision transformer architectures and training configurations.
+
+
+% need to edit
+% For Shuffle, adapter fine-tuning achieves higher pooled balanced accuracy in Configurations 1 and 3, whereas LoRA achieves a marginally higher performance in Configuration 2.
+
+% Similarly, SwinV2 benefits from adapter fine-tuning in Configurations 1 and 2. However, LoRA achieves a higher
+% pooled balanced accuracy in Configuration 3.
+
+% The observed differences may be associated with the distinct adaptation mechanisms employed by the two PEFT
+% methods. While LoRA introduces trainable low-rank updates to selected weight matrices the attention modules, AdaptMLP adapters introduce additional trainable transformations into the model. These mechanisms may differ in their ability to adapt the feature representations of different transformer architectures.
+
+% Along with the mechanisms of the adaptation another factor to consider is the trainable parameters as adapter contains more trainable parameters than LoRA. XCiT could benefit from this too.
+
+Nevertheless, the results do not establish the universal superiority of either fine-tuning method. Although adapter
+fine-tuning achieves higher pooled balanced accuracy more frequently in the available comparisons, the effectiveness of each method remains dependent on the model architecture and training data composition.
+
+% \subsection{Influence of the Classification Head Architecture}
+
+% \subsection{Influence of Multi-Dataset Training on Classification Performance}
+
+% \subsection{Cross-Dataset Generalisation}
+
+\subsection{Cross-Dataset Generalisation}
+
+% The ability to generalise to unseen datasets is an
+% important consideration for engagement recognition
+% systems, particularly when deployed in environments
+% that differ from the training conditions.
+
+% Under Configuration 1, all evaluated models were trained
+% exclusively on EngageNet and subsequently evaluated on
+% the unseen DAiSEE and SEMPI test datasets. The generally
+% lower balanced accuracy observed on these datasets
+% indicates that the models encounter difficulties in
+% generalising beyond the original training domain.
+
+% To investigate whether incorporating additional training
+% domains improves generalisation, the performance on
+% SEMPI was compared between Configurations 1 and 2.
+% Since SEMPI was not included in the training data in
+% either configuration, changes in classification
+% performance provide an indication of the influence of
+% incorporating DAiSEE into the training process on
+% unseen-domain generalisation.
+
+% LoRA fine-tuning with an MLP classification head
+% demonstrates the most consistent improvements in this
+% comparison, with all four vision transformer
+% architectures achieving higher balanced accuracy on
+% SEMPI following the inclusion of DAiSEE.
+
+% In contrast, the frozen backbone models with a linear
+% classification head and the LoRA fine-tuned models with
+% a fully connected classification head exhibit
+% architecture-dependent improvements.
+
+% These observations suggest that the combination of
+% LoRA fine-tuning and a nonlinear classification head
+% may facilitate learning feature representations that
+% are more transferable across dataset domains. However,
+% the consistency of the observed improvements does not
+% necessarily imply that this approach achieves the
+% highest absolute performance on unseen datasets.
+
+% Furthermore, improvements observed on SEMPI in
+% Configuration 3 should be distinguished from improvements
+% in unseen-domain generalisation, since SEMPI is included
+% in the training data in this configuration.
+
+% Overall, the results highlight the potential benefits
+% of multi-dataset training for cross-dataset generalisation,
+% while also demonstrating that these benefits are not
+% uniform across model architectures and fine-tuning
+% approaches.
+
+\section{Comparison of Video Transformer Models}
+
+
+%     Your main contributions go here
+
+%     \section{Proposed algorithm}
+
+%     \section{Implementation details}
 \end{document}
