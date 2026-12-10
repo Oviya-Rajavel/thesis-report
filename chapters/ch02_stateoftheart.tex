@@ -23,9 +23,15 @@
 
     The authors of \cite{alarefah2025transformer} introduce a hybrid architecture that integrates a Vision Transformer (ViT) with Long Short-Term Memory (LSTM) networks under a few-shot learning (FSL) framework for engagement estimation. In their approach, the TransFace ViT model is utilized for spatial feature extraction, while the LSTM component models temporal dependencies across video frames. The incorporation of few-shot learning allows the model to generalize effectively under limited labeled data conditions.
 
-    In \cite{mandia2025transformer}, the authors introduce a pure multi-view transformer architecture for video based engagment estimation. It utilizes RGB video sequences as input and employs a Multi-task Cascaded Convolutional Neural Network (MTCNN) to detect and extract facial regions from individual video frames. It also uses attention-based sequence pooling to aggregate information from all tokens. The proposed approach was evaluated on multiple benchmark datasets, including DAiSEE, YawDD, BAUM-1, and UTA-RLDD, where it demonstrated state-of-the-art performance.
+    In \cite{mandia2025transformer}, the authors introduce a pure multi-view transformer architecture for video based engagment estimation. It utilizes RGB video sequences as input and employs a Multi-task Cascaded Convolutional Neural Network (MTCNN) to detect and extract facial regions from individual video frames. It also uses attention-based sequence pooling to aggregate information from all tokens. The proposed approach was evaluated on multiple benchmark datasets, including DAiSEE, YawDD, BAUM-1, and UTA-RLDD.
 
-    In \cite{vedernikov2026priornet} a prior-guided framework for engagement estimation from facial video sequences. The approach employs a pretrained SVFAP (Self-supervised Video Facial Affect Perceiver) backbone adapted through LoRA (Low-rank adaptation), a parameter-efficient fine-tuning technique. The input images were given to a OpenCV SSD based face detector with a ResNet-10 backbone to crop the users faces. Additionally, the framework incorporates a zero-frame placeholders to preserve missing facial information and an uncertainty-aware loss function to address subjective engagement annotations. The proposed method achieved accuracies of 73.58\% and 69.06\% on EngageNet and DAiSEE, respectively, and weighted F1 scores of 0.515 and 0.780 on DREAMS and PAFE, respectively.
+    In \cite{vedernikov2026priornet} a prior-guided framework for engagement estimation from facial video sequences. The approach employs a pretrained SVFAP (Self-supervised Video Facial Affect Perceiver) backbone adapted through LoRA (Low-rank adaptation), a parameter-efficient fine-tuning technique. The input images were given to a OpenCV SSD based face detector with a ResNet-10 backbone to crop the users faces. Additionally, the framework incorporates a zero-frame placeholders to preserve missing facial information and an uncertainty-aware loss function to address subjective engagement annotations. The proposed method was evaluated on EngageNet, DAiSEE, DREAMS and PAFE
+    
+    % The proposed method achieved accuracies of 73.58\% and 69.06\% on EngageNet and DAiSEE, respectively, and weighted F1 scores of 0.515 and 0.780 on DREAMS and PAFE, respectively.
+
+    In \cite{penchala2026learning}, six Vision Transformer-based models were fine-tuned on the ChildPlay Gaze dataset to classify behavioural and collaborative engagement in children. The models evaluated in this study include ViT (Vision Transformer), DeiT (Data-efficient Image Transformer), Swin Transformer, ViTGaze, APViT and GazeTR. The authors curated the dataset by annotating images extracted from video recordings into four engagement categories: engaged, not engaged, collaborative and not collaborative. All six models were initialised with pretrained weights obtained from large-scale image datasets and subsequently fine-tuned for engagement classification. 
+
+    % In \cite{penchala2026learning} six vision transformer models were finetunned on the Child-Play gaze dataset to classify behavioural and collabrative engaement. The six ViTs used in the paper includes:ViT (Vision Transformer),DeiT (Data-effcient Image  Transformer), Swin Transformer, VitGaze, APVit  and GazeTR. The pretrained weights was intialised with and the backbone along with hte classification head where finetuned.
 
     \section{Fine-tuning Transformers}
 
@@ -49,28 +55,28 @@
         on Top-1 image classification accuracy and model parameter count.}
         \label{tab:transformer_comparison}
         \resizebox{\textwidth}{!}{
-        \begin{tabular}{llcc}
+        \begin{tabular}{llc}
         \toprule
         \textbf{Reference} & \textbf{Transformer} & 
-        \textbf{Top-1 Accuracy (\%)} & \textbf{Parameters} \\
+        \textbf{Top-1 Accuracy (\%)}  \\
         \midrule
         % Zhang et al.\cite{zhang2021rest} & ResT & 79.6 & 13.66M \\
-        Yang et al.\cite{yang2021focal} & Focal Transformer & 83.8 & 89.8M \\
-        Wang et al.\cite{wang2023crossformer++} & CrossFormer & 82.5 & 30.7M \\
-        Chen et al.\cite{chen2021regionvit} & RegionViT & 83.4 & 42M \\
-        Zhang et al.\cite{zhang2021multi} & Multi-Scale Vision Longformer & 83.7 & 55.7M \\
-        Chen et al.\cite{chen2021crossvit} & CrossViT & 82.8 & 44.3M \\
-        Li et al.\cite{li2023localvit} & LocalViT & 80.8 & 22.4M \\
-        Zhang et al.\cite{zhang2022nested} & NesT & 83.8 & 68M \\
-        Xu et al.\cite{xu2021co} & CoaT & 81.0 & 10M \\
+        Yang et al.\cite{yang2021focal} & Focal Transformer & 83.8 \\
+        Wang et al.\cite{wang2023crossformer++} & CrossFormer & 82.5  \\
+        Chen et al.\cite{chen2021regionvit} & RegionViT & 83.4 \\
+        Zhang et al.\cite{zhang2021multi} & Multi-Scale Vision Longformer & 83.7 \\
+        Chen et al.\cite{chen2021crossvit} & CrossViT & 82.8\\
+        Li et al.\cite{li2023localvit} & LocalViT & 80.8  \\
+        Zhang et al.\cite{zhang2022nested} & NesT & 83.8  \\
+        Xu et al.\cite{xu2021co} & CoaT & 81.0 \\
         \rowcolor[HTML]{D9EAD3}
-        El-Nouby et al.\cite{ali2021xcit} & Cross-Covariance Image Transformers (XCiT) & 86.0 & 189M \\
+        El-Nouby et al.\cite{ali2021xcit} & Cross-Covariance Image Transformers (XCiT) & 86.0 \\
         \rowcolor[HTML]{D9EAD3}
-        Liu et al.\cite{liu2021swin} & Swin Transformer & 87.3 & 197M \\
+        Liu et al.\cite{liu2021swin} & Swin Transformer & 87.3  \\
         \rowcolor[HTML]{D9EAD3}
-        Huang et al.\cite{huang2021shuffle} & Shuffle Transformer & 84.0 & 88M \\
+        Huang et al.\cite{huang2021shuffle} & Shuffle Transformer & 84.0 \\
         \rowcolor[HTML]{D9EAD3}
-        Liu et al.\cite{liu2022swin} & Swin V2 & 84.0 & 3B \\
+        Liu et al.\cite{liu2022swin} & Swin V2 & 84.0 \\
         % \rowcolor[HTML]{D9EAD3}
         % Sim{\'e}oni et al.\cite{simeoni2025dinov3} & DINOv3 & 87.2 & 7B \\
         \bottomrule
@@ -82,11 +88,11 @@
 
     Cross-Covariance Image Transformers (XCiT) address the quadratic complexity in time and memory limitations  associated with conventional self-attention when processing high-resolution images. Rather than calculating attention between individual image tokens, XCiT employs a transposed attention mechanism that captures dependencies across feature channels. Consequently, the computational complexity scales linearly with the number of tokens, facilitating the processing of larger input images while maintaining competitive classification accuracy \cite{ali2021xcit}.
 
-    The Swin Transformer is a hierarchical transformer. It progressively merges feature maps in deeper layers to build multi-scale representations. Instead of performing global self-attention, the architecture restricts  attention computations to individual, non-overlapping local windows. The window partitioning between consecutive layers are shifted to enable cross-window information exchange, while maintaining computational efficiency [31].
+    The Swin Transformer is a hierarchical transformer. It progressively merges feature maps in deeper layers to build multi-scale representations. Instead of performing global self-attention, the architecture restricts  attention computations to individual, non-overlapping local windows. The window partitioning between consecutive layers are shifted to enable cross-window information exchange, while maintaining computational efficiency \cite{liu2021swin}.
 
     Swin Transformer V2 extends the original architecture to support larger model capacities and higher input resolutions, with model variant containing up to three billion parameters. Several architectural  modifications are introduced to address the challenges associated with large-scale training. First, residual post-normalization is employed to regulate the magnitude of activations across successive layers. Unlike conventional pre-normalization, this approach applies layer normalization to the output of the residual branch before it is added to the shortcut connection. Second, the conventional dot-product attention mechanism is replaced by scaled cosine attention, which reduces the sensitivity of attention scores to variations in feature magnitudes and contributes to improved training stability. Log-spaced continuous bias technique is used to transfer knowledge from pre-trained models at low-resolution images and windows to their higher resolution counterparts. A lightweight neural network generates relative position biases from logarithmically transformed spatial coordinates, allowing positional information learned during pretraining to be adapted to different window dimensions.
 
-    The Shuffle Transformer [32] captures long-range cross-window interactions by rearranging tokens across local attention windows allowing the model to learn relationships between spatially separated regions. An inverse shuffle restores the original spatial arrangement after attention computation. Additionally, depth-wise convolution within the residual connection reduces grid artifacts caused by limited attention window sizes.
+    The Shuffle Transformer \cite{huang2021shuffle} captures long-range cross-window interactions by rearranging tokens across local attention windows allowing the model to learn relationships between spatially separated regions. An inverse shuffle restores the original spatial arrangement after attention computation. Additionally, depth-wise convolution within the residual connection reduces grid artifacts caused by limited attention window sizes.
 
      \section{Survey of Video Transformers}
 
@@ -133,6 +139,8 @@
     Engagement estimation in real time is more complex and in within-domain evaluation scenarios,do not always perform well in real time as, in real-life scenarios where domain shifts frequently occur \cite{muller2024multimediate}. Hence cross dataset validation, where a model is trained on one dataset and tested on other will allow us to understand the models genralisation better. This also helps as the data collection for engagment estimation is an expensive process.
 
     PEFT based finetuning is coputationally less expensive and seems to work good with less data \cite{tenagyei2026beyond}. Also it could mitigate catestropic forgetting. AdaptFormer (adapaters for vision transformers) apply less than 2\% of extra traniable parameters in the models and has significantly outperformed the existing 100\% fully fine-tuned models on action recognition benchmarks \cite{chen2022adaptformer}. wheare as LoRA finetunning has also achived better performance than the fully trained vision transformer models \cite{bafghi2024parameter}. 
+
+    
 
 
 
