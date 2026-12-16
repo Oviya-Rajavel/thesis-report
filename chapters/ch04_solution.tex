@@ -25,13 +25,13 @@
 
 \section{Baseline Results}
         
-\subsection{Baseline Results for VT with Fully-Connected layer for Classification
+\subsection{Baseline Results for VT with a Fully-Connected layer for Classification
 Head}
 
         \begin{table}[!htbp]
     \centering
     \caption{Pooled balanced accuracy of video transformers
-    with a FC classification head across different training
+    with an FC classification head across different training
     configurations. All models are evaluated on the pooled test
     sets of EngageNet, DAiSEE, and SEMPI. Bold values indicate
     the best performance within each training configuration.}
@@ -63,7 +63,7 @@ Head}
     \end{tabular}
 \end{table}
 
-For the baseline models with fully connected classification head, the pooled balanced accuracy of the video transformers (MViTv2, Video Swin and ViViT) across the three training configurations is shown in Table~\ref{tab:video_vit_fc_pooled_balanced_accuracy}. Among the evaluated models, MViTv2 consistently achieves the highest pooled balanced accuracy across all three training configurations. It achieves a balanced accuracy of 0.67 in Configuration 1, which increases to 0.68 in Configuration 2 and reaches 0.69 in Configuration 3. This indicates a gradual improvement in the overall performance of MViTv2 as additional datasets are incorporated into the training configuration.
+For the baseline models with a fully connected classification head, the pooled balanced accuracy of the video transformers (MViTv2, Video Swin and ViViT) across the three training configurations is shown in Table~\ref{tab:video_vit_fc_pooled_balanced_accuracy}. Among the evaluated models, MViTv2 consistently achieves the highest pooled balanced accuracy across all three training configurations. It achieves a balanced accuracy of 0.67 in Configuration 1, which increases to 0.68 in Configuration 2 and reaches 0.69 in Configuration 3. This indicates a gradual improvement in the overall performance of MViTv2 as additional datasets are incorporated into the training configuration.
 
 Video Swin achieves a pooled balanced accuracy of 0.60, 0.58 and 0.64 across Configurations 1, 2 and 3, respectively. Although its performance decreases slightly when DAiSEE is introduced in Configuration 2, it improves in Configuration 3, where all three datasets are included in training. Similarly, ViViT achieves balanced accuracy scores of 0.61, 0.59 and 0.62 across the three configurations. ViViT performs slightly better than Video Swin in Configurations 1 and 2, whereas Video Swin outperforms ViViT in Configuration 3.
 
@@ -184,7 +184,7 @@ Overall, MViTv2 demonstrates the strongest baseline performance among the three 
     \end{tabular}
 \end{table}
 
-In Configuration 1, for EngageNet MViTv2 is the best performing model, whereas for DAiSEE it is the ViViT model and for SEMPI MViTv2 and ViViT ties at 0.52. In Configuration 2, MViTv2 maintains the highest balanced accuracy on the EngageNet test set. On the DAiSEE test set, Video Swin achieves the highest balanced accuracy of 0.63, outperforming MViTv2 and ViViT. For the SEMPI test set, which remains unseen during training, MViTv2 achieves the highest balanced accuracy of 0.53, followed by Video Swin with 0.51 and ViViT with 0.50.
+In Configuration 1, for EngageNet, MViTv2 is the best-performing model, whereas for DAiSEE it is the ViViT model, and for SEMPI, MViTv2 and ViViT tie at 0.52. In Configuration 2, MViTv2 maintains the highest balanced accuracy on the EngageNet test set. On the DAiSEE test set, Video Swin achieves the highest balanced accuracy of 0.63, outperforming MViTv2 and ViViT. For the SEMPI test set, which remains unseen during training, MViTv2 achieves the highest balanced accuracy of 0.53, followed by Video Swin with 0.51 and ViViT with 0.50.
 
 The inclusion of DAiSEE in Configuration 2 therefore results in different performance changes across the evaluated architectures. On the unseen SEMPI test set, MViTv2 exhibits a marginal improvement from 0.52 to 0.53, whereas Video Swin improves from 0.48 to 0.51. In contrast, ViViT experiences a slight decrease from 0.52 to 0.50. These results suggest that incorporating an additional training domain can improve generalisation to an unseen dataset, although the extent of this improvement depends on the architecture.
 
@@ -198,7 +198,7 @@ Furthermore, the results highlight the influence of training dataset composition
 
 \subsection{Baseline Results for Video Transformers with MLP Classification Head}
     
-Based on validation balanced accuracy, the selected classification head configurations for the video transformer models are presented in Table~\ref{tab:vt_selected_mlp_configurations}. The configurations were selected following the grid search to identify the most suitable MLP architecture for each pretrained video transformer backbone. The selected configurations were subsequently retained for LoRA and adapter fine-tuning with an MLP classification.
+Based on validation balanced accuracy, the selected classification head configurations for the video transformer models are presented in Table~\ref{tab:vt_selected_mlp_configurations}. The configurations were selected following the grid search to identify the most suitable MLP architecture for each pretrained video transformer backbone. The selected configurations were subsequently retained for LoRA and adapter fine-tuning with an MLP classification head.
 
 For MViTv2, the fully connected (FC) classification head achieved the highest validation balanced accuracy of 0.80. Therefore, the FC head was retained for this model rather than introducing an additional MLP classification head. 
 
@@ -238,7 +238,7 @@ Overall, the pooled results indicate that the relative performance of Video Swin
 
 \begin{table}[!htbp]
     \centering
-    \caption{Pooled balanced accuracy of video transformers MLP classification head
+    \caption{Pooled balanced accuracy of video transformers with an MLP classification head
     across different training configurations. All models are evaluated
     on the pooled test sets of EngageNet, DAiSEE, and SEMPI.
     Highlighted values indicate the best performance within each
@@ -395,16 +395,16 @@ In Configuration 3, where EngageNet, DAiSEE and SEMPI are all included in the tr
 
 Overall, the results indicate that the relative generalisation performance of Video Swin and ViViT depends on the composition of the training datasets. ViViT demonstrates better performance when evaluated on unseen domains in the first two configurations, whereas Video Swin achieves stronger performance when all three datasets are represented during training. Furthermore, the pooled results show that Video Swin achieves its highest performance in Configuration 3, with a balanced accuracy of 0.69. These findings suggest that ViViT provides comparatively better generalisation to unseen datasets under limited training-domain conditions, while Video Swin benefits more from the inclusion of multiple training domains.
 
-\subsection{Comparitive Discussion of VT Baseline Results}
+\subsection{Comparative Discussion of VT Baseline Results}
 
-When comparing the baseline models results of video transformers with fully connected and MLP classification head. It could be seen that MViTV2 prefers FC classification head in the selected configuration and achieves the best overall performance among the evaluated models with FC classification head. 
+When comparing the baseline models' results of video transformers with fully connected and MLP classification heads, it could be seen that MViTv2 prefers the FC classification head in the selected configuration and achieves the best overall performance among the evaluated models with the FC classification head. 
 
 For Video Swin Transformer, the results are mixed. The MLP head performs slightly better in Configuration 1 and by five percentage points in Configuration 3, whereas the FC head achieves a two-percentage-point improvement in Configuration 2. Similarly, ViViT shows no consistent preference for either classification head, with both FC and MLP achieving slightly better results depending on the configuration.
 
 Overall, the results suggest that the optimal classification head depends on the video transformer architecture and configuration, rather than one head consistently outperforming the other.
 
 
-\section{LORA Adaptation Results}
+\section{LoRA Adaptation Results}
 
 
 \subsection{LoRA Fine-tuning Results for VT with a Fully-Connected Classification Head}
@@ -592,9 +592,9 @@ Overall, the results indicate that ViViT demonstrates relatively consistent perf
 
 
 
-\subsection{LoRA Fine-Tuning Results for VT with a MLP as Classification Head}
+\subsection{LoRA Fine-Tuning Results for VT with an MLP as Classification Head}
 
-Across the three training configurations, the pooled balanced accuracy of the LoRA fine-tuned video transformers with a MLP classification head is shown in Table~\ref{tab:vtlora_mlp_pooled_balanced_accuracy}.
+Across the three training configurations, the pooled balanced accuracy of the LoRA fine-tuned video transformers with an MLP classification head is shown in Table~\ref{tab:vtlora_mlp_pooled_balanced_accuracy}.
 
 \begin{table}[!htbp]
     \centering
@@ -866,7 +866,7 @@ Under Configuration~1, the baseline video transformers are compared with LoRA fi
     }
 \end{table*}
 
-The results show that ViViT is the only model benefiting from LoRA fine-tuning, achieving a slight improvement of two-percentage-point with the FC classification head. In contrast, MViTv2 and Video Swin show slight performance reductions of two and one percentage points, respectively.
+The results show that ViViT is the only model benefiting from LoRA fine-tuning, achieving a slight improvement of two percentage points with the FC classification head. In contrast, MViTv2 and Video Swin show slight performance reductions of two and one percentage points, respectively.
 
 When using the MLP classification head, LoRA does not improve performance for Video Swin or ViViT, with both models maintaining their baseline results. This suggests that adapting the backbone through LoRA does not necessarily provide additional benefits over training the classification head alone. Overall, compared with the vision transformer models, LoRA fine-tuning provides less significant performance improvements for the selected video transformer architectures.
 
@@ -904,7 +904,7 @@ The effect of training dataset diversity is evaluated by comparing Configuration
         \centering
         \includegraphics[width=0.8\textwidth]{images/Figure2_dumbbell_mvitv2.pdf}
         \caption{Effect of training dataset diversity on the 
-    generalisation performance of MViTV2 on the unseen SEMPI 
+    generalisation performance of MViTv2 on the unseen SEMPI 
     dataset. Annotated values represent changes in balanced 
     accuracy in percentage points (pp).}
         \label{fig:mvitv2_dumbel}
@@ -916,7 +916,7 @@ Figure~\ref{fig:mvitv2_dumbel} illustrates the effect of introducing DAiSEE into
         \centering
         \includegraphics[width=0.8\textwidth]{images/Figure2_dumbbell_video_swin.pdf}
         \caption{Effect of training dataset diversity on the 
-    generalisation performance of Vide Swin on the unseen SEMPI 
+    generalisation performance of Video Swin on the unseen SEMPI 
     dataset. Annotated values represent changes in balanced 
     accuracy in percentage points (pp).}
         \label{fig:video_swin_dumbel}
@@ -928,7 +928,7 @@ As shown in Figure~\ref{fig:video_swin_dumbel}, introducing DAiSEE alongside Eng
         \centering
         \includegraphics[width=0.8\textwidth]{images/Figure2_dumbbell_vivit.pdf}
         \caption{Effect of training dataset diversity on the 
-    generalisation performance of Vide Swin on the unseen SEMPI 
+    generalisation performance of Video Swin on the unseen SEMPI 
     dataset. Annotated values represent changes in balanced 
     accuracy in percentage points (pp).}
         \label{fig:vivit_dumbel}
