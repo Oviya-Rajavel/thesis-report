@@ -1553,7 +1553,7 @@ beneficial for Shuffle than increasing the complexity of the
 classification head alone.
 
 In contrast, Swin exhibits performance
-reductions across all four configurations, suggesting that adapting
+reductions across all four fine-tuning variants, suggesting that adapting
 its pre-trained representations does not provide additional benefits
 over the frozen backbone under the evaluated settings. The highest pooled balanced accuracy of 0.71 is achieved using an MLP classification head with a frozen backbone, which also represents the highest performance across all evaluated models and adaptation strategies. Furthermore, the MLP classification head outperforms the
 FC classification head by two percentage points in the baseline experiments. This suggests that the pre-trained feature representations of Swin are already well suited to the engagement classification task and may benefit more from non-linear transformations within the classification head than from parameter-efficient fine-tuning.
