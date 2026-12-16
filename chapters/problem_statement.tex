@@ -1,0 +1,97 @@
+%!TEX root = ../report.tex
+\documentclass[report.tex]{subfiles}
+
+\begin{document}
+\chapter{Problem Statement}
+
+Although recent studies have demonstrated the potential of transformer-based architectures for engagement estimation, a systematic comparison of the selected Vision Transformer architectures (Swin Transformer, Swin Transformer V2, Shuffle 
+Transformer, and XCiT) and Video Transformer architectures (MViTv2, Video Swin Transformer, and ViViT) under consistent 
+experimental conditions has not been identified in the reviewed literature. These architectures differ in their attention 
+mechanisms, feature representation strategies, and approaches to modelling spatial and temporal dependencies. Consequently, their suitability for capturing engagement-related behavioural cues may vary.
+
+The adaptation of the selected transformer architectures to engagement estimation using parameter-efficient 
+fine-tuning (PEFT) techniques, specifically Low-Rank Adaptation (LoRA) and adapter-based fine-tuning remains unexplored based on the current literature review.A comparison of these two fine-tuning techniques across the selected architectures is also lacking. Another research gap concerns the cross-dataset generalisation capabilities of transformer-based engagement estimation models. 
+
+The central problem addressed in this thesis is to investigate the suitability of the selected Vision Transformer and Video Transformer architectures for engagement estimation, evaluate the effectiveness of parameter-efficient fine-tuning (PEFT) techniques in adapting these architectures to the downstream task,  and 
+investigate the influence of single-dataset and multi-dataset training on engagement estimation performance and cross-dataset generalisation.
+
+% limited understanding of how different the selected Vision Transformer and Video Transformer architectures, in combination with parameter-efficient fine-tuning strategies, influence engagement estimation performance and cross-dataset generalisation.
+
+To address the identified research gaps, this thesis focuses 
+on the following objectives:
+
+\begin{itemize}
+
+    \item Establishing baseline performance through linear 
+    probing of pretrained Vision Transformer and Video 
+    Transformer architectures for engagement estimation.
+
+    \item Investigating the effectiveness of PEFT techniques, 
+    specifically LoRA and adapter-based fine-tuning, in 
+    adapting Vision Transformers (ViTs) pretrained on 
+    large-scale image datasets (ImageNet-1K, ImageNet-21K, 
+    and LVD-1689M) to the task of engagement estimation.
+
+    \item Investigating the effectiveness of PEFT techniques 
+    in adapting Video Transformers (VTs) pretrained on 
+    large-scale image datasets (ImageNet-21K and 
+    ImageNet-22K-ext) and action-centric video datasets 
+    (Kinetics and AVA) to the same downstream task.
+
+
+    \item Investigating the cross-dataset generalisation 
+    capabilities of the selected transformer architectures 
+    with the EngageNet, SEMPI, and DAiSEE datasets, and 
+    assessing the influence of different fine-tuning 
+    strategies on their generalisation performance.
+
+\end{itemize}
+
+Through these objectives, this thesis aims to identify suitable combinations of transformer architectures and parameter-efficient fine-tuning strategies for visual engagement estimation, considering both within-dataset performance and cross-dataset generalisation.
+
+% Estimating the engament of the user is useful in multiple scnearios including assitive robotics where HRI is present and online learning environments. As identified in the State of the Art chapter, existing 
+% engagement estimation approaches based on Dynamic Bayesian 
+% Networks and traditional machine learning techniques often 
+% rely on explicitly extracted behavioural features. Such 
+% approaches may have limited capabilities in capturing 
+% complex spatial relationships and long-range temporal 
+% dependencies. Transformer-based architectures provide an 
+% alternative approach by enabling the learning of spatial 
+% and spatiotemporal feature representations directly from 
+% visual input.
+
+% Although recent studies have demonstrated the potential of transformer-based architectures for engagement estimation, the suitability of the selected Vision Transformer (Swin, SwinV2, Shuffle, XCiT) and Video Transformer architectures (MViTV2, Swin Video Transformer, ViViT) for this task has not been compared against each other. These architectures differ in their attention mechanisms, feature representation strategies, and capabilities for modelling spatial and temporal dependencies. 
+
+% Parameter-efficient fine-tuning (PEFT) techniques, such as Low-Rank Adaptation (LoRA) and adapter-based fine-tuning, have shown improved performance but the effectiveness of these techniques across selected transformer architectures for engagement estimation remains unexplored.
+
+% Also the generalisation of the transformer models are not compared compared against the selected datasets: EngageNet, SEMPI and DaiSEE in the current state of the art.  models 
+% that demonstrate promising performance under within-dataset 
+% evaluation may experience performance degradation when 
+% applied to previously unseen datasets. Investigating 
+% cross-dataset generalisation is therefore essential for 
+% assessing the robustness and practical applicability of 
+% engagement estimation models. 
+
+% The central problem addressed in this thesis is the 
+% limited understanding of how different transformer 
+% architectures and parameter-efficient fine-tuning strategies 
+% influence engagement estimation performance, cross-dataset 
+% generalisation.
+
+% To address these gaps this thesis focuses on the following objectives:
+% \begin{itemize}
+% \item Establishing baseline performance through linear probing of 
+%     pretrained vision and video transformers for engagement estimation.
+
+%     \item Investigating the effectiveness of PEFT methods in adapting 
+%     Vision Transformers (ViTs) pretrained on large-scale image datasets 
+%     (ImageNet-1K, ImageNet-21K, and LVD-1689M) to the task of engagement 
+%     estimation.
+
+%     \item Investigating the effectiveness of PEFT methods in adapting 
+%     Video Transformers (VTs) pretrained on large-scale image datasets 
+%     (ImageNet-21K and ImageNet-22K-ext) and action-centric video datasets 
+%     (Kinetics and AVA) to the same downstream task.
+% \end{itemize}
+
+\end{document}

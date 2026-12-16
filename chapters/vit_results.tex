@@ -1,0 +1,2227 @@
+%!TEX root = ../report.tex
+\documentclass[report.tex]{subfiles}
+\begin{document}
+\definecolor{configgray}{RGB}{235,235,235}
+\definecolor{bestrow}{RGB}{225,237,248}
+
+\definecolor{bestrow}{RGB}{225,237,248}
+
+\newcommand{\configrow}{\rowcolor{gray!15}}
+
+\newcommand{\highlightbest}{%
+    \rowcolor{bestrow}\cellcolor{white}%
+}
+% \newcommand{\configrow}{%
+%     \rowcolor{gray!15}[0pt][0pt]%
+% }
+
+% \newcommand{\highlightbest}{%
+%     \rowcolor{bestrow}[6pt][0pt]%
+%     \cellcolor{white}[0pt][6pt]%
+% }
+
+ \chapter{Vision Transformer Results and Discussion}
+\section{Baseline Results}
+
+    \subsection{Baseline Results for ViT with Fully-Connected layer for Classification Head}
+
+    \begin{table}[!htbp]
+    \centering
+    \caption{Pooled balanced accuracy of baseline vision transformers
+    with a fully connected (FC) classification head across different
+    training configurations. All models are evaluated on the pooled
+    test sets of EngageNet, DAiSEE, and SEMPI. Bold values indicate
+    the best performance within each training configuration.}
+    \label{tab:vit_pooled_balanced_accuracy}
+
+    \small
+    \setlength{\tabcolsep}{10pt}
+    \renewcommand{\arraystretch}{1.5}
+
+    \begin{tabular}{@{}clcccc@{}}
+        \toprule
+        & & \multicolumn{4}{c}{\textbf{ViT Model}} \\
+        \cmidrule(lr){3-6}
+        \textbf{Configuration}
+        & \textbf{Training / Validation Set}
+        & \textbf{Shuffle}
+        & \textbf{Swin}
+        & \textbf{SwinV2}
+        & \textbf{XCiT} \\
+        \midrule
+        1 & EngageNet
+        & 0.60 & \textbf{0.69} & 0.67 & 0.55 \\
+
+        2 & EngageNet + DAiSEE
+        & 0.56 & \textbf{0.65} & 0.63 & 0.51 \\
+
+        3 & EngageNet + DAiSEE + SEMPI
+        & 0.60 & 0.60 & \textbf{0.61} & 0.54 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+    Table~\ref{tab:vit_pooled_balanced_accuracy} presents the pooled balanced accuracy of the selected vision transformers (Shuffle, Swin, SwinV2 and XCiT) for the baseline models with fully connected classification head across the three training configurations. In this baseline setting, the pretrained backbones remain frozen, and only the fully connected classification head is trained. The results provide a baseline for evaluating the effectiveness of frozen pretrained visual representations for engagement recognition.
+   
+    Among the evaluated models, Swin and SwinV2 generally demonstrate better performance than Shuffle and XCiT. Swin achieves the highest pooled balanced accuracy in Configurations 1 and 2, with scores of 0.69 and 0.65, respectively, whereas SwinV2 achieves the highest score of 0.61 in Configuration 3.
+    
+    Shuffle achieves a pooled balanced accuracy of 0.60 in both Configurations 1 and 3. However, in Configuration 2 results in a decrease of four percentage points. XCiT consistently exhibits the lowest pooled balanced accuracy across all three configurations, with scores ranging from 0.51 to 0.55.
+
+    Overall, Swin demonstrates the strongest baseline performance, followed by SwinV2. Notably, incorporating additional datasets into the training configuration does not consistently improve pooled balanced accuracy across the evaluated architectures.
+    
+    % The Table~\ref{tab:vit_pooled_balanced_accuracy} in shows the combined balanecd accuracy of all the configurations for the selected vision transformers (Xcit, Swin, Swinv2 and Shuffle). 
+
+    
+
+
+    % The Swin and Swinv2 have a better performance than shuffle and Xcit, whereas the Shuffle had 60\% balanced accuracy with both configuration 1 and configuration 3, in configuration 2 where the DAiSEE dataset is introduced to the training set there is a drop of 4\% in the balanced accuracy. XCIT is compareviley least performing baseline model. 
+
+    % The Table~\ref{tab:vit_individual_dataset_results} shows the linear probing models of the ViT transformers across individual test datasets and training configurations. As seen in the table the results of the EngageNet across all three configurations is better than DAiSEE and SEMPI dataset even in the configuration 3 where the model is trained with all three datasets. In the second configuration where DAiSEE dataset was introduced could be seen to increase the results of SEMPI test set too expect the swinv2 model. In XCIT Sempi results increase from 0.52 to 0.56, in Swin sempi results increased from 0.48 to 0.58, Swinv2 SEMPI test decrease from 0.60 to 0.57 and Shuffle 0.54 to 0.55. 
+
+   
+
+    % Furthermore, the inclusion of DAiSEE in Configuration 2 improves the balanced accuracy on the DAiSEE test set for all four models, with SwinV2 exhibiting the largest improvement from 0.51 to 0.63. Similarly, incorporating SEMPI into the training set in Configuration 3 improves the balanced accuracy on SEMPI for Shuffle, Swin and SwinV2, while XCiT maintains a balanced accuracy of 0.56.
+
+    % \textbf{REMOVE THIS}
+    % Despite these improvements, incorporating additional datasets does not consistently improve performance across all test datasets. This indicates a potential trade-off between dataset-specific classification performance and cross-dataset generalisation when using frozen pretrained representations.
+
+    \begin{table}[H]
+    \centering
+    \caption{Classification performance of frozen vision transformers
+    with a fully connected classification head across individual test
+    datasets and training configurations. Bold values indicate the
+    highest balanced accuracy for each test dataset within the
+    corresponding training configuration.}
+    \label{tab:vit_individual_dataset_results}
+
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{0.9}
+
+    \begin{tabular}{llccccc}
+        \toprule
+        \textbf{Test Set} & \textbf{ViT Model}
+        & \textbf{Accuracy} & \textbf{Precision}
+        & \textbf{Recall} & \textbf{F1 Score}
+        & \textbf{Balanced Accuracy} \\
+        \midrule
+
+        % Training configuration 1
+        \configrow
+        \multicolumn{7}{c}{
+            \textbf{Training / Validation: EngageNet}} \\
+        \addlinespace[2pt]
+
+        % \multirow{4}{*}{EngageNet}
+        & Shuffle & 0.78 & 0.86 & 0.86 & 0.86 & 0.68 \\
+        \highlightbest
+        & Swin    & 0.74 & 0.88 & 0.78 & 0.83 & \textbf{0.70} \\
+        & SwinV2  & 0.74 & 0.87 & 0.79 & 0.83 & 0.67 \\
+        \multirow{-4}{*}{EngageNet}
+        & XCiT    & 0.64 & 0.81 & 0.72 & 0.76 & 0.54 \\
+        \addlinespace[3pt]
+
+        % \multirow{4}{*}{SEMPI}
+        & Shuffle & 0.55 & 0.53 & 0.81 & 0.64 & 0.54 \\
+        & Swin    & 0.47 & 0.45 & 0.18 & 0.25 & 0.48 \\
+         \rowcolor{bestrow}
+        \cellcolor{white}
+        & SwinV2  & 0.60 & 0.59 & 0.63 & 0.61 & \textbf{0.60} \\
+        \multirow{-4}{*}{SEMPI}
+        & XCiT    & 0.52 & 0.52 & 0.72 & 0.60 & 0.52 \\
+        \addlinespace[3pt]
+
+        % \multirow{4}{*}{DAiSEE}
+        & Shuffle & 0.81 & 0.92 & 0.87 & 0.90 & 0.51 \\
+        \rowcolor{bestrow}
+        \cellcolor{white}
+        & Swin    & 0.83 & 0.92 & 0.90 & 0.91 & \textbf{0.52} \\
+        & SwinV2  & 0.91 & 0.92 & 0.99 & 0.95 & 0.51 \\
+        \multirow{-4}{*}{DAiSEE}
+        & XCiT    & 0.82 & 0.91 & 0.89 & 0.90 & 0.49 \\
+
+        \midrule
+
+        % Training configuration 2
+        \rowcolor{gray!15}
+        \multicolumn{7}{@{}c}{
+            \textbf{Training / Validation: EngageNet + DAiSEE}} \\
+        \addlinespace[2pt]
+
+        % \multirow{4}{*}{EngageNet}
+        \rowcolor{bestrow}
+        \cellcolor{white}
+        & Shuffle & 0.77 & 0.87 & 0.83 & 0.85 & \textbf{0.68} \\
+        & Swin    & 0.65 & 0.87 & 0.66 & 0.75 & 0.64 \\
+        \rowcolor{bestrow}
+        \cellcolor{white}
+        & SwinV2  & 0.71 & 0.88 & 0.74 & 0.80 & \textbf{0.68} \\
+        \multirow{-4}{*}{EngageNet}
+        & XCiT    & 0.55 & 0.78 & 0.59 & 0.67 & 0.49 \\
+        \addlinespace[3pt]
+
+        % \multirow{4}{*}{SEMPI}
+        & Shuffle & 0.55 & 0.53 & 0.87 & 0.66 & 0.55 \\
+        \rowcolor{bestrow}
+        \cellcolor{white}
+        & Swin    & 0.58 & 0.64 & 0.37 & 0.47 & \textbf{0.58} \\
+        & SwinV2  & 0.57 & 0.57 & 0.61 & 0.59 & 0.57 \\
+        \multirow{-4}{*}{SEMPI}
+        & XCiT    & 0.56 & 0.55 & 0.73 & 0.62 & 0.56 \\
+        \addlinespace[3pt]
+
+        % \multirow{4}{*}{DAiSEE}
+        & Shuffle & 0.63 & 0.93 & 0.64 & 0.76 & 0.58 \\
+        & Swin    & 0.64 & 0.93 & 0.65 & 0.77 & 0.58 \\
+        \rowcolor{bestrow}
+        \cellcolor{white}
+        & SwinV2  & 0.68 & 0.95 & 0.69 & 0.80 & \textbf{0.63} \\
+        \multirow{-4}{*}{DAiSEE}
+        & XCiT    & 0.63 & 0.92 & 0.66 & 0.77 & 0.52 \\
+
+        \midrule
+
+        % Training configuration 3
+        \rowcolor{gray!15}
+        \multicolumn{7}{@{}c}{
+            \textbf{Training / Validation:
+            EngageNet + DAiSEE + SEMPI}} \\
+        \addlinespace[2pt]
+
+        % \multirow{4}{*}{EngageNet}
+        \rowcolor{bestrow}
+        \cellcolor{white}
+        & Shuffle & 0.74 & 0.87 & 0.79 & 0.83 & \textbf{0.68} \\
+        & Swin    & 0.65 & 0.86 & 0.66 & 0.75 & 0.63 \\
+        & SwinV2  & 0.69 & 0.84 & 0.74 & 0.79 & 0.61 \\
+        \multirow{-4}{*}{EngageNet}
+        & XCiT    & 0.69 & 0.83 & 0.76 & 0.79 & 0.59 \\
+        \addlinespace[3pt]
+
+        % \multirow{4}{*}{SEMPI}
+        \rowcolor{bestrow}
+        \cellcolor{white}
+        & Shuffle & 0.62 & 0.59 & 0.77 & 0.67 & \textbf{0.61} \\
+        & Swin    & 0.60 & 0.59 & 0.65 & 0.62 & 0.60 \\
+        & SwinV2  & 0.60 & 0.59 & 0.66 & 0.62 & 0.60 \\
+        \multirow{-4}{*}{SEMPI}
+        & XCiT    & 0.56 & 0.55 & 0.69 & 0.61 & 0.56 \\
+        \addlinespace[3pt]
+
+        % \multirow{4}{*}{DAiSEE}
+        & Shuffle & 0.62 & 0.93 & 0.64 & 0.75 & 0.56 \\
+        & Swin    & 0.61 & 0.93 & 0.62 & 0.74 & 0.56 \\
+        \rowcolor{bestrow}
+        \cellcolor{white}
+        & SwinV2  & 0.67 & 0.94 & 0.68 & 0.79 & \textbf{0.62} \\
+        \multirow{-4}{*}{DAiSEE}
+        & XCiT    & 0.53 & 0.92 & 0.53 & 0.68 & 0.53 \\
+
+        \bottomrule
+    \end{tabular}
+
+    % \par\vspace{4pt}
+    % \begin{minipage}{0.95\linewidth}
+    %     \footnotesize
+    %     \textit{Note:} Acc. = Accuracy;
+    %     Prec. = Precision; Rec. = Recall;
+    %     F1 = F1 score; BAcc. = Balanced accuracy.
+    % \end{minipage}
+    \end{table}
+
+
+    Table~\ref{tab:vit_individual_dataset_results} presents the classification performance of the baseline models across the individual test datasets and the three training configurations. In general, the models achieve higher balanced accuracy on EngageNet than on DAiSEE and SEMPI. This trend is also observed in Configuration 3, where all three datasets are included in the training set execpt for SwinV2 which has a slight improvent of 1\% on DAiSEE dataset and XCiT performs better on SEMPI in Configuration 2 with improvent of 7 points.
+
+    The inclusion of the DAiSEE dataset in Configuration 2 improves the balanced accuracy on the unseen SEMPI test set for three of the four evaluated models. The balanced accuracy of XCiT increases from 0.52 to 0 56, while Swin exhibits the largest improvement, increasing from 0.48 to 0.58. Shuffle demonstrates a marginal improvement from 0.54 to 0.55. In contrast, SwinV2 exhibits a decrease from 0.60 to 0.57.
+
+    Since SEMPI is not included in the training set in either Configuration 1 or Configuration 2, these observations suggest that incorporating additional dataset domains into training can improve generalisation to unseen datasets. However, the decrease observed for SwinV2 indicates that the benefits of multi-dataset training are dependent on the model architecture.
+
+    % Another interesting thing to notice in the table is shuffle maintains its performace for EngageNet dataset throught out all three configurations but in the pooled baalnced accuracy Swin and Swinv2 still outperfroms it due to the performace on other two datsets, showing in baselie Swin and Swinv2 has beter generalisation than shuffle transformer.
+
+
+
+
+    % \begin{table}[!htbp]
+    % \centering
+    % \caption{Classification performance of frozen vision transformers
+    % across individual test datasets and training configurations.}
+    % \label{tab:vit_individual_dataset_results}
+    % \resizebox{\textwidth}{!}{%
+    % \begin{tabular}{lllccccc}
+    % \toprule
+    % Configuration & ViT Model & Dataset & Accuracy & Precision & Recall & F1 score & Balanced Accuracy \\
+    % \midrule
+
+    %         \multirow{12}{*}{1}
+    %         & \multirow{3}{*}{Shuffle}
+    %         & EngageNet & 0.78 & 0.86 & 0.86 & 0.86 & 0.68 \\
+    %         & & SEMPI   & 0.55 & 0.53 & 0.81 & 0.64 & 0.54 \\
+    %         & & DAiSEE  & 0.81 & 0.92 & 0.87 & 0.90 & 0.51 \\
+    %         \cmidrule(lr){2-8}
+
+    %         & \multirow{3}{*}{Swin}
+    %         & EngageNet & 0.74 & 0.88 & 0.78 & 0.83 & 0.70 \\
+    %         & & SEMPI   & 0.47 & 0.45 & 0.18 & 0.25 & 0.48 \\
+    %         & & DAiSEE  & 0.83 & 0.92 & 0.90 & 0.91 & 0.52 \\
+    %         \cmidrule(lr){2-8}
+
+    %         & \multirow{3}{*}{SwinV2}
+    %         & EngageNet & 0.74 & 0.87 & 0.79 & 0.83 & 0.67 \\
+    %         & & SEMPI   & 0.60 & 0.59 & 0.63 & 0.61 & 0.60 \\
+    %         & & DAiSEE  & 0.91 & 0.92 & 0.99 & 0.95 & 0.51 \\
+    %         \cmidrule(lr){2-8}
+
+    %         & \multirow{3}{*}{XCiT}
+    %         & EngageNet & 0.64 & 0.81 & 0.72 & 0.76 & 0.54 \\
+    %         & & SEMPI   & 0.52 & 0.52 & 0.72 & 0.60 & 0.52 \\
+    %         & & DAiSEE  & 0.82 & 0.91 & 0.89 & 0.90 & 0.49 \\
+
+    %         \midrule
+
+    %         \multirow{12}{*}{2}
+    %         & \multirow{3}{*}{Shuffle}
+    %         & EngageNet & 0.77 & 0.87 & 0.83 & 0.85 & 0.68 \\
+    %         & & SEMPI   & 0.55 & 0.53 & 0.87 & 0.66 & 0.55 \\
+    %         & & DAiSEE  & 0.63 & 0.93 & 0.64 & 0.76 & 0.58 \\
+    %         \cmidrule(lr){2-8}
+
+    %         & \multirow{3}{*}{Swin}
+    %         & EngageNet & 0.65 & 0.87 & 0.66 & 0.75 & 0.64 \\
+    %         & & SEMPI   & 0.58 & 0.64 & 0.37 & 0.47 & 0.58 \\
+    %         & & DAiSEE  & 0.64 & 0.93 & 0.65 & 0.77 & 0.58 \\
+    %         \cmidrule(lr){2-8}
+
+    %         & \multirow{3}{*}{SwinV2}
+    %         & EngageNet & 0.71 & 0.88 & 0.74 & 0.80 & 0.68 \\
+    %         & & SEMPI   & 0.57 & 0.57 & 0.61 & 0.59 & 0.57 \\
+    %         & & DAiSEE  & 0.68 & 0.95 & 0.69 & 0.80 & 0.63 \\
+    %         \cmidrule(lr){2-8}
+
+    %         & \multirow{3}{*}{XCiT}
+    %         & EngageNet & 0.55 & 0.78 & 0.59 & 0.67 & 0.49 \\
+    %         & & SEMPI   & 0.56 & 0.55 & 0.73 & 0.62 & 0.56 \\
+    %         & & DAiSEE  & 0.63 & 0.92 & 0.66 & 0.77 & 0.52 \\
+
+    %         \midrule
+
+    %         \multirow{12}{*}{3}
+    %         & \multirow{3}{*}{Shuffle}
+    %         & EngageNet & 0.74 & 0.87 & 0.79 & 0.83 & 0.68 \\
+    %         & & SEMPI   & 0.62 & 0.59 & 0.77 & 0.67 & 0.61 \\
+    %         & & DAiSEE  & 0.62 & 0.93 & 0.64 & 0.75 & 0.56 \\
+    %         \cmidrule(lr){2-8}
+
+    %         & \multirow{3}{*}{Swin}
+    %         & EngageNet & 0.65 & 0.86 & 0.66 & 0.75 & 0.63 \\
+    %         & & SEMPI   & 0.60 & 0.59 & 0.65 & 0.62 & 0.60 \\
+    %         & & DAiSEE  & 0.61 & 0.93 & 0.62 & 0.74 & 0.56 \\
+    %         \cmidrule(lr){2-8}
+
+    %         & \multirow{3}{*}{SwinV2}
+    %         & EngageNet & 0.69 & 0.84 & 0.74 & 0.79 & 0.61 \\
+    %         & & SEMPI   & 0.60 & 0.59 & 0.66 & 0.62 & 0.60 \\
+    %         & & DAiSEE  & 0.67 & 0.94 & 0.68 & 0.79 & 0.62 \\
+    %         \cmidrule(lr){2-8}
+
+    %         & \multirow{3}{*}{XCiT}
+    %         & EngageNet & 0.69 & 0.83 & 0.76 & 0.79 & 0.59 \\
+    %         & & SEMPI   & 0.56 & 0.55 & 0.69 & 0.61 & 0.56 \\
+    %         & & DAiSEE  & 0.53 & 0.92 & 0.53 & 0.68 & 0.53 \\
+
+    %         \bottomrule
+    %         \end{tabular}%
+    %         }
+    % \end{table}
+
+    \subsection{Baseline results for ViT with MLP for classification head}
+
+    In this experiment, the weights of the pre-trained vision transformers were frozen, and only the parameters of the MLP classification head were trained. A grid search was conducted to determine a suitable MLP architecture for each vision transformer.
+
+    Table~\ref{tab:vit_selected_mlp_configurations} presents the selected MLP classification head configurations for each vision transformer architecture. The optimal MLP configuration for each model was selected based on the highest validation balanced accuracy obtained during the grid search. The selected configurations were subsequently retained for LoRA and adapter fine-tuning with an MLP classification. 
+
+    \begin{table}[!htbp]
+        \centering
+        \caption{Selected MLP classification head configurations for
+        the linear probing baseline models based on validation
+        balanced accuracy.}
+        \label{tab:vit_selected_mlp_configurations}
+        \begin{tabular}{lcc}
+        \toprule
+        ViT Model & Hidden Dimensions & Validation Balanced Accuracy \\
+        \midrule
+        Shuffle & [100, 50]  & 0.71 \\
+        Swin    & [50]       & 0.77 \\
+        SwinV2  & [256, 128] & 0.76 \\
+        XCiT    & [100, 50]  & 0.75 \\
+        \bottomrule
+        \end{tabular}
+    \end{table}
+   
+    
+
+   \begin{table}[!htbp]
+    \centering
+    \caption{Pooled balanced accuracy of vision transformers with an 
+    MLP classification head across different training configurations.
+    All models are evaluated on the pooled test sets of EngageNet,
+    DAiSEE, and SEMPI. Bold values indicate the best performance
+    within each training configuration.}
+    \label{tab:vit_mlp_pooled_balanced_accuracy}
+
+    \small
+    \setlength{\tabcolsep}{10pt}
+    \renewcommand{\arraystretch}{1.5}
+
+    \begin{tabular}{@{}clcccc@{}}
+        \toprule
+        & & \multicolumn{4}{c}{\textbf{ViT Model}} \\
+        \cmidrule(lr){3-6}
+        \textbf{Configuration}
+        & \textbf{Training / Validation Set}
+        & \textbf{Shuffle}
+        & \textbf{Swin}
+        & \textbf{SwinV2}
+        & \textbf{XCiT} \\
+        \midrule
+        1 & EngageNet
+        & 0.58 & \textbf{0.71} & 0.63 & 0.57 \\
+
+        2 & EngageNet + DAiSEE
+        & 0.57 & \textbf{0.69} & 0.64 & 0.58 \\
+
+        3 & EngageNet + DAiSEE + SEMPI
+        & 0.60 & \textbf{0.67} & 0.63 & 0.57 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Table~\ref{tab:vit_mlp_pooled_balanced_accuracy} presents the pooled balanced accuracy of the vision transformers with their respective selected MLP classification heads. Swin consistently outperforms the other models across all three training configurations, achieving the highest balanced accuracy of 0.71 when trained exclusively on EngageNet. This suggests that the final-layer feature representations of Swin are particularly suitable for nonlinear classification through an MLP head. SwinV2 achieves the second-highest performance, followed by Shuffle and XCiT. Interestingly, incorporating additional datasets leads to a gradual decrease in Swin's performance, from 0.71 to 0.67, whereas the remaining models exhibit relatively stable performance across the training configurations.
+
+
+
+
+    \begin{table}[!htbp]
+    \centering
+    \caption{Classification performance of frozen vision transformers
+    with an MLP classification head across individual test datasets
+    and training configurations.Highlighted rows and bold values indicate the highest balanced
+    accuracy for each test dataset within the corresponding
+    training configuration.}
+    \label{tab:vit_mlp_individual_dataset_results}
+
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{0.9}
+
+    \begin{tabular}{llccccc}
+        \toprule
+        \textbf{Test Set} & \textbf{ViT Model}
+        & \textbf{Accuracy} & \textbf{Precision}
+        & \textbf{Recall} & \textbf{F1 Score}
+        & \textbf{Balanced Accuracy} \\
+        \midrule
+
+        % Training configuration 1
+        \configrow
+        \multicolumn{7}{c}{
+            \textbf{Training / Validation: EngageNet}} \\
+        \addlinespace[2pt]
+
+        & Shuffle & 0.69 & 0.89 & 0.69 & 0.78 & 0.69 \\
+        \highlightbest
+        & Swin    & 0.78 & 0.89 & 0.83 & 0.86 & \textbf{0.72} \\
+        & SwinV2  & 0.69 & 0.87 & 0.72 & 0.79 & 0.66 \\
+        \multirow{-4}{*}{EngageNet}
+        & XCiT    & 0.71 & 0.83 & 0.79 & 0.81 & 0.60 \\
+        \addlinespace[3pt]
+
+        & Shuffle & 0.52 & 0.52 & 0.64 & 0.58 & 0.52 \\
+        & Swin    & 0.50 & 0.50 & 0.21 & 0.29 & 0.50 \\
+        \highlightbest
+        & SwinV2  & 0.56 & 0.55 & 0.65 & 0.60 & \textbf{0.55} \\
+        \multirow{-4}{*}{SEMPI}
+        & XCiT    & 0.55 & 0.54 & 0.76 & 0.63 & 0.55 \\
+        \addlinespace[3pt]
+
+        \highlightbest
+        & Shuffle & 0.61 & 0.93 & 0.62 & 0.74 & \textbf{0.56} \\
+        & Swin    & 0.89 & 0.92 & 0.97 & 0.94 & 0.51 \\
+        & SwinV2  & 0.85 & 0.91 & 0.92 & 0.92 & 0.50 \\
+        \multirow{-4}{*}{DAiSEE}
+        & XCiT    & 0.78 & 0.91 & 0.84 & 0.87 & 0.47 \\
+
+        \midrule
+
+        % Training configuration 2
+        \configrow
+        \multicolumn{7}{c}{
+            \textbf{Training / Validation: EngageNet + DAiSEE}} \\
+        \addlinespace[2pt]
+
+        & Shuffle & 0.70 & 0.87 & 0.74 & 0.80 & 0.66 \\
+        \highlightbest
+        & Swin    & 0.74 & 0.88 & 0.77 & 0.82 & \textbf{0.70} \\
+        & SwinV2  & 0.69 & 0.86 & 0.73 & 0.79 & 0.64 \\
+        \multirow{-4}{*}{EngageNet}
+        & XCiT    & 0.70 & 0.83 & 0.78 & 0.81 & 0.60 \\
+        \addlinespace[3pt]
+
+        & Shuffle & 0.55 & 0.54 & 0.73 & 0.62 & 0.55 \\
+        & Swin    & 0.50 & 0.50 & 0.18 & 0.26 & 0.50 \\
+        & SwinV2  & 0.56 & 0.56 & 0.60 & 0.58 & 0.56 \\
+        \highlightbest
+        \multirow{-4}{*}{SEMPI}
+        & XCiT    & 0.58 & 0.56 & 0.74 & 0.64 & \textbf{0.58} \\
+        \addlinespace[3pt]
+
+        & Shuffle & 0.59 & 0.94 & 0.59 & 0.72 & 0.60 \\
+        \highlightbest
+        & Swin    & 0.72 & 0.94 & 0.75 & 0.83 & \textbf{0.62} \\
+        & SwinV2  & 0.80 & 0.93 & 0.85 & 0.89 & 0.59 \\
+        \multirow{-4}{*}{DAiSEE}
+        & XCiT    & 0.69 & 0.93 & 0.71 & 0.81 & 0.57 \\
+
+        \midrule
+
+        % Training configuration 3
+        \configrow
+        \multicolumn{7}{c}{
+            \textbf{Training / Validation:
+            EngageNet + DAiSEE + SEMPI}} \\
+        \addlinespace[2pt]
+
+        & Shuffle & 0.67 & 0.86 & 0.70 & 0.77 & 0.64 \\
+        \highlightbest
+        & Swin    & 0.76 & 0.88 & 0.80 & 0.84 & \textbf{0.70} \\
+        & SwinV2  & 0.71 & 0.85 & 0.77 & 0.81 & 0.64 \\
+        \multirow{-4}{*}{EngageNet}
+        & XCiT    & 0.66 & 0.82 & 0.73 & 0.77 & 0.57 \\
+        \addlinespace[3pt]
+
+        & Shuffle & 0.57 & 0.57 & 0.60 & 0.59 & 0.57 \\
+        & Swin    & 0.62 & 0.61 & 0.64 & 0.63 & 0.62 \\
+        \highlightbest
+        & SwinV2  & 0.62 & 0.61 & 0.69 & 0.65 & \textbf{0.62} \\
+        \multirow{-4}{*}{SEMPI}
+        & XCiT    & 0.58 & 0.59 & 0.54 & 0.57 & 0.58 \\
+        \addlinespace[3pt]
+
+        & Shuffle & 0.63 & 0.94 & 0.63 & 0.76 & 0.58 \\
+        \highlightbest
+        & Swin    & 0.76 & 0.94 & 0.79 & 0.85 & \textbf{0.61} \\
+        & SwinV2  & 0.74 & 0.93 & 0.78 & 0.85 & 0.55 \\
+        \multirow{-4}{*}{DAiSEE}
+        & XCiT    & 0.52 & 0.93 & 0.52 & 0.66 & 0.55 \\
+
+                \bottomrule
+            \end{tabular}
+        \end{table}
+
+    
+    Table~\ref{tab:vit_mlp_individual_dataset_results} presents the classification performance of the  baseline vision transformers with an MLP classification head across the individual test datasets. On the EngageNet test set, Swin consistently achieves the highest balanced accuracy across all three training configurations. However, the inclusion of DAiSEE reduces its balanced accuracy from 0.72 to 0.70, which remains unchanged with the subsequent inclusion of SEMPI.
+
+    On the SEMPI test set, XCiT demonstrates better cross-dataset generalisation in the second training configuration, achieving the highest balanced accuracy of 0.58 among the evaluated models. Following the inclusion of SEMPI in training, both Swin and SwinV2 achieve a balanced accuracy of 0.62, indicating the benefit of incorporating target-domain samples during training. On the DAiSEE test set, Shuffle achieves the highest balanced accuracy of 0.56 when DAiSEE is unseen during training. With the inclusion of DAiSEE, its balanced accuracy increases to 0.60. Swin achieves the highest balanced accuracy in the second and third configurations, with values of 0.62 and 0.61, respectively.
+
+    Despite consistently outperforming other models on EngageNet, Swin achieves a balanced accuracy of only 0.50 on SEMPI in the first two configurations. This suggests that its feature representations may be more data depenpent in the baseline set up with MLP.
+
+    \subsection{Comparative Discussion of ViT Baseline Results}
+
+    Across the baseline experiments with fully connected and MLP classification heads, Swin demonstrates the strongest overall performance in terms of pooled balanced accuracy. Replacing the fully connected classification head with an MLP improves Swin's performance across all three training configurations, with increases of two, four, and seven percentage points, respectively. Similarly, XCiT consistently benefits from the introduction of an MLP classification head, whereas SwinV2 and Shuffle exhibit mixed results. These findings suggest that the effectiveness of nonlinear classification on frozen feature representations is dependent on the underlying transformer architecture.
+
+    Overall, Swin achieves the strongest baseline performance, followed by SwinV2, Shuffle, and XCiT. The hierarchical transformer architectures, namely Swin, SwinV2, and Shuffle, consistently outperform XCiT in terms of pooled balanced accuracy. This suggests that hierarchical feature representations may be more effective for engagement recognition, potentially due to their ability to capture visual information at multiple spatial scales.
+
+    Furthermore, increasing the diversity of the training data does not consistently improve pooled balanced accuracy for either classification head. Although incorporating target-domain samples generally improves performance on the corresponding test dataset, these improvements do not necessarily extend to other datasets. This highlights the challenges associated with cross-dataset generalisation using frozen pretrained feature representations and motivates the subsequent investigation of parameter-efficient fine-tuning methods.
+
+    % In the baseline models with Fully connected layer and MLP layer, the Swin transformer seems to perform better, especially with the MLP classification head, where it outperforms the three configuration, when compared to fully connect layer as well as other models when compared with pooled balaced accuracy. Like wise XCiT to performs better with MLP classification, head compared to Fully connected laer head. whereas Swinv2 and Shuffle have mixed results.
+
+    % Overall if compared performance wise for baseline models, Swin is the best performing model, followed by Swinv2, Shuffle and then XCiT. Transformer wise the hierachical archtectures, Swin, Swinv2 and Shuffle outperform XCiT. They are comparity better in extracting features related to engagment estimation based on the above results.
+
+    
+
+
+
+
+
+
+    % On the EngagNet test set, Swin achives the best results again, but the introduction of DAiSEE dataset and SEMPI dataset seems to reduce the balanced accuracy. The Recall increses when SEMPI is troduced though, when comapred to te introduction of DAiSEE, this could mean it SEMPI has improved its detection of disengaged compared to the introduction of DAiSEE. XCiT with MLP seems to achive higher gerneralisation compared to other  baseline trasformers  with MLP as in sempi test set that is the best performing model in configuration 2.
+    
+    % For DAiSEE test set, Shuffle has balanced accuracy reduced compared to when it was unseen. Its recall reduces, but precision increase in configuration2 where it is trained on EngageNet and DAiSEE test set.
+
+
+    % For the EngageNet test set, Swin model had the better performance of other models. Shuffle seems to comparetively better gerneralise better with sempi having 0.52 and Daisee having 0.56 and EngageNet ha 0.69. whereas Xcit had 0.47 DaISEE, sempi was better with 0.55 and EngageNet 0.60. SwinV2 also had standard performance of SEPI with 0.55, DAiSEE with 0.50 and EngageNet was 0.66 
+
+
+\section{LoRA Adaptation Results}
+
+\subsection{LoRA Fine-tuning Results for ViT with a Fully-Connected Classification Head}
+
+    Table~\ref{tab:vit_lora_pooled_balanced_accuracy} presents the pooled balanced accuracy of the LoRA fine-tuned vision transformers with a fully connected classification head across the three training configurations.
+
+    Among the evaluated models, SwinV2 consistently achieves the highest pooled balanced accuracy across all three training configurations, with scores of 0.69, 0.64, and 0.63, respectively. In Configuration 3, Shuffle matches the performance of SwinV2, achieving a balanced accuracy of 0.63. In contrast, XCiT consistently exhibits the lowest performance, with scores ranging from 0.57 to 0.60.
+
+    Similar to the frozen-backbone baseline results, incorporating additional datasets leads to a gradual decrease in pooled balanced accuracy for Swin, SwinV2, and XCiT. Shuffle, however, achieves its highest performance in Configuration 3, suggesting that the benefits of multi-dataset training remain architecture-dependent. Overall, SwinV2 demonstrates the strongest performance among the LoRA fine-tuned models with a fully connected classification head, followed by Swin, Shuffle, and XCiT.
+
+
+    \begin{table}[!htbp]
+        \centering
+        \caption{Pooled balanced accuracy of LoRA fine-tuned vision
+        transformers with a fully connected classification head across
+        different training configurations. All models are evaluated on
+        the pooled test sets of EngageNet, DAiSEE, and SEMPI. Bold values
+        indicate the best performance within each training configuration.}
+        \label{tab:vit_lora_pooled_balanced_accuracy}
+
+        \small
+        \setlength{\tabcolsep}{10pt}
+        \renewcommand{\arraystretch}{1.5}
+
+        \begin{tabular}{@{}clcccc@{}}
+            \toprule
+            & & \multicolumn{4}{c}{\textbf{ViT Model}} \\
+            \cmidrule(lr){3-6}
+            \textbf{Configuration}
+            & \textbf{Training / Validation Set}
+            & \textbf{Shuffle}
+            & \textbf{Swin}
+            & \textbf{SwinV2}
+            & \textbf{XCiT} \\
+            \midrule
+            1 & EngageNet
+            & 0.62 & 0.67 & \textbf{0.69} & 0.60 \\
+
+            2 & EngageNet + DAiSEE
+            & 0.60 & 0.61 & \textbf{0.64} & 0.58 \\
+
+            3 & EngageNet + DAiSEE + SEMPI
+            & \textbf{0.63} & 0.60 & \textbf{0.63} & 0.57 \\
+            \bottomrule
+        \end{tabular}
+\end{table}
+
+
+    Table~\ref{tab:lora_vit_classification_results} presents the classification performance of LoRA fine-tuned vision transformers with a fully connected classification head across the individual test datasets and training configurations. On the EngageNet test set, Swin consistently achieves the highest balanced accuracy across all three training configurations, with scores of 0.72, 0.69, and 0.70, respectively, sharing the highest score with Shuffle in Configuration 2. 
+
+    On the SEMPI test set, SwinV2 consistently outperforms the other models across all three configurations, demonstrating comparatively better cross-dataset generalisation in Configurations 1 and 2, where SEMPI remains unseen during training. Following the inclusion of SEMPI in Configuration 3, its balanced accuracy increases to 0.61. Incorporating SEMPI into training improves performance on its corresponding test set for three of the four models, with Swin being the exception. SwinV2 also exhibits a notable trade-off between classification performance across the individual dataset domains. Between Configurations 1 and 3, its balanced accuracy on DAiSEE increases from 0.50 to 0.59, whereas its performance on EngageNet decreases from 0.70 to 0.58.
+
+    On the DAiSEE test set, Shuffle achieves the highest balanced accuracy of 0.57 in Configuration 1, whereas Swin achieves the highest scores of 0.63 and 0.61 in Configurations 2 and 3, respectively. The inclusion of DAiSEE in training improves balanced accuracy for Swin, SwinV2, and XCiT, while Shuffle's performance remains unchanged. XCiT demonstrates improved classification performance on DAiSEE and SEMPI as additional datasets are introduced into the training set, while its balanced accuracy on EngageNet decreases slightly from 0.65 to 0.63 between Configurations 1 and 3.
+
+    
+    \begin{table}[H]
+    \centering
+    \caption{Classification performance of LoRA fine-tuned vision
+    transformers with a fully connected (FC) classification head
+    across individual test datasets and training configurations.
+    Highlighted rows and bold values indicate the highest balanced
+    accuracy for each test dataset within the corresponding
+    training configuration.}
+    \label{tab:lora_vit_classification_results}
+
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{0.9}
+
+    \begin{tabular}{llccccc}
+        \toprule
+        \textbf{Test Set} & \textbf{ViT Model}
+        & \textbf{Accuracy} & \textbf{Precision}
+        & \textbf{Recall} & \textbf{F1 Score}
+        & \textbf{Balanced Accuracy} \\
+        \midrule
+
+        % Training configuration 1
+        \configrow
+        \multicolumn{7}{c}{
+            \textbf{Configuration 1 -- Training / Validation: EngageNet}} \\
+        \addlinespace[2pt]
+
+        & Shuffle & 0.77 & 0.88 & 0.83 & 0.85 & 0.70 \\
+        \highlightbest
+        & Swin    & 0.82 & 0.88 & 0.89 & 0.88 & \textbf{0.72} \\
+        & SwinV2  & 0.74 & 0.89 & 0.77 & 0.82 & 0.70 \\
+        \multirow{-4}{*}{EngageNet}
+        & XCiT    & 0.74 & 0.86 & 0.80 & 0.83 & 0.65 \\
+        \addlinespace[3pt]
+
+        & Shuffle & 0.55 & 0.54 & 0.77 & 0.63 & 0.55 \\
+        & Swin    & 0.49 & 0.50 & 0.45 & 0.47 & 0.49 \\
+        \highlightbest
+        & SwinV2  & 0.59 & 0.61 & 0.54 & 0.57 & \textbf{0.59} \\
+        \multirow{-4}{*}{SEMPI}
+        & XCiT    & 0.54 & 0.53 & 0.69 & 0.60 & 0.54 \\
+        \addlinespace[3pt]
+
+        \highlightbest
+        & Shuffle & 0.79 & 0.93 & 0.84 & 0.88 & \textbf{0.57} \\
+        & Swin    & 0.89 & 0.92 & 0.96 & 0.94 & 0.54 \\
+        & SwinV2  & 0.89 & 0.91 & 0.98 & 0.94 & 0.50 \\
+        \multirow{-4}{*}{DAiSEE}
+        & XCiT    & 0.79 & 0.92 & 0.85 & 0.88 & 0.51 \\
+
+        \midrule
+
+        % Training configuration 2
+        \configrow
+        \multicolumn{7}{c}{
+            \textbf{Configuration 2 -- Training / Validation:
+            EngageNet + DAiSEE}} \\
+        \addlinespace[2pt]
+
+        \highlightbest
+        & Shuffle & 0.76 & 0.88 & 0.81 & 0.84 & \textbf{0.69} \\
+        \highlightbest
+        & Swin    & 0.81 & 0.87 & 0.89 & 0.88 & \textbf{0.69} \\
+        & SwinV2  & 0.76 & 0.87 & 0.81 & 0.84 & 0.68 \\
+        \multirow{-4}{*}{EngageNet}
+        & XCiT    & 0.70 & 0.85 & 0.75 & 0.80 & 0.63 \\
+        \addlinespace[3pt]
+
+        & Shuffle & 0.54 & 0.53 & 0.73 & 0.62 & 0.54 \\
+        & Swin    & 0.57 & 0.55 & 0.81 & 0.66 & 0.57 \\
+        \highlightbest
+        & SwinV2  & 0.58 & 0.57 & 0.66 & 0.61 & \textbf{0.58} \\
+        \multirow{-4}{*}{SEMPI}
+        & XCiT    & 0.56 & 0.56 & 0.61 & 0.58 & 0.56 \\
+        \addlinespace[3pt]
+
+        & Shuffle & 0.71 & 0.93 & 0.73 & 0.82 & 0.57 \\
+        \highlightbest
+        & Swin    & 0.72 & 0.94 & 0.74 & 0.83 & \textbf{0.63} \\
+        & SwinV2  & 0.77 & 0.93 & 0.82 & 0.87 & 0.56 \\
+        \multirow{-4}{*}{DAiSEE}
+        & XCiT    & 0.55 & 0.94 & 0.54 & 0.69 & 0.57 \\
+
+        \midrule
+
+        % Training configuration 3
+        \configrow
+        \multicolumn{7}{c}{ 
+            \textbf{Configuration 3 -- Training / Validation:
+            EngageNet + DAiSEE + SEMPI}} \\
+        \addlinespace[2pt]
+
+        & Shuffle & 0.74 & 0.87 & 0.78 & 0.83 & 0.68 \\
+        \highlightbest
+        & Swin    & 0.81 & 0.87 & 0.89 & 0.88 & \textbf{0.70} \\
+        & SwinV2  & 0.66 & 0.83 & 0.72 & 0.77 & 0.58 \\
+        \multirow{-4}{*}{EngageNet}
+        & XCiT    & 0.70 & 0.85 & 0.75 & 0.80 & 0.63 \\
+        \addlinespace[3pt]
+
+        & Shuffle & 0.59 & 0.57 & 0.76 & 0.65 & 0.59 \\
+        & Swin    & 0.57 & 0.54 & 0.90 & 0.68 & 0.56 \\
+        \highlightbest
+        & SwinV2  & 0.61 & 0.63 & 0.55 & 0.59 & \textbf{0.61} \\
+        \multirow{-4}{*}{SEMPI}
+        & XCiT    & 0.57 & 0.57 & 0.62 & 0.59 & 0.57 \\
+        \addlinespace[3pt]
+
+        & Shuffle & 0.77 & 0.93 & 0.81 & 0.87 & 0.57 \\
+        \highlightbest
+        & Swin    & 0.74 & 0.94 & 0.77 & 0.85 & \textbf{0.61} \\
+        & SwinV2  & 0.74 & 0.93 & 0.77 & 0.85 & 0.59 \\
+        \multirow{-4}{*}{DAiSEE}
+        & XCiT    & 0.52 & 0.93 & 0.51 & 0.66 & 0.57 \\
+
+        \bottomrule
+    \end{tabular}
+\end{table}
+    
+
+    % Similar to the linear probing results, the LoRA fine-tuned models generally achieve higher balanced accuracy on EngageNet than on DAiSEE and SEMPI across the three training configurations. An exception is observed for SwinV2 in Configuration 3, where the balanced accuracy on SEMPI and DAiSEE exceeds that on EngageNet.
+
+    % Shuffle demonstrates relatively consistent classification performance across the three training configurations. Its balanced accuracy on EngageNet decreases marginally from 0.70 to 0.68, while its performance on DAiSEE remains unchanged at 0.57. The inclusion of SEMPI in Configuration 3 improves its balanced accuracy on SEMPI from 0.54 to 0.59.
+
+    % For Swin, the inclusion of DAiSEE in Configuration 2 improves the balanced accuracy on both DAiSEE and the unseen SEMPI test set, increasing from 0.54 to 0.63 and from 0.49 to 0.57, respectively. However, the inclusion of SEMPI in Configuration 3 results in a slight decrease in balanced accuracy on both DAiSEE and SEMPI, while the performance on EngageNet improves marginally from 0.69 to 0.70.
+
+    % In the case of SwinV2, incorporating DAiSEE into the training set improves the balanced accuracy on DAiSEE from 0.50 to 0.56, while a marginal decrease is observed on the unseen SEMPI test set. In Configuration 3, SwinV2 achieves its highest balanced accuracy on both DAiSEE and SEMPI, with scores of 0.59 and 0.61, respectively. However, these improvements are accompanied by a considerable decrease in balanced accuracy on EngageNet from 0.68 to 0.58.
+
+    % XCiT demonstrates improved classification performance on DAiSEE and SEMPI as additional datasets are introduced into the training set, while its balanced accuracy on EngageNet decreases slightly from 0.65 to 0.63 between Configurations 1 and 3.
+
+    % SwinV2 exhibits a notable trade-off between classification performance across the individual dataset domains. Between Configurations 1 and 3, its balanced accuracy on DAiSEE increases from 0.50 to 0.59, whereas its performance on EngageNet decreases from 0.70 to 0.58. Although the inclusion of additional datasets results in more uniform classification performance across the three dataset domains, it does not necessarily improve the overall pooled balanced accuracy.
+
+    % \textbf{ReMOVEEEE}   Overall, the results indicate that the effectiveness of
+    % multi-dataset training remains architecture-dependent, even
+    % when the pretrained representations are adapted through LoRA
+    % fine-tuning. Although incorporating additional datasets
+    % generally improves classification performance on the
+    % corresponding dataset domains, these improvements may come
+    % at the expense of performance on the original training domain.
+
+\subsection{LoRA Fine-Tuning Results for ViT with a MLP as Classification Head}
+
+    Table~\ref{tab:lora_mlp_vit_pooled_balanced_accuracy} presents the pooled balanced accuracy of the LoRA fine-tuned vision transformers with an MLP classification head across the three training configurations. Among the evaluated models, Swin achieves the highest pooled balanced accuracy in Configurations 1 and 2, with scores of 0.68 and 0.66, respectively. In Configuration 3, SwinV2 outperforms Swin by one percentage point, achieving a pooled balanced accuracy of 0.67. In contrast, XCiT consistently exhibits the lowest pooled balanced accuracy across all three training configurations.
+
+    The inclusion of DAiSEE in Configuration 2 results in a slight decrease in pooled balanced accuracy for Shuffle, Swin and SwinV2, whereas XCiT exhibits an improvement from 0.54 to 0.58. Upon incorporating SEMPI into the training set in Configuration 3, SwinV2 demonstrates an improvement from 0.62 to 0.67, while Swin maintains its pooled balanced accuracy of 0.66. However, the performance of Shuffle and XCiT decreases by two percentage points. Overall, Swin demonstrates the strongest and most consistent performance among the LoRA fine-tuned models with an MLP classification head, followed by SwinV2, Shuffle, and XCiT.
+
+    \begin{table}[!htbp]
+            \centering
+            \caption{Pooled balanced accuracy of LoRA fine-tuned vision
+            transformers with an MLP classification head across different
+            training configurations. All models are evaluated on the pooled
+            test sets of EngageNet, DAiSEE, and SEMPI. Highlighted values indicate
+            the best performance within each training configuration.}
+            \label{tab:lora_mlp_vit_pooled_balanced_accuracy}
+
+            \small
+            \setlength{\tabcolsep}{10pt}
+            \renewcommand{\arraystretch}{1.5}
+
+            \begin{tabular}{@{}clcccc@{}}
+                \toprule
+                & & \multicolumn{4}{c}{\textbf{ViT Model}} \\
+                \cmidrule(lr){3-6}
+                \textbf{Configuration}
+                & \textbf{Training / Validation Set}
+                & \textbf{Shuffle}
+                & \textbf{Swin}
+                & \textbf{SwinV2}
+                & \textbf{XCiT} \\
+                \midrule
+                1 & EngageNet
+                & 0.62 & \textbf{0.68} & 0.64 & 0.54 \\
+
+                2 & EngageNet + DAiSEE
+                & 0.61 & \textbf{0.66} & 0.62 & 0.58 \\
+
+                3 & EngageNet + DAiSEE + SEMPI
+                & 0.59 & 0.66 & \textbf{0.67} & 0.56 \\
+                \bottomrule
+            \end{tabular}
+        \end{table}
+
+
+    
+
+    
+
+%     Across the three training configurations, Swin demonstrates
+% the most consistent pooled classification performance, with
+% balanced accuracy values ranging from 0.66 to 0.68.
+% Furthermore, SwinV2 and XCiT achieve higher pooled balanced
+% accuracy in Configuration 3 than in Configuration 1.
+
+% Overall, the results indicate that increasing the number of
+% training datasets does not consistently improve pooled
+% balanced accuracy. The effectiveness of multi-dataset
+% training remains dependent on the underlying model
+% architecture.
+
+    Table~\ref{tab:lora_mlp_vit_classification_results} presents the classification performance of the LoRA fine-tuned vision transformers with an MLP classification head across the individual test datasets and training configurations. On EngageNet dataset, Swin and SwinV2 demonstrate the strongest performance on the EngageNet test set. SwinV2 achieves the highest balanced accuracy in Configuration 1 (0.70), whereas Swin achieves the best performance in Configurations 2 and 3, with a balanced accuracy of 0.72 in both cases. Notably, Swin improves its balanced accuracy from 0.68 in Configuration 1 to 0.72 in Configuration 2 following the inclusion of DAiSEE in the training data. Its performance remains unchanged when SEMPI is subsequently added in Configuration 3.  
+    
+
+    On SEMPI dataset, XCiT achieves the highest balanced accuracy in Configuration 1 (0.55), while SwinV2 and XCiT jointly achieve the highest reported balanced accuracy in Configurations 2 (0.57) and 3 (0.62). This indicates that XCiT maintains relatively strong performance on SEMPI, despite SEMPI being absent from the training data in Configurations 1 and 2. Furthermore, SwinV2 demonstrates consistent improvements as additional datasets are incorporated into training, increasing its balanced accuracy from 0.53 in Configuration 1 to 0.62 in Configuration 3. These results suggest that additional training data particularly benefit SwinV2's generalisation to SEMPI.
+
+    On DAiSEE dataset, Shuffle achieves the highest balanced accuracy in Configuration 1 (0.58), and its performance remains relatively stable across the three configurations, reaching 0.60 in Configuration 3. In contrast, Swin improves from 0.56 in Configuration 1 to 0.60 in Configuration 2 and 0.61 in Configuration 3, becoming the best-performing model in the latter two configurations. 
+
+    Overall, the results indicate that model performance varies across the individual test datasets and training configurations. Swin demonstrates strong performance on EngageNet and DAiSEE, particularly when trained on additional datasets, while XCiT and SwinV2 perform competitively on SEMPI. Shuffle also maintains relatively stable performance on DAiSEE across configurations. 
+
+    \begin{table}[!ht]
+    \centering
+    \caption{Classification performance of LoRA fine-tuned vision
+    transformers with an MLP classification head across individual
+    test datasets and training configurations. Highlighted rows
+    and bold values indicate the highest balanced accuracy for
+    each test dataset within the corresponding training configuration.}
+    \label{tab:lora_mlp_vit_classification_results}
+
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{0.9}
+
+    \begin{tabular}{llccccc}
+        \toprule
+        \textbf{Test Set} & \textbf{ViT Model}
+        & \textbf{Accuracy} & \textbf{Precision}
+        & \textbf{Recall} & \textbf{F1 Score}
+        & \textbf{Balanced Accuracy} \\
+        \midrule
+
+        % Training configuration 1
+        \configrow
+        \multicolumn{7}{c}{
+            \textbf{Configuration 1 -- Training / Validation:
+            EngageNet}} \\
+        \addlinespace[2pt]
+
+        & Shuffle & 0.71 & 0.87 & 0.75 & 0.80 & 0.67 \\
+        & Swin    & 0.74 & 0.87 & 0.78 & 0.82 & 0.68 \\
+        \highlightbest
+        & SwinV2  & 0.77 & 0.88 & 0.81 & 0.85 & \textbf{0.70} \\
+        \multirow{-4}{*}{EngageNet}
+        & XCiT    & 0.64 & 0.82 & 0.69 & 0.75 & 0.56 \\
+        \addlinespace[3pt]
+
+        & Shuffle & 0.53 & 0.53 & 0.66 & 0.59 & 0.53 \\
+        & Swin    & 0.50 & 0.51 & 0.27 & 0.35 & 0.50 \\
+        & SwinV2  & 0.53 & 0.52 & 0.66 & 0.58 & 0.53 \\
+        \highlightbest
+        \multirow{-4}{*}{SEMPI}
+        & XCiT    & 0.55 & 0.54 & 0.78 & 0.64 & \textbf{0.55} \\
+        \addlinespace[3pt]
+
+        \highlightbest
+        & Shuffle & 0.81 & 0.93 & 0.86 & 0.89 & \textbf{0.58} \\
+        & Swin    & 0.84 & 0.92 & 0.90 & 0.91 & 0.56 \\
+        & SwinV2  & 0.88 & 0.92 & 0.96 & 0.94 & 0.52 \\
+        \multirow{-4}{*}{DAiSEE}
+        & XCiT    & 0.73 & 0.91 & 0.78 & 0.84 & 0.47 \\
+
+        \midrule
+
+        % Training configuration 2
+        \configrow
+        \multicolumn{7}{c}{
+            \textbf{Configuration 2 -- Training / Validation:
+            EngageNet + DAiSEE}} \\
+        \addlinespace[2pt]
+
+        & Shuffle & 0.70 & 0.86 & 0.74 & 0.79 & 0.65 \\
+        \highlightbest
+        & Swin    & 0.83 & 0.88 & 0.92 & 0.90 & \textbf{0.72} \\
+        & SwinV2  & 0.73 & 0.87 & 0.77 & 0.82 & 0.68 \\
+        \multirow{-4}{*}{EngageNet}
+        & XCiT    & 0.62 & 0.82 & 0.66 & 0.73 & 0.56 \\
+        \addlinespace[3pt]
+
+        & Shuffle & 0.55 & 0.57 & 0.47 & 0.51 & 0.55 \\
+        & Swin    & 0.54 & 0.55 & 0.51 & 0.53 & 0.54 \\
+        \highlightbest
+        & SwinV2  & 0.58 & 0.56 & 0.75 & 0.64 & \textbf{0.57} \\
+        \highlightbest
+        \multirow{-4}{*}{SEMPI}
+        & XCiT    & 0.57 & 0.56 & 0.65 & 0.60 & \textbf{0.57} \\
+        \addlinespace[3pt]
+
+        & Shuffle & 0.59 & 0.94 & 0.60 & 0.73 & 0.58 \\
+        \highlightbest
+        & Swin    & 0.75 & 0.94 & 0.79 & 0.85 & \textbf{0.60} \\
+        & SwinV2  & 0.80 & 0.92 & 0.85 & 0.89 & 0.55 \\
+        \multirow{-4}{*}{DAiSEE}
+        & XCiT    & 0.71 & 0.93 & 0.74 & 0.82 & 0.56 \\
+
+        \midrule
+
+        % Training configuration 3
+        \configrow
+        \multicolumn{7}{c}{
+            \textbf{Configuration 3 -- Training / Validation:
+            EngageNet + DAiSEE + SEMPI}} \\
+        \addlinespace[2pt]
+
+        & Shuffle & 0.79 & 0.87 & 0.86 & 0.86 & 0.69 \\
+        \highlightbest
+        & Swin    & 0.81 & 0.88 & 0.87 & 0.88 & \textbf{0.72} \\
+        & SwinV2  & 0.72 & 0.89 & 0.74 & 0.81 & 0.70 \\
+        \multirow{-4}{*}{EngageNet}
+        & XCiT    & 0.63 & 0.85 & 0.65 & 0.74 & 0.61 \\
+        \addlinespace[3pt]
+
+        & Shuffle & 0.57 & 0.55 & 0.80 & 0.65 & 0.56 \\
+        & Swin    & 0.59 & 0.58 & 0.69 & 0.63 & 0.59 \\
+        \highlightbest
+        & SwinV2  & 0.62 & 0.63 & 0.60 & 0.61 & \textbf{0.62} \\
+        \highlightbest
+        \multirow{-4}{*}{SEMPI}
+        & XCiT    & 0.62 & 0.61 & 0.67 & 0.64 & \textbf{0.62} \\
+        \addlinespace[3pt]
+
+        & Shuffle & 0.65 & 0.94 & 0.66 & 0.77 & 0.60 \\
+        \highlightbest
+        & Swin    & 0.79 & 0.94 & 0.83 & 0.88 & \textbf{0.61} \\
+        & SwinV2  & 0.70 & 0.94 & 0.71 & 0.81 & 0.60 \\
+        \multirow{-4}{*}{DAiSEE}
+        & XCiT    & 0.45 & 0.93 & 0.44 & 0.59 & 0.55 \\
+
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+        % The models generally achieve higher balanced accuracy on EngageNet than on DAiSEE and SEMPI. An exception is observed for XCiT in Configurations 2 and 3, where its balanced accuracy on SEMPI slightly exceeds that on EngageNet.
+
+        % The inclusion of DAiSEE in Configuration 2 improves the balanced accuracy on the unseen SEMPI test set across all four evaluated architectures. Shuffle and XCiT exhibit improvements of two percentage points, while Swin and SwinV2 exhibit improvements of four percentage points.
+
+        % Among the evaluated architectures, Swin demonstrates consistent improvements across the individual test datasets as additional datasets are introduced into training. Between Configurations 1 and 3, its balanced accuracy increases from 0.68 to 0.72 on EngageNet, from 0.56 to 0.61 on DAiSEE and from 0.50 to 0.59 on SEMPI.
+
+        % Similarly, SwinV2 exhibits improvements on DAiSEE and SEMPI between Configurations 1 and 3, with balanced accuracy increasing from 0.52 to 0.60 and from 0.53 to 0.62, respectively, while maintaining its balanced accuracy of 0.70 on EngageNet at the reported precision.
+
+        % Although XCiT consistently achieves the lowest pooled balanced accuracy, it demonstrates considerable improvements across the individual test datasets between Configurations 1 and 3.
+
+%         \textbf{CHECK ITTTT ADD IT IN THE END}
+%         Compared with linear probing and LoRA fine-tuning with a
+% fully connected classification head, LoRA fine-tuning with
+% an MLP classification head exhibits more consistent
+% improvements in generalisation to the unseen SEMPI dataset
+% following the inclusion of DAiSEE. While improvements are
+% observed for three architectures with linear probing and
+% two architectures with LoRA and a fully connected
+% classification head, all four architectures exhibit
+% improvements when using an MLP classification head.
+
+\subsection{Comparative Discussion of ViT LoRA Results}
+Comparing the LoRA-adapted models with fully connected (FC) and MLP classification heads, Swin with an MLP classification head consistently outperforms its counterpart with an FC classification head across all three training configurations. In contrast, the remaining transformer architectures exhibit mixed results depending on the training configuration. SwinV2 with an FC classification head achieves better pooled balanced accuracy in Configurations 1 and 2, whereas the MLP-based SwinV2 model performs better in Configuration 3. Similarly, XCiT with an FC classification head achieves better performance in Configurations 1 and 3, while both classification heads produce identical pooled balanced accuracy in Configuration 2. For Shuffle, the FC classification head performs better in Configuration 2, while both classification heads achieve identical performance in Configuration 1. However, the MLP classification head achieves better performance in Configuration 3.
+
+Overall, these results indicate that the effectiveness of the classification head varies across transformer architectures and training configurations. While the MLP classification head consistently benefits Swin, the FC classification head generally performs better for SwinV2 and XCiT in the first two configurations. The results for Shuffle also vary depending on the training configuration. This suggests that the impact of the classification head on LoRA-adapted visual representations is architecture-dependent, rather than providing a consistent improvement across all vision transformer models.
+
+
+% The Swin LoRA adapted models with MLP classification head outfermos all the Swin LoRA addapted models with fullyconnected classificatoin head. While rest of the models have a mixed result. the Swinv2 models with LorA and FC classification head beforms better in configuration 1 and 2 wheras SwinV2 model with MLP classification head performs better in 3rd configuration. XciT mdel with LoRA and fully connected layer performs better in configuration 1 and 3 and ties up with XCiT model with MLP on second configuration. whereas the shuffle model with FC classification head performs better in configuration 2 and ties with shuffle model with LoRA and MLP classification head for configuration 1, the mlp classification head performs better in 3rd configuration for huffle model 
+
+
+\section{Adapter fine-tuning results }
+
+\subsection{Adapter finetuning results for ViT with Fully connected layer as Classification head}
+
+Table\ref{tab:vit_adapter_fc_pooled_balanced_accuracy} presents the pooled balanced accuracy of the adapter fine-tuned vision transformers with a fully connected classification head across the three training configurations. Swin and SwinV2 achieve the highest pooled balanced accuracy in Configurations 1 and 2, both obtaining scores of 0.67 and 0.65, respectively. In Configuration 3, SwinV2 achieves the highest performance of 0.66, outperforming Swin by nine percentage points. In contrast, XCiT consistently exhibits the lowest pooled balanced accuracy across all three configurations.
+
+The effect of incorporating additional datasets varies across the evaluated architectures. For Swin, the inclusion of DAiSEE results in a slight decrease in balanced accuracy from 0.67 to 0.65, followed by a more substantial decrease to 0.57 when SEMPI is also included. XCiT exhibits a similar downward trend, with its performance decreasing from 0.59 to 0.53 across the three configurations. Shuffle also experiences a decrease following the inclusion of DAiSEE, but partially recovers when SEMPI is added, increasing from 0.60 to 0.62.
+
+Interestingly, SwinV2 exhibits a different trend. Although its performance decreases slightly from 0.67 to 0.65 following the inclusion of DAiSEE, it increases to 0.66 when SEMPI is incorporated. This suggests that SwinV2 benefits more from the inclusion of the additional training domain than the other evaluated architectures. Overall, SwinV2 demonstrates the strongest performance among the adapter fine-tuned models with a fully connected classification head, followed by Swin, Shuffle, and XCiT.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Pooled balanced accuracy of vision transformers with adapters and fully connected classification head across
+    different training configurations. All models are evaluated on
+    the pooled test sets of EngageNet, DAiSEE, and SEMPI. Highlighted values
+    indicate the best performance within each training configuration.}
+    \label{tab:vit_adapter_fc_pooled_balanced_accuracy}
+
+    \small
+    \setlength{\tabcolsep}{10pt}
+    \renewcommand{\arraystretch}{1.5}
+
+    \begin{tabular}{@{}clcccc@{}}
+        \toprule
+        & & \multicolumn{4}{c}{\textbf{ViT Model}} \\
+        \cmidrule(lr){3-6}
+        \textbf{Configuration}
+        & \textbf{Training / Validation Set}
+        & \textbf{Shuffle}
+        & \textbf{Swin}
+        & \textbf{SwinV2}
+        & \textbf{XCiT} \\
+        \midrule
+        1 & EngageNet
+        & 0.66 & \textbf{0.67} & \textbf{0.67} & 0.59 \\
+
+        2 & EngageNet + DAiSEE
+        & 0.60 & \textbf{0.65} & \textbf{0.65} & 0.57 \\
+
+        3 & EngageNet + DAiSEE + SEMPI
+        & 0.62 & 0.57 & \textbf{0.66} & 0.53 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+
+
+\begin{table}[H]
+    \centering
+    \caption{Classification performance of adapter fine-tuned vision
+    transformers with a fully connected (FC) classification head
+    across individual test datasets and training configurations.
+    Highlighted rows and bold values indicate the highest balanced
+    accuracy for each test dataset within the corresponding
+    training configuration.}
+    \label{tab:adapter_vit_classification_results}
+
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{0.9}
+
+    \begin{tabular}{llccccc}
+        \toprule
+        \textbf{Test Set} & \textbf{ViT Model}
+        & \textbf{Accuracy} & \textbf{Precision}
+        & \textbf{Recall} & \textbf{F1 Score}
+        & \textbf{Balanced Accuracy} \\
+        \midrule
+
+        % Configuration 1
+        \configrow
+        \multicolumn{7}{c}{
+            \textbf{Configuration 1 -- Training / Validation:
+            EngageNet}} \\
+        \addlinespace[2pt]
+
+        & Shuffle & 0.68 & 0.88 & 0.69 & 0.77 & 0.66 \\
+        \highlightbest
+        & Swin    & 0.79 & 0.87 & 0.85 & 0.86 & \textbf{0.70} \\
+        & SwinV2  & 0.73 & 0.87 & 0.77 & 0.82 & 0.67 \\
+        \multirow{-4}{*}{EngageNet}
+        & XCiT    & 0.78 & 0.85 & 0.87 & 0.86 & 0.66 \\
+        \addlinespace[3pt]
+
+        & Shuffle & 0.54 & 0.55 & 0.44 & 0.49 & 0.54 \\
+        & Swin    & 0.48 & 0.48 & 0.30 & 0.37 & 0.48 \\
+        \highlightbest
+        & SwinV2  & 0.60 & 0.60 & 0.64 & 0.62 & \textbf{0.60} \\
+        \multirow{-4}{*}{SEMPI}
+        & XCiT    & 0.56 & 0.54 & 0.77 & 0.64 & 0.55 \\
+        \addlinespace[3pt]
+
+        \highlightbest
+        & Shuffle & 0.82 & 0.92 & 0.88 & 0.90 & \textbf{0.56} \\
+        & Swin    & 0.87 & 0.92 & 0.94 & 0.93 & 0.53 \\
+        & SwinV2  & 0.89 & 0.91 & 0.98 & 0.94 & 0.50 \\
+        \multirow{-4}{*}{DAiSEE}
+        & XCiT    & 0.76 & 0.92 & 0.81 & 0.86 & 0.54 \\
+
+        \midrule
+
+        % Configuration 2
+        \configrow
+        \multicolumn{7}{c}{
+            \textbf{Configuration 2 -- Training / Validation:
+            EngageNet + DAiSEE}} \\
+        \addlinespace[2pt]
+
+        \highlightbest
+        & Shuffle & 0.79 & 0.87 & 0.86 & 0.87 & \textbf{0.69} \\
+        \highlightbest
+        & Swin    & 0.75 & 0.88 & 0.79 & 0.83 & 0.69 \\
+        & SwinV2  & 0.78 & 0.86 & 0.86 & 0.86 & 0.67 \\
+        \multirow{-4}{*}{EngageNet}
+        & XCiT    & 0.68 & 0.84 & 0.74 & 0.79 & 0.61 \\
+        \addlinespace[3pt]
+
+        % \multirow{4}{*}{SEMPI}
+        & Shuffle & 0.53 & 0.52 & 0.77 & 0.62 & 0.53 \\
+        & Swin    & 0.54 & 0.56 & 0.40 & 0.47 & 0.54 \\
+        \highlightbest
+        & SwinV2  & 0.58 & 0.57 & 0.66 & 0.61 & \textbf{0.58} \\
+        \multirow{-4}{*}{SEMPI}
+        & XCiT    & 0.55 & 0.54 & 0.62 & 0.58 & 0.55 \\
+        \addlinespace[3pt]
+
+        \highlightbest
+        & Shuffle & 0.73 & 0.94 & 0.75 & 0.83 & \textbf{0.61} \\
+        & Swin    & 0.70 & 0.93 & 0.72 & 0.81 & 0.57 \\
+        & SwinV2  & 0.84 & 0.93 & 0.89 & 0.91 & 0.59 \\
+        \multirow{-4}{*}{DAiSEE}
+        & XCiT    & 0.60 & 0.93 & 0.60 & 0.73 & 0.58 \\
+
+        \midrule
+
+        % Configuration 3
+        \configrow
+        \multicolumn{7}{c}{
+            \textbf{Configuration 3 -- Training / Validation:
+            EngageNet + DAiSEE + SEMPI}} \\
+        \addlinespace[2pt]
+
+        \highlightbest
+        & Shuffle & 0.79 & 0.88 & 0.86 & 0.87 & \textbf{0.71} \\
+        & Swin    & 0.70 & 0.87 & 0.73 & 0.80 & 0.67 \\
+        & SwinV2  & 0.78 & 0.87 & 0.84 & 0.86 & 0.68 \\
+        \multirow{-4}{*}{EngageNet}
+        & XCiT    & 0.70 & 0.84 & 0.77 & 0.80 & 0.61 \\
+        \addlinespace[3pt]
+
+        & Shuffle & 0.80 & 0.94 & 0.84 & 0.88 & 0.61 \\
+        & Swin    & 0.59 & 0.59 & 0.63 & 0.61 & 0.59 \\
+        \highlightbest
+        & SwinV2  & 0.81 & 0.94 & 0.84 & 0.89 & \textbf{0.62} \\
+        \multirow{-4}{*}{SEMPI}
+        & XCiT    & 0.49 & 0.93 & 0.47 & 0.63 & 0.55 \\
+        \addlinespace[3pt]
+
+        & Shuffle & 0.55 & 0.53 & 0.81 & 0.64 & 0.54 \\
+        & Swin    & 0.42 & 0.93 & 0.40 & 0.56 & 0.54 \\
+        \highlightbest
+        & SwinV2  & 0.57 & 0.57 & 0.64 & 0.60 & \textbf{0.57} \\
+        \multirow{-4}{*}{DAiSEE}
+        & XCiT    & 0.56 & 0.55 & 0.75 & 0.63 & 0.56 \\
+
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Table\ref{tab:adapter_mlp_vit_classification_results} shows the classification performance of LoRA fine-tuned vision transformers with a fully connected classification head across the individual test datasets and training configurations. On the EngageNet dataset  Swin and Shuffle models perform better when compared to other models with adapter and FC classification head. Swin achieves the highest balanced accuracy in Configuration 1, with a score of 0.70, while Shuffle and Swin achieve identical scores of 0.69 in Configuration 2. In Configuration 3, Shuffle achieves the highest balanced accuracy of 0.71, outperforming the other models. Interestingly, Shuffle exhibits a consistent improvement across the three configurations, increasing from 0.66 to 0.69 and subsequently to 0.71. This suggests that Shuffle benefits from the inclusion of additional training domains when using adapter fine-tuning with an FC classification head.
+
+On the SEMPI test set, SwinV2 consistently achieves the highest balanced accuracy across all three configurations, with scores of 0.60, 0.58, and 0.62, respectively. The inclusion of DAiSEE in Configuration 2 results in a slight decrease of two percentage points, followed by an improvement of four percentage points when SEMPI is incorporated into training in Configuration 3. This indicates that SwinV2 maintains comparatively strong cross-dataset performance, even when SEMPI is unseen during training. XCiT, in contrast, maintains a balanced accuracy of 0.55 across all three configurations. Shuffle and Swin also improve when all three datasets are included in training, reaching balanced accuracies of 0.61 and 0.59, respectively. 
+
+On the DAiSEE test set, Shuffle and SwinV2 demonstrate the strongest overall performance. Shuffle achieves the highest balanced accuracy in Configurations 1 and 2, with scores of 0.56 and 0.61, respectively. In Configuration 3, SwinV2 achieves the highest score of 0.57, outperforming Shuffle by three percentage points. However, the inclusion of SEMPI in Configuration 3 reduces Shuffle's balanced accuracy from 0.61 to 0.54, suggesting that the additional training domain does not necessarily improve generalisation to DAiSEE. 
+
+Overall, the results indicate that the effectiveness of adapter fine-tuning with FC classification head varies across both transformer architectures and test datasets. Shuffle demonstrates particularly strong performance on EngageNet, while SwinV2 consistently performs best on SEMPI. On DAiSEE, the strongest performance is shared between Shuffle and SwinV2, depending on the training configuration.
+
+
+
+\subsection{Adapter fine-tuning results for ViT with a MLP as classification head}
+
+Table~\ref{tab:adapter_mlp_vit_pooled_balanced_accuracy}
+presents the pooled balanced accuracy of the adapter
+fine-tuned vision transformers with an MLP classification
+head across the three training configurations. Swin and SwinV2 demonstrate the strongest overall performance among the evaluated architectures. Both models achieve the highest pooled balanced accuracy of 0.67 in Configuration 1. In Configuration 2, SwinV2 achieves the highest score of 0.65, outperforming Swin by one percentage point. However, in Configuration 3, Swin achieves the highest performance of 0.64, outperforming SwinV2 by one percentage point.
+
+The inclusion of DAiSEE in Configuration 2 reduces the pooled balanced accuracy of Shuffle, Swin, and SwinV2, while XCiT experiences a slight decrease from 0.61 to 0.60. Following the inclusion of SEMPI in Configuration 3, Shuffle, Swin, and XCiT improve their performance, whereas SwinV2 exhibits a slight decrease from 0.65 to 0.63. XCiT demonstrates a different trend from the other architectures when comparing Configurations 1 and 3. Although its performance initially decreases with the inclusion of DAiSEE, it subsequently increases to 0.63 when SEMPI is also incorporated into training. This represents an overall improvement of two percentage points compared with Configuration 1. Shuffle exhibits the largest reduction in performance, decreasing from 0.66 to 0.60.
+
+Overall, Swin and SwinV2 demonstrate the strongest pooled performance among the adapter fine-tuned models with an MLP classification head, although their relative performance varies depending on the training configuration. XCiT also benefits from the inclusion of all three datasets, suggesting that the effectiveness of multi-dataset training depends on the transformer architecture.
+
+    \begin{table}[!htbp]
+    \centering
+    \caption{Pooled balanced accuracy of adapter fine-tuned vision
+    transformers with an MLP classification head across different
+    training configurations. All models are evaluated on the pooled
+    test sets of EngageNet, DAiSEE, and SEMPI. Bold values indicate
+    the best performance within each training configuration.}
+    \label{tab:adapter_mlp_vit_pooled_balanced_accuracy}
+
+    \small
+    \setlength{\tabcolsep}{10pt}
+    \renewcommand{\arraystretch}{1.5}
+
+    \begin{tabular}{@{}clcccc@{}}
+        \toprule
+        & & \multicolumn{4}{c}{\textbf{ViT Model}} \\
+        \cmidrule(lr){3-6}
+        \textbf{Configuration}
+        & \textbf{Training / Validation Set}
+        & \textbf{Shuffle}
+        & \textbf{Swin}
+        & \textbf{SwinV2}
+        & \textbf{XCiT} \\
+        \midrule
+        1 & EngageNet
+        & 0.66 & \textbf{0.67} & \textbf{0.67} & 0.61 \\
+
+        2 & EngageNet + DAiSEE
+        & 0.60 & 0.64 & \textbf{0.65} & 0.60 \\
+
+        3 & EngageNet + DAiSEE + SEMPI
+        & 0.62 & \textbf{0.64} & 0.63 & 0.63 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+%     Under Configuration 1, Swin and SwinV2 achieve the highest
+% pooled balanced accuracy of 0.67, followed closely by
+% Shuffle with 0.66. XCiT achieves the lowest pooled balanced
+% accuracy of 0.61 among the evaluated architectures. 
+
+% With the inclusion of DAiSEE in the training data under
+% Configuration 2, all four vision transformer architectures
+% exhibit a reduction in pooled balanced accuracy. SwinV2
+% achieves the highest pooled balanced accuracy of 0.65,
+% followed by Swin with 0.64. ,
+% whereas XCiT exhibits the smallest reduction of one
+% percentage point.
+
+% Under Configuration 3, Swin achieves the highest pooled
+% balanced accuracy of 0.64, maintaining its performance
+% from Configuration 2. Shuffle and XCiT exhibit improvements
+% of two and three percentage points, respectively, whereas
+% SwinV2 exhibits a reduction of two percentage points.
+
+
+
+\begin{table}[H]
+    \centering
+    \caption{Classification performance of adapter fine-tuned vision
+    transformers with an MLP classification head across individual
+    test datasets and training configurations. Highlighted rows
+    and bold values indicate the highest balanced accuracy for
+    each test dataset within the corresponding training configuration.}
+    \label{tab:adapter_mlp_vit_classification_results}
+
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{0.9}
+
+    \begin{tabular}{llccccc}
+        \toprule
+        \textbf{Test Set} & \textbf{ViT Model}
+        & \textbf{Accuracy} & \textbf{Precision}
+        & \textbf{Recall} & \textbf{F1 Score}
+        & \textbf{Balanced Accuracy} \\
+        \midrule
+
+        % Configuration 1
+        \configrow
+        \multicolumn{7}{c}{
+            \textbf{Configuration 1 -- Training / Validation:
+            EngageNet}} \\
+        \addlinespace[2pt]
+
+        & Shuffle & 0.68 & 0.88 & 0.69 & 0.77 & 0.66 \\
+        \highlightbest
+        & Swin    & 0.85 & 0.88 & 0.94 & 0.91 & \textbf{0.73} \\
+        & SwinV2  & 0.77 & 0.88 & 0.83 & 0.85 & 0.70 \\
+        \multirow{-4}{*}{EngageNet}
+        & XCiT    & 0.66 & 0.87 & 0.67 & 0.76 & 0.65 \\
+        \addlinespace[3pt]
+
+        & Shuffle & 0.54 & 0.55 & 0.44 & 0.49 & 0.54 \\
+        & Swin    & 0.47 & 0.47 & 0.40 & 0.44 & 0.47 \\
+        \highlightbest
+        & SwinV2  & 0.59 & 0.59 & 0.60 & 0.59 & \textbf{0.59} \\
+        \multirow{-4}{*}{SEMPI}
+        & XCiT    & 0.54 & 0.55 & 0.49 & 0.52 & 0.54 \\
+        \addlinespace[3pt]
+
+        \highlightbest
+        & Shuffle & 0.82 & 0.92 & 0.88 & 0.90 & \textbf{0.56} \\
+        & Swin    & 0.88 & 0.92 & 0.95 & 0.94 & 0.54 \\
+        & SwinV2  & 0.88 & 0.92 & 0.96 & 0.94 & 0.52 \\
+        \multirow{-4}{*}{DAiSEE}
+        & XCiT    & 0.66 & 0.91 & 0.70 & 0.79 & 0.50 \\
+
+        \midrule
+
+        % Configuration 2
+        \configrow
+        \multicolumn{7}{c}{
+            \textbf{Configuration 2 -- Training / Validation:
+            EngageNet + DAiSEE}} \\
+        \addlinespace[2pt]
+
+        & Shuffle & 0.79 & 0.87 & 0.86 & 0.87 & 0.69 \\
+        \highlightbest
+        & Swin    & 0.80 & 0.88 & 0.87 & 0.87 & \textbf{0.71} \\
+        & SwinV2  & 0.77 & 0.87 & 0.83 & 0.85 & 0.69 \\
+        \multirow{-4}{*}{EngageNet}
+        & XCiT    & 0.68 & 0.85 & 0.72 & 0.78 & 0.62 \\
+        \addlinespace[3pt]
+
+        & Shuffle & 0.53 & 0.52 & 0.77 & 0.62 & 0.53 \\
+        & Swin    & 0.53 & 0.53 & 0.59 & 0.56 & 0.53 \\
+        & SwinV2  & 0.56 & 0.56 & 0.61 & 0.58 & 0.56 \\
+        \highlightbest
+        \multirow{-4}{*}{SEMPI}
+        & XCiT    & 0.60 & 0.60 & 0.65 & 0.62 & \textbf{0.60} \\
+        \addlinespace[3pt]
+
+        \highlightbest
+        & Shuffle & 0.73 & 0.94 & 0.75 & 0.83 & \textbf{0.61} \\
+        & Swin    & 0.80 & 0.92 & 0.85 & 0.89 & 0.56 \\
+        & SwinV2  & 0.81 & 0.93 & 0.86 & 0.89 & 0.56 \\
+        \multirow{-4}{*}{DAiSEE}
+        & XCiT    & 0.57 & 0.94 & 0.57 & 0.71 & 0.59 \\
+
+        \midrule
+
+        % Configuration 3
+        \configrow
+        \multicolumn{7}{c}{
+            \textbf{Configuration 3 -- Training / Validation:
+            EngageNet + DAiSEE + SEMPI}} \\
+        \addlinespace[2pt]
+
+        \highlightbest
+        & Shuffle & 0.79 & 0.88 & 0.86 & 0.87 & \textbf{0.71} \\
+        \highlightbest
+        & Swin    & 0.79 & 0.88 & 0.86 & 0.87 & \textbf{0.71} \\
+        & SwinV2  & 0.72 & 0.88 & 0.75 & 0.81 & 0.69 \\
+        \multirow{-4}{*}{EngageNet}
+        & XCiT    & 0.76 & 0.87 & 0.83 & 0.85 & 0.68 \\
+        \addlinespace[3pt]
+
+        \highlightbest
+        & Shuffle & 0.80 & 0.94 & 0.84 & 0.88 & \textbf{0.61} \\
+        & Swin    & 0.56 & 0.55 & 0.68 & 0.61 & 0.56 \\
+        \highlightbest
+        & SwinV2  & 0.76 & 0.94 & 0.80 & 0.86 & \textbf{0.61} \\
+        \multirow{-4}{*}{SEMPI}
+        & XCiT    & 0.62 & 0.94 & 0.63 & 0.75 & 0.58 \\
+        \addlinespace[3pt]
+
+        & Shuffle & 0.55 & 0.53 & 0.81 & 0.64 & 0.54 \\
+        \highlightbest
+        & Swin    & 0.77 & 0.94 & 0.80 & 0.86 & \textbf{0.61} \\
+        & SwinV2  & 0.56 & 0.55 & 0.69 & 0.61 & 0.56 \\
+        \multirow{-4}{*}{DAiSEE}
+        & XCiT    & 0.55 & 0.56 & 0.49 & 0.52 & 0.55 \\
+
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Table~\ref{tab:adapter_mlp_vit_classification_results}
+presents the classification performance of the adapter
+fine-tuned vision transformers with an MLP classification
+head across the individual test datasets and training
+configurations. On the EngageNet test set, Swin generally achieves the strongest performance, obtaining the highest balanced accuracy in Configurations 1 and 2, with scores of 0.73 and 0.71, respectively. In Configuration 3, however, Shuffle and Swin achieve identical balanced accuracy scores of 0.71. Interestingly, Shuffle demonstrates consistent improvement across the three configurations, increasing from 0.66 to 0.69 and subsequently to 0.71. In contrast, Swin, SwinV2, and XCiT experience a decrease in performance following the inclusion of DAiSEE, followed by an improvement when SEMPI is also incorporated into training.
+
+On the SEMPI test set, SwinV2 and XCiT demonstrate the strongest performance. SwinV2 achieves the highest balanced accuracy in Configurations 1 and 3, with scores of 0.59 and 0.61, respectively, whereas XCiT achieves the highest score of 0.60 in Configuration 2. Incorporating DAiSEE into training improves XCiT's balanced accuracy on the unseen SEMPI test set from 0.54 to 0.60, representing an improvement of six percentage points. Swin also improves from 0.47 to 0.53, while Shuffle and SwinV2 experience slight decreases. Following the inclusion of SEMPI in Configuration 3, Shuffle and SwinV2 both achieve a balanced accuracy of 0.61, sharing the highest performance on this test set.
+
+On the DAiSEE test set, Shuffle achieves the highest balanced accuracy in Configuration 1 and Configuration 2, with scores of 0.56 and 0.61, respectively. In Configuration 3, Swin achieves the highest balanced accuracy of 0.61. Notably, Swin demonstrates a consistent improvement across the three configurations, increasing from 0.54 to 0.56 and subsequently to 0.61. SwinV2 improves from 0.52 to 0.56 following the inclusion of DAiSEE and maintains this performance when SEMPI is also introduced. XCiT similarly improves from 0.50 to 0.59 in Configuration 2, but its performance decreases to 0.55 in Configuration 3.
+
+Overall, the results indicate that the effectiveness of adapter fine-tuning with an MLP classification head varies across the evaluated datasets and transformer architectures. Swin demonstrates particularly strong performance on EngageNet and improves consistently on DAiSEE as additional training data are introduced. SwinV2 performs well on SEMPI, while XCiT benefits considerably from the inclusion of DAiSEE when evaluated on the unseen SEMPI dataset. Shuffle also demonstrates competitive performance, particularly when all three datasets are included in training.
+
+%     Under Configuration 1, all four vision transformer
+% architectures achieve their highest balanced accuracy on
+% the EngageNet test dataset, which corresponds to the
+% training domain. Swin achieves the highest balanced
+% accuracy of 0.73 on EngageNet, followed by SwinV2 with
+% 0.70, Shuffle with 0.66 and XCiT with 0.65.
+
+% However, Swin exhibits considerably lower balanced
+% accuracy on the unseen SEMPI and DAiSEE test datasets,
+% achieving values of 0.47 and 0.54, respectively.
+% In contrast, SwinV2 achieves the highest balanced accuracy
+% of 0.59 on the unseen SEMPI dataset, whereas Shuffle
+% achieves the highest balanced accuracy of 0.56 on the
+% unseen DAiSEE dataset.
+
+% Despite SEMPI remaining an unseen dataset under
+% Configuration 2, both Swin and XCiT exhibit improvements
+% of six percentage points on its test set. In particular,
+% XCiT achieves the highest balanced accuracy of 0.60 on
+% SEMPI among the evaluated architectures. Conversely,
+% Shuffle and SwinV2 exhibit reductions of one and three
+% percentage points, respectively.
+
+
+
+
+
+
+    
+    % \begin{table}[htbp]
+    %     \caption{Balanced accuracy across individual datasets and training configurations.}
+    %     \label{tab:vit_balanced_accuracy}
+    %     \begin{tabular}{llccccc}
+    %     \toprule
+    %     Configuration & ViT Model & EngageNet BA & DAiSEE BA & SEMPI BA & Macro BA & Pooled BA \\
+    %     \midrule
+    %     1 & shuffle & 0.68 & 0.51 & 0.54 & 0.58 & 0.60 \\
+    %     1 & swin & 0.70 & 0.52 & 0.48 & 0.57 & 0.69 \\
+    %     1 & swinv2 & 0.67 & 0.51 & 0.60 & 0.59 & 0.67 \\
+    %     1 & xcit & 0.54 & 0.49 & 0.52 & 0.51 & 0.55 \\
+    %     2 & shuffle & 0.68 & 0.58 & 0.55 & 0.60 & 0.56 \\
+    %     2 & swin & 0.64 & 0.58 & 0.58 & 0.60 & 0.65 \\
+    %     2 & swinv2 & 0.68 & 0.63 & 0.57 & 0.63 & 0.63 \\
+    %     2 & xcit & 0.49 & 0.52 & 0.56 & 0.52 & 0.51 \\
+    %     3 & shuffle & 0.68 & 0.56 & 0.61 & 0.62 & 0.60 \\
+    %     3 & swin & 0.63 & 0.56 & 0.60 & 0.60 & 0.60 \\
+    %     3 & swinv2 & 0.61 & 0.62 & 0.60 & 0.61 & 0.61 \\
+    %     3 & xcit & 0.59 & 0.53 & 0.56 & 0.56 & 0.54 \\
+    %     \bottomrule
+    %     \end{tabular}
+    % \end{table}
+
+
+
+
+
+
+
+
+
+    % The evaluation metrics used in the thesis includes accuracy, precision, recall, F1 score and balanced accuracy. All these are calaulated with True postives, true negatives, false postive and false negatives
+    % When the model predicts postive labels as postive then it is true positive, if the the model predicts a true label as false then it is a false postive. Likewise if a modelk predecits a negative label as negative then it is a true negavtie and if it predicts thaat as postive then it is a false negative
+
+    % Accuracy is used to count all the correct predections, but it does not count for dataset imabalance
+    % accuracy = (TP + TN) / (TP + TN + FP + FN)
+
+    % Precesion is used measure whcih posistive predections are acutally positive
+    % precision = TP / (TP + FP)
+
+    % Recall measures the actual share of  positives that the model finds.  High recall matters when missing a positive case is costly
+    % REcall = TP / (TP + FN
+
+    % F1 score is the harmonic mean of precision and recall, it combines both metrics when there is a balance between false postives and false negatives
+    % F1 score =  2 × (Precision × Recall) / (Precision + Recall)
+
+    % Balanced accuracy is the average of sensitivity (recall for the positive class) and specificity (true negative rate). Used to  equal attention paid to minority and majority classes.
+    % Balanced accuracy = Sensitivity+Specificity/2
+
+\section{Comparative Discussion of ViT Adapter Results}
+
+Swin and SwinV2 generally achieve the highest pooled balanced accuracy
+across both classification heads. In Configuration 1, both architectures
+achieve identical performance with the FC and MLP classification heads.
+In Configuration 2, Swin performs marginally better with the FC head,
+while SwinV2 maintains identical performance across both heads. However,
+in Configuration 3, Swin benefits from the MLP classification head,
+outperforming its FC counterpart by seven percentage points, whereas
+SwinV2 performs three percentage points better with the FC head.
+Notably, the MLP head maintains Swin's performance following the
+inclusion of SEMPI, while its FC counterpart experiences a substantial
+decline.
+
+Shuffle exhibits identical classification results across both heads
+and all three training configurations, suggesting limited sensitivity
+to the choice of classification head under the evaluated settings.
+In contrast, XCiT consistently achieves higher pooled balanced accuracy
+with the MLP head, with improvements of two, three, and ten percentage
+points across the three configurations, respectively. This suggests
+that XCiT benefits from the additional non-linear transformations
+introduced by the MLP classification head.
+
+Irrespective of the classification head, incorporating DAiSEE in
+Configuration 2 reduces pooled balanced accuracy across all architectures,
+despite improving balanced accuracy on the individual DAiSEE test set.
+Furthermore, the MLP head reduces the performance disparity between
+architectures in Configuration 3, with pooled balanced accuracy ranging
+from 0.62 to 0.64, compared to 0.53 to 0.66 with the FC head.
+
+Overall, neither classification head is consistently superior.
+The results indicate that the effectiveness of the classification
+head depends on both the underlying transformer architecture and
+the composition of the training data.
+
+
+
+\section{Comparison of Vision Transformer Models}
+This session discusses the experimental results presented for vision transformers epecifically focusing on the performance of LoRA and adapter fine-tuning against the baseline models and cross-dataset generalisation. Along with the the influence of the classification head architecture. Balanced accuracy is considered the primary evaluation metric due to the class imbalance present in the evaluated datasets. Both pooled and individual dataset balanced accuracy are considered.
+
+\subsection{Comparison of Baseline and Parameter-Efficient Fine-Tuning}
+
+Table~\ref{tab:adaptation_comparison} presents a comparison between the frozen backbone baseline models and the
+parameter-efficient fine-tuned models under training Configuration 1. This comparison aims to investigate whether adapting the pre-trained feature representations through LoRA or adapter fine-tuning improves engagement classification performance compared with training only the classification head.
+
+
+\begin{table*}[htbp]
+    \centering
+    \caption{Comparison of different adaptation strategies based on
+    pooled balanced accuracy in configuration 1. All models are trained
+    on EngageNet and evaluated on the pooled test sets of EngageNet,
+    DAiSEE, and SEMPI. Green and red cells indicate improvements and
+    reductions in performance, respectively, relative to the baseline
+    with the corresponding classification head.}
+    \label{tab:adaptation_comparison}
+    \renewcommand{\arraystretch}{1.2}
+    \resizebox{\textwidth}{!}{
+    \begin{tabular}{lcccccc}
+        \hline
+        \textbf{Model} &
+        \shortstack{\textbf{Baseline}\\\textbf{with FC}} &
+        \shortstack{\textbf{Baseline}\\\textbf{with MLP}} &
+        \textbf{LoRA + FC} &
+        \textbf{LoRA + MLP} &
+        \textbf{Adapter + FC} &
+        \textbf{Adapter + MLP} \\
+        \hline
+        Shuffle & 0.60 & 0.58
+        & \cellcolor{lightgreen}0.62
+        & \cellcolor{lightgreen}0.62
+        & \cellcolor{lightgreen}0.66
+        & \cellcolor{lightgreen}0.66 \\
+
+        Swin & 0.69 & 0.71
+        & \cellcolor{lightred}0.67
+        & \cellcolor{lightred}0.68
+        & \cellcolor{lightred}0.67
+        & \cellcolor{lightred}0.67 \\
+
+        SwinV2 & 0.67 & 0.63
+        & \cellcolor{lightgreen}0.69
+        & \cellcolor{lightgreen}0.64
+        & 0.67
+        & \cellcolor{lightgreen}0.67 \\
+
+        XCiT & 0.55 & 0.57
+        & \cellcolor{lightgreen}0.60
+        & \cellcolor{lightred}0.54
+        & \cellcolor{lightgreen}0.59
+        & \cellcolor{lightgreen}0.61 \\
+        \hline
+    \end{tabular}
+    }
+\end{table*}
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.9\textwidth]{images/peft_impact_configuration_vit.pdf}
+        \caption{Change in pooled balanced accuracy for ViTs following
+parameter-efficient fine-tuning relative to the frozen
+backbone baseline with the corresponding classification
+head under Configuration 1. Positive and negative values
+indicate improvements and reductions in performance,
+respectively, expressed in percentage points.}
+        \label{fig:peft_vit}
+    \end{figure}
+
+Figure~\ref{fig:peft_vit} provides a complementary perspective on
+the effectiveness of the different parameter-efficient fine-tuning
+strategies by illustrating the change in pooled balanced accuracy
+relative to the corresponding frozen backbone baselines. Several
+patterns can be observed across the evaluated architectures.
+Shuffle demonstrates consistent improvements across all adaptation
+strategies, with the largest improvement of eight percentage points
+achieved using Adapter with MLP classification. The highest pooled balanced accuracy of 0.66 is achieved
+through adapter fine-tuning with both classification heads, representing
+improvements of six and eight percentage points over the corresponding
+FC and MLP baselines, respectively. Both adapter variants also outperform
+their LoRA counterparts by four percentage points. Although the MLP
+classification head reduces baseline performance from 0.60 to 0.58,
+both parameter-efficient fine-tuning methods achieve identical
+performance across the two classification heads. These observations
+suggest that adapting the pre-trained feature representations is more
+beneficial for Shuffle than increasing the complexity of the
+classification head alone.
+
+In contrast, Swin exhibits performance
+reductions across all four configurations, suggesting that adapting
+its pre-trained representations does not provide additional benefits
+over the frozen backbone under the evaluated settings. The highest pooled balanced accuracy of 0.71 is achieved using an MLP classification head with a frozen backbone, which also represents the highest performance across all evaluated models and adaptation strategies. Furthermore, the MLP classification head outperforms the
+FC classification head by two percentage points in the baseline experiments. This suggests that the pre-trained feature representations of Swin are already well suited to the engagement classification task and may benefit more from non-linear transformations within the classification head than from parameter-efficient fine-tuning.
+
+% For the Swin transformer, parameter-efficient fine-tuning does not improve pooled balanced accuracy compared with the frozen backbone baseline models. The highest pooled balanced accuracy of 0.71 is achieved using an MLP classification head with a frozen backbone. Furthermore, the MLP classification head outperforms the fully connected classification head by two percentage points in the baseline experiments. This suggests that introducing nonlinear transformations into the classification head may facilitate the extraction of discriminative information from the pre-trained feature representations of Swin.
+
+
+% In contrast, Shuffle consistently benefits from both LoRA and adapter
+% fine-tuning. The highest pooled balanced accuracy of 0.66 is achieved
+% through adapter fine-tuning with both classification heads, representing
+% improvements of six and eight percentage points over the corresponding
+% FC and MLP baselines, respectively. Both adapter variants also outperform
+% their LoRA counterparts by four percentage points. Although the MLP
+% classification head reduces baseline performance from 0.60 to 0.58,
+% both parameter-efficient fine-tuning methods achieve identical
+% performance across the two classification heads. These observations
+% suggest that adapting the pre-trained feature representations is more
+% beneficial for Shuffle than increasing the complexity of the
+% classification head alone.
+
+% SwinV2 transformer seems to perform better with fully connected classification head than the MLP classification head in the baseline models as well as LoRA finetunned models.These results indicate that increasing the complexity of the classification head does not necessarily improve classification performance for SwinV2, in the adapters both the FC and ML classification head has the same balanced accuracy.
+
+For SwinV2, the FC classification head outperforms the MLP
+classification head in both the baseline and LoRA fine-tuning
+experiments by four and five percentage points, respectively.
+The highest pooled balanced accuracy of 0.69 is achieved through
+LoRA fine-tuning with an FC classification head. Although both
+adapter fine-tuned variants achieve identical pooled balanced
+accuracy of 0.67, their improvements relative to the corresponding
+baselines differ. While adapter fine-tuning with an FC classification
+head maintains baseline performance, the MLP variant achieves an
+improvement of four percentage points. This suggests that adapter
+fine-tuning compensates for the lower baseline performance associated
+with the MLP classification head, eliminating the performance gap
+between the two classification heads.
+
+XCiT exhibits mixed results across the evaluated adaptation strategies. LoRA fine-tuning with an MLP classification
+head results in a reduction of three percentage points compared with the corresponding frozen backbone baseline.
+Conversely, LoRA fine-tuning with a fully connected classification head improves pooled balanced accuracy from 0.55 to 0.60. The highest pooled balanced accuracy of 0.61 is achieved through adapter fine-tuning with an MLP classification head, representing an improvement of four percentage points over the corresponding frozen backbone baseline.
+
+Overall, three of the four evaluated architectures achieve their
+highest pooled balanced accuracy through parameter-efficient
+fine-tuning.  Adapter fine-tuning with an MLP classification head and
+LoRA fine-tuning with an FC classification head each improve
+performance over their corresponding baselines for three architectures.
+However, adapter fine-tuning demonstrates more consistent improvements
+across both classification heads, improving six of the eight
+architecture--classification head combinations, compared with five
+for LoRA fine-tuning.
+
+% may add the ones bellow
+
+% Overall, parameter-efficient fine-tuning does not
+% universally outperform the frozen backbone baseline models.
+% While the improvements observed for Shuffle, SwinV2 and
+% XCiT suggest that adapting the pre-trained feature
+% representations can be beneficial, the results obtained
+% for Swin demonstrate that competitive or superior
+% classification performance can also be achieved without
+% backbone adaptation. Furthermore, the effectiveness of
+% increasing the complexity of the classification head
+% varies across the evaluated architectures.
+
+% These findings suggest that the effectiveness of
+% parameter-efficient fine-tuning depends on the underlying
+% transformer architecture, the adaptation mechanism and
+% the suitability of the pre-trained feature representations
+% for the downstream engagement classification task.
+% Consequently, neither a single fine-tuning method nor
+% a single classification head architecture can be
+% considered universally optimal across the evaluated
+% vision transformers.
+
+
+% Conversely, the improvements observed for Shuffle, SwinV2 and XCiT suggest that adapting the pre-trained
+% feature representations can be beneficial for certain architectures. Overall, parameter-efficient fine-tuning does not universally outperform the frozen backbone baseline models. Its effectiveness appears to depend on the underlying transformer architecture and the suitability of its pre-trained feature representations for the downstream engagement classification task.
+
+
+\subsection{Comparison of LoRA and Adapter Fine-Tuning}
+
+Tables~\ref{tab:lora_adapter_mlp_comparison} and
+\ref{tab:lora_adapter_fc_comparison} compare the pooled balanced
+accuracy of LoRA and adapter fine-tuned vision transformers using
+MLP and fully connected (FC) classification heads, respectively,
+across the three training configurations. By keeping the
+classification head architecture consistent within each comparison,
+the analysis investigates the relative effectiveness of the two
+parameter-efficient fine-tuning methods across different transformer
+architectures and training configurations.
+
+
+\begin{table}[!ht]
+    \centering
+    \caption{Comparison of pooled balanced accuracy between LoRA
+    and adapter fine-tuned vision transformers with an MLP
+    classification head across the three training configurations.
+    Positive differences favour adapter fine-tuning, whereas
+    negative differences favour LoRA.}
+    \label{tab:lora_adapter_mlp_comparison}
+
+    \small
+    \setlength{\tabcolsep}{12pt}
+    \renewcommand{\arraystretch}{1.2}
+
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{ViT Model} &
+        \textbf{LoRA + MLP} &
+        \textbf{Adapter + MLP} &
+        \textbf{Difference} \\
+        & & & \textbf{(Adapter $-$ LoRA)} \\
+        \midrule
+
+        \multicolumn{4}{l}{\textbf{Configuration 1 -- EngageNet}} \\
+        \addlinespace[2pt]
+        Shuffle & 0.62 & \textbf{0.66} & \cellcolor{lightgreen}+0.04 \\
+        Swin    & \textbf{0.68} & 0.67 & \cellcolor{lightred}-0.01 \\
+        SwinV2  & 0.64 & \textbf{0.67} & \cellcolor{lightgreen}+0.03 \\
+        XCiT    & 0.54 & \textbf{0.61} & \cellcolor{lightgreen}+0.07 \\
+
+        \midrule
+        \multicolumn{4}{l}{\textbf{Configuration 2 -- EngageNet + DAiSEE}} \\
+        \addlinespace[2pt]
+        Shuffle & \textbf{0.61} & 0.60 & \cellcolor{lightred}-0.01 \\
+        Swin    & \textbf{0.66} & 0.64 & \cellcolor{lightred}-0.02 \\
+        SwinV2  & 0.62 & \textbf{0.65} & \cellcolor{lightgreen}+0.03 \\
+        XCiT    & 0.58 & \textbf{0.60} & \cellcolor{lightgreen}+0.02 \\
+
+        \midrule
+        \multicolumn{4}{l}{\textbf{Configuration 3 -- EngageNet + DAiSEE + SEMPI}} \\
+        \addlinespace[2pt]
+        Shuffle & 0.59 & \textbf{0.62} & \cellcolor{lightgreen}+0.03 \\
+        Swin    & \textbf{0.66} & 0.64 & \cellcolor{lightred}-0.02 \\
+        SwinV2  & \textbf{0.67} & 0.63 & \cellcolor{lightred}-0.04 \\
+        XCiT    & 0.56 & \textbf{0.63} & \cellcolor{lightgreen}+0.07 \\
+
+        \bottomrule
+    \end{tabular}
+
+    \vspace{2mm}
+    \begin{minipage}{0.9\linewidth}
+        \footnotesize
+        \textit{Note:} Bold values indicate the higher pooled
+        balanced accuracy between the two fine-tuning methods.
+        Green and red cells indicate improvements and reductions
+        with adapter fine-tuning relative to LoRA, respectively.
+    \end{minipage}
+\end{table}
+
+
+
+When using an MLP classification head, adapter fine-tuning achieves
+higher pooled balanced accuracy in seven of the twelve model and
+configuration combinations. XCiT consistently benefits from adapter
+fine-tuning across all three configurations, with improvements of
+seven, two, and seven percentage points, respectively. The largest
+improvements occur in Configurations 1 and 3, suggesting that
+adapters provide a more effective adaptation strategy for XCiT
+when using an MLP classification head.
+
+In contrast, Swin consistently achieves higher pooled balanced
+accuracy with LoRA, although the differences remain relatively
+small, ranging from one to two percentage points. This indicates
+that adapter fine-tuning does not necessarily provide additional
+benefits for every transformer architecture. Shuffle and SwinV2
+exhibit more configuration-dependent behaviour. For Shuffle,
+adapters perform better in Configurations 1 and 3, whereas LoRA
+achieves slightly higher performance in Configuration 2.
+Similarly, SwinV2 favours adapters in Configurations 1 and 2,
+with improvements of three percentage points in both cases.
+However, LoRA outperforms adapters by four percentage points
+in Configuration 3. These variations suggest that the relative
+effectiveness of the two adaptation methods is also influenced
+by the composition of the training data.
+
+
+
+% When comparing LoRA and adapter fine-tuning with an MLP classification head, adapter fine-tuning achieves higher pooled balanced accuracy in seven of the twele available model and training configuration combinations.
+% In particular, XCiT consistently benefits from adapter fine-tuning compared with LoRA across all three training configurations. The largest improvements are observed in Configurations 1 and 3, where adapter fine-tuning outperforms LoRA by seven percentage points.
+
+% In contrast, Swin consistently achieves higher pooled balanced accuracy with LoRA across all three training configurations, although the differences are relatively small, ranging from one to two percentage points. This observation leads to the hypothesis that increasing the number of trainable parameters does not necessarily improve the classification performance of Swin.
+
+% For Shuffle, adapter fine-tuning achieves higher pooled balanced accuracy in Configurations 1 and 3, whereas LoRA achieves a marginally higher balanced accuracy in Configuration 2. Similarly, SwinV2 benefits from adapter fine-tuning in Configurations 1 and 2, with improvements of three percentage points in both configurations.However, LoRA outperforms adapter fine-tuning by four percentage points in Configuration 3. These observations suggest that the relative effectiveness of the two fine-tuning methods for Shuffle and SwinV2 is also influenced by the composition of the training data.
+
+% Overall, while Swin consistently favours LoRA and XCiT consistently favours adapter fine-tuning, the better performing PEFT method for Shuffle and SwinV2 varies depending on the training configuration. These findings suggest that the relative effectiveness of LoRA and adapter fine-tuning depends not only on the underlying
+% transformer architecture but also on the composition of the training data. Consequently, no single PEFT method can be considered universally optimal across the evaluated vision transformer architectures and training configurations.
+
+
+
+\begin{table}[!ht]
+    \centering
+    \caption{Comparison of pooled balanced accuracy between LoRA
+    and adapter fine-tuned vision transformers with a fully
+    connected (FC) classification head across the three training
+    configurations. Positive differences favour adapter
+    fine-tuning, whereas negative differences favour LoRA.}
+    \label{tab:lora_adapter_fc_comparison}
+
+    \small
+    \setlength{\tabcolsep}{12pt}
+    \renewcommand{\arraystretch}{1.2}
+
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{ViT Model} &
+        \textbf{LoRA + FC} &
+        \textbf{Adapter + FC} &
+        \textbf{Difference} \\
+        & & & \textbf{(Adapter $-$ LoRA)} \\
+        \midrule
+
+        \multicolumn{4}{l}{\textbf{Configuration 1 -- EngageNet}} \\
+        \addlinespace[2pt]
+        Shuffle & 0.62 & \textbf{0.66} & \cellcolor{lightgreen}+0.04 \\
+        Swin    & 0.67 & 0.67 & 0.00 \\
+        SwinV2  & \textbf{0.69} & 0.67 & \cellcolor{lightred}-0.02 \\
+        XCiT    & \textbf{0.60} & 0.59 & \cellcolor{lightred}-0.01 \\
+
+        \midrule
+        \multicolumn{4}{l}{\textbf{Configuration 2 -- EngageNet + DAiSEE}} \\
+        \addlinespace[2pt]
+        Shuffle & 0.60 & 0.60 & 0.00 \\
+        Swin    & 0.61 & \textbf{0.65} & \cellcolor{lightgreen}+0.04 \\
+        SwinV2  & 0.64 & \textbf{0.65} & \cellcolor{lightgreen}+0.01 \\
+        XCiT    & \textbf{0.58} & 0.57 & \cellcolor{lightred}-0.01 \\
+
+        \midrule
+        \multicolumn{4}{l}{\textbf{Configuration 3 -- EngageNet + DAiSEE + SEMPI}} \\
+        \addlinespace[2pt]
+        Shuffle & \textbf{0.63} & 0.62 & \cellcolor{lightred}-0.01 \\
+        Swin    & \textbf{0.60} & 0.57 & \cellcolor{lightred}-0.03 \\
+        SwinV2  & 0.63 & \textbf{0.66} & \cellcolor{lightgreen}+0.03 \\
+        XCiT    & \textbf{0.57} & 0.53 & \cellcolor{lightred}-0.04 \\
+
+        \bottomrule
+    \end{tabular}
+
+    \vspace{2mm}
+    \begin{minipage}{0.9\linewidth}
+        \footnotesize
+        \textit{Note:} Bold values indicate the higher pooled
+        balanced accuracy between the two fine-tuning methods.
+        Green and red cells indicate improvements and reductions
+        with adapter fine-tuning relative to LoRA, respectively.
+    \end{minipage}
+\end{table}
+
+
+When using an FC classification head, the results exhibit a
+different pattern. Adapter fine-tuning achieves higher pooled
+balanced accuracy in four of the twelve comparisons, while
+LoRA performs better in six, with the remaining two comparisons
+producing identical results. For Shuffle, adapters achieve
+higher performance in Configuration 1, both methods perform
+equally in Configuration 2, and LoRA performs marginally better
+in Configuration 3. Swin exhibits a similar variation: both
+methods achieve identical performance in Configuration 1,
+adapters outperform LoRA in Configuration 2, and LoRA performs
+better in Configuration 3.
+
+For SwinV2, LoRA achieves the highest performance in
+Configuration 1, whereas adapters perform better in Configurations
+2 and 3. XCiT, in contrast, consistently achieves higher pooled
+balanced accuracy with LoRA across all three configurations.
+The largest difference occurs in Configuration 3, where LoRA
+outperforms adapter fine-tuning by four percentage points.
+These results suggest that LoRA is generally more effective
+for XCiT when using an FC classification head, in contrast
+to the consistent preference for adapters observed with the
+MLP classification head.
+
+Overall, the comparison reveals that the relative effectiveness
+of LoRA and adapter fine-tuning depends on both the transformer
+architecture and the classification head. While adapters
+outperform LoRA in seven of twelve comparisons with an MLP
+classification head, LoRA performs better in six of twelve
+comparisons with an FC classification head. Furthermore,
+XCiT demonstrates a clear preference for adapters with an
+MLP head and LoRA with an FC head, whereas Swin consistently
+favours LoRA with an MLP head. These findings indicate that
+neither parameter-efficient fine-tuning method is universally
+superior and that the choice of adaptation strategy should
+consider the underlying transformer architecture and
+classification head.
+
+
+
+% When using FC classification head it could be seen that in Shuffle adapter performs better in Configuration 1, while both methods achieve identical performance in Configuration 2. LoRA performs marginally better in Configuration 3. Wheas in swin Both methods achieve identical performance in Configuration 1. Adapter outperforms LoRA in Configuration 2, whereas LoRA performs better in Configuration 3.
+% SwinV2: Adapter performs better in Configurations 2 and 3, while LoRA performs better in Configuration 1.
+% XCiT: LoRA consistently outperforms adapter fine-tuning, with the largest difference of four percentage points in Configuration 3.
+
+% Unlike the MLP comparison, where adapters outperform LoRA in seven of twelve cases, LoRA performs better more frequently with the FC classification head.
+
+
+
+
+% need to edit
+% For Shuffle, adapter fine-tuning achieves higher pooled balanced accuracy in Configurations 1 and 3, whereas LoRA achieves a marginally higher performance in Configuration 2.
+
+% Similarly, SwinV2 benefits from adapter fine-tuning in Configurations 1 and 2. However, LoRA achieves a higher
+% pooled balanced accuracy in Configuration 3.
+
+% The observed differences may be associated with the distinct adaptation mechanisms employed by the two PEFT
+% methods. While LoRA introduces trainable low-rank updates to selected weight matrices the attention modules, AdaptMLP adapters introduce additional trainable transformations into the model. These mechanisms may differ in their ability to adapt the feature representations of different transformer architectures.
+
+% Along with the mechanisms of the adaptation another factor to consider is the trainable parameters as adapter contains more trainable parameters than LoRA. XCiT could benefit from this too.
+
+% Nevertheless, the results do not establish the universal superiority of either fine-tuning method. Although adapter
+% fine-tuning achieves higher pooled balanced accuracy more frequently in the available comparisons, the effectiveness of each method remains dependent on the model architecture and training data composition.
+
+% \subsection{Influence of the Classification Head Architecture}
+
+% \subsection{Influence of Multi-Dataset Training on Classification Performance}
+
+% \subsection{Cross-Dataset Generalisation}
+
+\section{Cross-Dataset Generalisation Analysis for Vision Transformers}
+This section evaluates the generalisation capabilities of the selected vision transformer architectures across three training configurations. The analysis focuses on single-dataset training, the effects of increasing training dataset diversity on cross-dataset generalisation, and the classification performance associated with multi-dataset training. Balanced Accuracy (BA) is used as the evaluation metric throughout the analysis.
+
+\subsection{Single-Dataset Training and Cross-Dataset Generalisation}
+Configuration 1 evaluates the generalisation capabilities of models trained exclusively on EngageNet and tested on EngageNet, DAiSEE and SEMPI.
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=1\textwidth]{images/vit_architecture_horizontal_bars.pdf}
+        \caption{Architecture-wise cross-dataset generalisation performance of models trained on EngageNet (Configuration 1).}
+        \label{fig:vit_single_generalisation}
+\end{figure}
+
+For Shuffle, all model variants except Baseline + FC achieve 
+higher balanced accuracy on DAiSEE than on SEMPI. The highest 
+unseen-domain performance is achieved by LoRA + MLP on DAiSEE, 
+with a balanced accuracy of 58.0\%. Similarly, all Swin variants 
+perform better on DAiSEE than on SEMPI, irrespective of the 
+adaptation strategy and classification head.
+
+In contrast, SwinV2 generally achieves higher balanced accuracy 
+on SEMPI, with Adapter + FC reaching 60.4\%. XCiT exhibits a 
+similar preference towards SEMPI across all evaluated model 
+variants.
+
+These results demonstrate that cross-dataset generalisation is 
+strongly dependent on the backbone architecture. While Shuffle 
+and Swin exhibit greater transferability to DAiSEE, SwinV2 and 
+XCiT generalise more effectively to SEMPI. The results also 
+indicate that parameter-efficient fine-tuning does not uniformly 
+improve unseen-domain performance, as its effectiveness varies 
+across architectures and target datasets.
+
+% Figure \ref{fig:vit_single_generalisation} shows the performance of the models trained on EngageNet dataset and tested on unseen DAiSEE and SEMPI. In the Shuffle model the baseline FC model seems to perform better in SEMPI dataset, which is annotated for behavioural engagment, in the MLP classification head though it performs better on DAiSEE dataset which has affective engament annotation. EngageNet has behavioural annotation. Shuffle models with adapters (FC and MLP classfication head) works better on DAiSEE than SEMPI, LoRA further imporves the results in DAiSEE comapred to SEMPI.
+
+% In Swin model also generally seems to perform better in DAiSEE dataset than SEMPI. Whereas SWinV2 and XCit models seems to perform better with SEMPI dataset. Enventhough SEMPI and engagenet have differnt annotation types on thing coomon with both is the usersare from the same ethnicity than SEMPI.
+
+\subsection{Effects of Training Dataset Diversity on Generalisation}
+
+The effect of training dataset diversity is evaluated by comparing 
+Configurations 1 and 2, where DAiSEE is introduced alongside 
+EngageNet during training. As SEMPI remains unseen in both 
+configurations, changes in its balanced accuracy provide a direct 
+measure of the effect of additional source-domain training data 
+on cross-dataset generalisation.
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{images/1Figure_dumbbell_shuffle.pdf}
+        \caption{Effect of training dataset diversity on the 
+    generalisation performance of Shuffle on the unseen SEMPI 
+    dataset. Annotated values represent changes in balanced 
+    accuracy in percentage points (pp).}
+        \label{fig:shuffle_dumbel}
+\end{figure}
+
+Figure~\ref{fig:shuffle_dumbel} shows that the introduction of 
+DAiSEE provides limited improvements for Shuffle. The baseline 
+variants exhibit positive changes, while LoRA + MLP achieves 
+an improvement of 2.1 pp. In contrast, LoRA + FC and both 
+Adapter variants exhibit performance degradation. These results 
+indicate that the MLP classification head is more effective 
+than the FC head for baseline and LoRA-based generalisation 
+under increased training dataset diversity.
+
+% Figure~\ref{fig:shuffle_dumbel} shows the changes in the perfromance of SEMPI dataset after the DAiSEE dataset is added to the training set. The baseline models performance increases slightly but execpt the LoRA finetuned model with MLP claffication head, rest of the SEMPI test set performance detoriate. The diffiernce annotation instead of helping the model to generalise could have confused it too. Only the LORA with mllp and baseline model with MLP performace increase by 2 points. For shuffle MLP head is better generalisation and in PEFT LoRA helps.
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{images/1Figure_dumbbell_swin.pdf}
+        \caption{Effect of training dataset diversity on the 
+    generalisation performance of Swin on the unseen SEMPI 
+    dataset. Annotated values represent changes in balanced 
+    accuracy in percentage points (pp).}
+        \label{fig:swin_dumbel}
+\end{figure}
+
+As shown in Figure~\ref{fig:swin_dumbel}, Swin exhibits the 
+most consistent improvements following the introduction of 
+DAiSEE. All variants except Baseline + MLP demonstrate 
+positive changes, with Baseline + FC achieving the largest 
+improvement of 10.3 pp, followed by LoRA + FC at 7.6 pp. 
+Across all three adaptation strategies, the FC classification 
+head achieves larger improvements than its MLP counterpart, 
+indicating its greater suitability for source-domain 
+diversification in Swin.
+
+% Figure~\ref{fig:swin_dumbel} shows the performance of SEMPI dataset, in Swin models, here the PEFT models imporves in performance and another thing to notice is the fully connected classification head generalises better than than MLP claffication head.
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{images/1Figure_dumbbell_swinv2.pdf}
+        \caption{Effect of training dataset diversity on the 
+    generalisation performance of SwinV2 on the unseen SEMPI 
+    dataset. Annotated values represent changes in balanced 
+    accuracy in percentage points (pp).}
+        \label{fig:swinv2_dumbel}
+\end{figure}
+
+Unlike Swin, SwinV2 exhibits predominantly negative changes 
+in generalisation performance, as shown in 
+Figure~\ref{fig:swinv2_dumbel}. Only Baseline + MLP and 
+LoRA + MLP achieve improvements, with the latter increasing 
+by 4.7 pp. All FC-based variants and Adapter + MLP exhibit 
+performance degradation. These results indicate that increased 
+training dataset diversity does not necessarily benefit 
+architectures that already demonstrate relatively strong 
+single-domain transferability.
+
+% Figure~\ref{fig:swinv2_dumbel} shows the Swinv2 results of SEMPi dataset on the models trainined on EngageNet and DAiSEE. SwinV2 has mixed results in terms of generalisation when DAiSEE dataset is introduced. only Baslie and LOra model with MLP head has improvement in performance, wheras the rest reduce in performance on SEMPI test set.
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{images/1Figure_dumbbell_xcit.pdf}
+        \caption{Effect of training dataset diversity on the 
+    generalisation performance of XCiT on the unseen SEMPI 
+    dataset. Annotated values represent changes in balanced 
+    accuracy in percentage points (pp).}
+        \label{fig:xcit_dumbel}
+\end{figure}
+
+Figure~\ref{fig:xcit_dumbel} shows that XCiT generally benefits 
+from the inclusion of DAiSEE, with improvements observed in 
+all variants except Adapter + FC. Adapter + MLP achieves the 
+largest improvement of 6.2 pp, reaching a balanced accuracy 
+of 60.2\%. For the baseline and LoRA variants, the FC head 
+produces larger improvements than the corresponding MLP head.
+
+Overall, increasing training dataset diversity benefits Swin 
+and XCiT more consistently than Shuffle and SwinV2. The results 
+demonstrate that additional source-domain data does not 
+guarantee improved generalisation to an unseen target domain. 
+Furthermore, the effectiveness of the classification head 
+and adaptation strategy remains architecture-dependent, with 
+no single combination consistently improving generalisation 
+across all backbones.
+
+% Figure~\ref{fig:xcit_dumbel} shows the XCit results on the SEPI dataset. XCiT also has mixed reults. Except the model adpater with Fc classficaion head other models have a poitive responce. Adapter model with MLP has the best improvement out of all with 6 points improvement. In Baselina and LoRA comparitively Fc classiication head performs better.
+
+\subsection{Multi-Dataset Learning and Performance Trade-offs}
+
+The effect of multi-domain training is evaluated by comparing 
+Configurations 2 and 3, where SEMPI is introduced alongside 
+EngageNet and DAiSEE during training. Unlike the preceding 
+configurations, all evaluation domains are represented during 
+training. The analysis therefore focuses on improvements 
+on the newly introduced domain and performance retention on 
+the previously seen domains.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]
+    {images/performance_changes_baseline.pdf}
+    \caption{Changes in balanced accuracy between Configurations 
+    2 and 3 for baseline models with MLP and FC classification 
+    heads. Positive and negative values indicate performance 
+    improvement and degradation, respectively, following the 
+    inclusion of SEMPI in training. All values are expressed 
+    in percentage points (pp).}
+    \label{fig:base_heatmap}
+\end{figure}
+
+As shown in Figure~\ref{fig:base_heatmap}, incorporating SEMPI 
+into training improves its balanced accuracy across nearly all 
+baseline variants. The largest improvement is observed for 
+Swin with an MLP head, achieving an increase of 11.8 pp. 
+However, these improvements are frequently accompanied by 
+performance reductions on DAiSEE. SwinV2 with an FC head 
+also exhibits a substantial reduction of 6.5 pp on EngageNet. 
+In contrast, XCiT with an FC head improves on EngageNet and 
+DAiSEE while maintaining its performance on SEMPI, demonstrating 
+greater performance retention under multi-domain training.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]
+    {images/performance_changes_lora.pdf}
+    \caption{Changes in balanced accuracy between Configurations 
+    2 and 3 for LoRA-based models with MLP and FC classification 
+    heads. Positive and negative values indicate performance 
+    improvement and degradation, respectively, following the 
+    inclusion of SEMPI in training. All values are expressed 
+    in percentage points (pp).}
+    \label{fig:lora_heatmap}
+\end{figure}
+
+Figure~\ref{fig:lora_heatmap} reveals a clear distinction 
+between the two classification heads in LoRA-based models. 
+Shuffle, Swin and SwinV2 with MLP heads achieve simultaneous 
+improvements across all three datasets, while XCiT improves 
+on EngageNet and SEMPI. In contrast, none of the FC-based 
+variants achieve improvements across all three domains. 
+The largest performance degradation is observed for SwinV2 
+with an FC head, where balanced accuracy on EngageNet 
+decreases by 10.5 pp. These results indicate that the MLP 
+classification head is more effective in accommodating 
+multiple training domains under LoRA-based adaptation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]
+    {images/performance_changes_adapter.pdf}
+    \caption{Changes in balanced accuracy between Configurations 
+    2 and 3 for Adapter-based models with MLP and FC 
+    classification heads. Positive and negative values indicate 
+    performance improvement and degradation, respectively, 
+    following the inclusion of SEMPI in training. All values 
+    are expressed in percentage points (pp).}
+    \label{fig:adapter_heatmap}
+\end{figure}
+
+As shown in Figure~\ref{fig:adapter_heatmap}, Adapter-based 
+models generally improve on SEMPI following its inclusion 
+in training, with the largest improvement of 8.5 pp observed 
+for Shuffle. However, both Shuffle variants exhibit a 
+corresponding reduction of 6.9 pp on DAiSEE. Swin with an 
+MLP head improves on both DAiSEE and SEMPI while maintaining 
+its performance on EngageNet. Unlike LoRA, the Adapter-based 
+results do not demonstrate a consistent advantage for either 
+classification head across all architectures.
+
+Overall, multi-domain training improves performance on the 
+newly introduced SEMPI dataset but does not consistently 
+preserve performance on previously seen domains. Among the 
+evaluated approaches, LoRA with an MLP classification head 
+demonstrates the most consistent simultaneous improvements 
+across multiple datasets. The observed performance trade-offs 
+highlight that increasing domain coverage alone is insufficient 
+to ensure uniformly improved classification performance, and 
+that the interaction between backbone architecture, adaptation 
+strategy and classification head remains important.
+
+
+
+% \subsection{Multi-Domain Learning and Performance Trade-offs}
+% This section compares the results of configuration 3, the models trained on EngageNet, DAiSEE and SEMPI dataset and test on EngageNet, DAiSEE and SEMPI test are discussed here. Performance is evaluated using Balanced Accuracy across the three datasets, with the distinction between in-domain and cross-domain evaluation indicated by the Seen and Unseen labels.
+
+% \begin{figure}[H]
+%         \centering
+%         \includegraphics[width=0.8\textwidth]{images/performance_changes_baseline.pdf}
+%         \caption{Changes in balanced accuracy between Configurations
+% 2 and 3 for baseline models with MLP and FC
+% classification heads across four backbone architectures.
+% Positive and negative values indicate performance
+% improvement and degradation, respectively, following
+% the inclusion of SEMPI in the training data.
+% All values are expressed in percentage points.}
+%         \label{fig:base_heatmap}
+% \end{figure}
+
+% In Figure~\ref{fig:base_heatmap} shows baseline models performance in configuration 3 (EngageNET +DAiSEE + SEMPI) SEPI performance inscreases as it has also been introduced to the training set. The XCiT baseline model with Fc is the only one which improves its performace when SEMPI dataset is also added. whereas SwinV2 performace reduced the most with the introduction of SEMPI dataset.
+
+% \begin{figure}[H]
+%         \centering
+%         \includegraphics[width=0.8\textwidth]{images/performance_changes_lora.pdf}
+%         \caption{Changes in balanced accuracy between Configurations
+% 2 and 3 for baseline models with MLP and FC
+% classification heads across four backbone architectures.
+% Positive and negative values indicate performance
+% improvement and degradation, respectively, following
+% the inclusion of SEMPI in the training data.
+% All values are expressed in percentage points.}
+%         \label{fig:lora_heatmap}
+% \end{figure}
+
+
+
+% \begin{figure}[H]
+%         \centering
+%         \includegraphics[width=0.8\textwidth]{images/performance_changes_adapter.pdf}
+%         \caption{Changes in balanced accuracy between Configurations
+% 2 and 3 for baseline models with MLP and FC
+% classification heads across four backbone architectures.
+% Positive and negative values indicate performance
+% improvement and degradation, respectively, following
+% the inclusion of SEMPI in the training data.
+% All values are expressed in percentage points.}
+%         \label{fig:adapter_heatmap}
+% \end{figure}
+
+
+
+
+
+
+
+
+
+
+
+
+% pp = percentage points.
+
+% The ability to generalise to unseen datasets is an
+% important consideration for engagement recognition
+% systems, particularly when deployed in environments
+% that differ from the training conditions.
+
+% Under Configuration 1, all evaluated models were trained
+% exclusively on EngageNet and subsequently evaluated on
+% the unseen DAiSEE and SEMPI test datasets. The generally
+% lower balanced accuracy observed on these datasets
+% indicates that the models encounter difficulties in
+% generalising beyond the original training domain.
+
+% To investigate whether incorporating additional training
+% domains improves generalisation, the performance on
+% SEMPI was compared between Configurations 1 and 2.
+% Since SEMPI was not included in the training data in
+% either configuration, changes in classification
+% performance provide an indication of the influence of
+% incorporating DAiSEE into the training process on
+% unseen-domain generalisation.
+
+% LoRA fine-tuning with an MLP classification head
+% demonstrates the most consistent improvements in this
+% comparison, with all four vision transformer
+% architectures achieving higher balanced accuracy on
+% SEMPI following the inclusion of DAiSEE.
+
+% In contrast, the frozen backbone models with a linear
+% classification head and the LoRA fine-tuned models with
+% a fully connected classification head exhibit
+% architecture-dependent improvements.
+
+% These observations suggest that the combination of
+% LoRA fine-tuning and a nonlinear classification head
+% may facilitate learning feature representations that
+% are more transferable across dataset domains. However,
+% the consistency of the observed improvements does not
+% necessarily imply that this approach achieves the
+% highest absolute performance on unseen datasets.
+
+% Furthermore, improvements observed on SEMPI in
+% Configuration 3 should be distinguished from improvements
+% in unseen-domain generalisation, since SEMPI is included
+% in the training data in this configuration.
+
+% Overall, the results highlight the potential benefits
+% of multi-dataset training for cross-dataset generalisation,
+% while also demonstrating that these benefits are not
+% uniform across model architectures and fine-tuning
+% approaches.
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

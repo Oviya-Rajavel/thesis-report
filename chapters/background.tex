@@ -4,8 +4,9 @@
 \begin{document}
 
 \chapter{Background}
+\label{chap:background}
 
-This chapter provides an overview of the ViTs and VTs selected for this study. It discusses their underlying architectures, attention mechanisms and key design principles.The selected Vision Transformers include 
+This chapter provides an overview of the ViTs, VTs selected  along with the selected datasets for this study. It discusses their underlying architectures, attention mechanisms and key design principles.The selected Vision Transformers include 
 Swin Transformer, Swin Transformer V2, Shuffle Transformer and XCiT, while the selected Video Transformers include MViTv2, Video Swin Transformer and ViViT. 
 
 \section{Vision Transformers}
@@ -459,26 +460,146 @@ the number of input tokens. The final representation of
 the classification token is passed to the classification 
 head to perform video classification.
 
+\section{Datasets}
+The selected datasets for this project include: DAiSEE (Dataset for Affective States in E-Environments) \cite{gupta2016daisee}, EngageNet \cite{singh2023have} and SEMPI \cite{siniukov2024sempi}. These were the datasets selected during the R\&D project and are also nused in the thesis project, for using automatic feature extraction instead of manual feature engieering as doone in the R\&d.
+
+\begin{table}[H]
+\scriptsize
+
+\caption{Summary of datasets}
+\label{tab:dataset}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\columnwidth}{|c|X|c|X|X|}
+\hline
+\textbf{Dataset Name} & \textbf{Interaction Type} & \textbf{Subjects} & \textbf{Modalities} & \textbf{Annotations} \\ \hline
+
+
+\textbf{DAiSEE \cite{gupta2016daisee}} & Human-computer interaction & 112 & Webcam videos & Multi-class affect annotations \\ \hline
+
+\textbf{EngageNet \cite{singh2023have}} & Human-computer interaction & 127 & Webcam videos & Multi-class engagement annotations \\ \hline
+
+\textbf{SEMPI \cite{siniukov2024sempi}} & Human-computer interaction & 76 & Webcam video with audio and transcript & Engagement scores (regression) \\ \hline
+
+\end{tabularx}
+\end{table}
+
+Table \ref{tab:dataset} show the summary of the selected datasets with their interaction type, number of subjects, modalities and annotation type.
+
+\subsection{DAiSEE Dataset}
+
+The DAiSEE \cite{gupta2016daisee} dataset is a multi-label video 
+classification dataset designed to recognize users' affective states 
+in e-learning environments. It captures four affective states: 
+boredom, confusion, engagement, and frustration, each annotated 
+across four intensity levels: very low, low, high, and very high. 
+The dataset comprises 9,068 video snippets of 10 seconds each, 
+collected from 112 participants aged between 18 and 30 years. 
+The videos were recorded using an HD webcam in naturalistic settings 
+across various locations and lighting conditions to simulate 
+real-world e-learning environments.
+
+Annotations were obtained through crowdsourcing using the 
+CrowdFlower platform, with ten annotators evaluating each video 
+snippet. To ensure annotation quality, a gold standard was 
+established using a subset of 1,157 video snippets annotated by 
+two teams of experts, each comprising a social, clinical, and 
+behavioral psychologist. The gold standard was used to identify 
+and exclude unreliable annotators. The remaining annotations 
+were aggregated using the Dawid--Skene algorithm to establish 
+the ground truth. The dataset reports a Cohen's Kappa of 
+$\geq 0.5$, indicating at least moderate inter-annotator agreement.
+
+Figure~\ref{fig:daisee_dataset_distribution} illustrates the label 
+distribution of the engagement affective state. The distribution 
+exhibits a significant class imbalance, with the majority of 
+samples belonging to the high (4,477) and very high (4,071) 
+engagement levels, while the low and very low levels contain 
+only 459 and 61 samples, respectively.
+
+\begin{figure}[!htbt]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/DAiSEE_distribution.pdf}
+    \caption{Distribution of engagement labels in the DAiSEE 
+    dataset \cite{gupta2016daisee}.}
+    \label{fig:daisee_dataset_distribution}
+\end{figure}
+
+% The DAiSEE \cite{gupta2016daisee} dataset is a multi-label video classification dataset designed to support the recognition of users affectivestates in e-learning environments. The dataset captures four key affective states: boredom, confusion, engagement, and frustration, each annotated across four intensity levels: very low, low, high, and very high. It contaisn 9068 video snippents each with a duration of 10 secounds. It has 112 participants aged between 18 and 30. he videos were captured in a naturalistic setting using an HD webcam,simulating real-world e-learning conditions across various locations (e.g., dormitories, laboratories, libraries) and lighting environments (e.g., bright, dim, and neutral).
+
+% The annotations were done using croudsourcing. The authors used CrowdFlower platform for crowdsourcing the annotations. For each video snippet votes from 10 different different annotators were recorded and  Dawid-Skene vote aggregation algorithm  was used to for vote aggregation to obtain the ground truth. Before the vote aggregatoin, the users remove faulty annotations and noise with a help of a golden standard. For it a subset of 1157 unique video snippets, which included every annotator was considered. Two teams of experts, each consisting of a social, a clinical and a behavioral psychologist were formed. Each group worked on mutually exclusive videos from the subset and consensus from each of the three experts used to create the gold standard. This is used to identify and remove faulty annotators.
+
+% In terms of annotation quality, DAiSEE reports a Cohen’s Kappa $\ge$ 0.5, indicating moderate inter-annotator agreement and a reasonable level of consistency among annotators. Figure\ref{fig:daisee_dataset_distribution} shows the lable distribution of the engagment affective state. From the plot we could see the data imbalance. The dataset has most number of sambles for the high case follwed by very high, where low cases only have 459 samples and very low is only 61 samples. 
+
+% \begin{figure}[H]
+%         \centering
+%         \includegraphics[width=0.5\textwidth]{images/DAiSEE_distribution.pdf}
+%         \caption{Label distribution of DAiSEE datset for Engagment affective state \cite{gupta2016daisee}}
+%         \label{fig:daisee_dataset_distribution}
+% \end{figure}
+
+\subsection{EngageNet Dataset}
+
+The EngageNet dataset \cite{singh2023have} was collected in 
+e-learning environments and comprises four engagement levels: 
+not engaged, barely engaged, engaged, and highly engaged. 
+The dataset contains over 11,300 video clips of 10 seconds each, 
+collected from 127 participants aged between 18 and 37 years. 
+The recordings were captured using webcams in environments 
+comfortable to the participants. Each participant was presented 
+with three video stimuli and asked to complete a brief 
+questionnaire based on the content of each stimulus.
+
+The dataset was annotated by three annotators and reports a 
+Cohen's Kappa of $\geq 0.73$, indicating substantial 
+inter-annotator agreement and higher annotation reliability 
+than DAiSEE.
+
+Figure~\ref{fig:engagnet_dataset_distribution} illustrates the 
+distribution of engagement labels in the EngageNet dataset. 
+Similar to DAiSEE, EngageNet exhibits class imbalance, with 
+the highly engaged class containing the largest number of 
+samples (5,443), followed by engaged (2,350), not engaged 
+(2,035), and barely engaged (1,378).
+
+\begin{figure}[!htbt]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/EngageNet_distribution.pdf}
+    \caption{Distribution of engagement labels in the EngageNet
+    dataset \cite{singh2023have}.}
+    \label{fig:engagnet_dataset_distribution}
+\end{figure}
+
+% The EngageNet dataset \cite{singh2023have} was also collected in e-learning environment and includes the following engagment labels: highly engaged, engaged, barely engaged, and not engaged. The 127 users range from 18 to 37 years, and a captop or computer with quality web cam was used to collect the data from settings comfortable to the users. To the users 3 stumili videos were shown and in the end to a brief questionnaire based on the content of each video stimulus was presented to them. The dataset contains over 11.3K of  10-sec clips A group of three annotators were used to annotate the dataset. EngageNet demonstrates higher annotation reliability, with a Cohen’s Kappa $\ge$ 0.73, reflecting substantial agreement and strong consistency in labeling. The Figure\ref{fig:engagnet_dataset_distribution} shows the  label distribution of the EngageNet dataset, it contains the higest number of labels in the Highly engaged class followed by engaged class and thern Not engaged class and finaly bartely engaged class. Like DAiSEE, engagenet dataset also includes class imbalance
+
+% \begin{figure}[!htbt]
+%     \centering
+%     \includegraphics[width=0.5\textwidth]{images/EngageNet_distribution.pdf}
+%     \caption{Distribution of engagement labels in the EngageNet
+%     dataset \cite{singh2023have}.}
+%     \label{fig:engagnet_dataset_distribution}
+% \end{figure}
+
+\subsection{SEMPI Dataset}
+The SEMPI dataset \cite{siniukov2024sempi} is designed to capture engagement in video-mediated multiparty interactions. The dataset consists of publicly available video recordings of virtual meetings, primarily involving online support group 
+discussions. It comprises 3,505 video clips of five to ten seconds each, collected from 76 participants. The SEMPI dataset was annotated through crowdsourcing using the Prolific platform. To ensure annotation quality, a pilot study was conducted with 300 annotators, of whom 170 were selected based on their agreement with internal annotations. Each video clip was evaluated using a six-question questionnaire addressing behavioral cues associated with engagement. The first five questions were rated on a five-point scale, while the last question used a three-point scale. The responses were aggregated and normalized to obtain a continuous engagement score ranging from $-1$ (no engagement) to $1$ (fully engaged). The final engagement score for each clip was obtained by averaging the annotations from three raters. The dataset reports a Krippendorff's alpha of 0.693, indicating moderate to high inter-annotator agreement. Figure~\ref{fig:sempi_dataset_distribution} illustrates the distribution of engagement scores in the SEMPI dataset. The distribution approximately follows a bell-shaped curve with a slight skew towards positive engagement. Most samples are 
+concentrated around zero, with relatively few samples representing extremely low or high engagement levels.
+\begin{figure}[!htbt]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/sempi_lable_distribution.pdf}
+    \caption{Distribution of engagement scores in the SEMPI
+    dataset \cite{siniukov2024sempi}.}
+    \label{fig:sempi_dataset_distribution}
+\end{figure}
+
+
+
 \section{Summary}
 
-This chapter presented the architectures, attention mechanisms 
-and key design principles of the selected Vision Transformers 
-and Video Transformers. The selected Vision Transformers encompass 
-both hierarchical architectures (Swin Transformer, Swin Transformer 
-V2 and Shuffle Transformer) and a non-hierarchical architecture 
-(XCiT). Similarly, the selected Video Transformers employ diverse 
-architectural designs and attention mechanisms to capture 
-spatiotemporal dependencies. The ViViT transformer employs factorized spatial and temporal attention mechanisms, while MViTv2-L introduces pooling-based attention mechanisms and the Video Swin Transformer utilizes local 3D shifted windows for feature representation.
+This chapter presented the architectures, attention mechanisms and key design principles of the selected vision transformers and video transformers. The information about the selected datasets including its class distribution and annotation quality were also discussed in this chapter. 
 
-Although these models have demonstrated strong performance in 
-their respective image and video classification tasks, their 
-effectiveness in engagement estimation requires further 
-investigation. The architectural understanding established in 
-this chapter provides the foundation for evaluating and comparing 
-the effectiveness of these models for engagement estimation 
-through linear probing and parameter-efficient fine-tuning 
-(PEFT). The methodology adopted for this investigation is 
-presented in the following chapter.
+The selected Vision Transformers encompass both hierarchical architectures (Swin Transformer, Swin Transformer V2 and Shuffle Transformer) and a non-hierarchical architecture (XCiT). Similarly, the selected Video Transformers employ diverse architectural designs and attention mechanisms to capture spatiotemporal dependencies. The ViViT transformer employs factorized spatial and temporal attention mechanisms, while MViTv2-L introduces pooling-based attention mechanisms and the Video Swin Transformer utilizes local 3D shifted windows for feature representation.
+
+Although these models have demonstrated strong performance in their respective image and video classification tasks, their effectiveness in engagement estimation requires further investigation. The architectural understanding established in this chapter provides the foundation for evaluating and comparing the effectiveness of these models for engagement estimation through linear probing and parameter-efficient fine-tuning (PEFT). The methodology adopted for this investigation is presented in the following chapter.
 
 
 % This chapter presented the architectures, attention mechanisms 

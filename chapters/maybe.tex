@@ -1,0 +1,34 @@
+baseline with Fc results:
+
+Another notable observation is that the Shuffle Transformer maintains a consistent balanced accuracy on the EngageNet dataset across all three training configurations. However, Swin and SwinV2 generally achieve higher pooled balanced accuracy due to their performance across the other two datasets. This suggests that Swin and SwinV2 exhibit better generalisation capabilities than the Shuffle Transformer under the baseline experimental setting.
+
+baseline with mlp:
+- Dataset-dependent performance of Swin: Despite consistently outperforming other models on EngageNet, Swin achieves a balanced accuracy of only 0.50 on SEMPI in the first two configurations. This suggests that its feature representations may be more sensitive to domain shifts.
+- Negative transfer from multi-dataset training: Incorporating additional datasets does not consistently improve performance across all test sets. This may indicate differences in data distributions, engagement characteristics, or annotation criteria across datasets.
+- Improved minority-class recognition on DAiSEE: For Swin, the inclusion of DAiSEE reduces accuracy from 0.89 to 0.72 and F1-score from 0.94 to 0.83, while increasing balanced accuracy from 0.51 to 0.62. This suggests a trade-off between overall classification performance and more balanced recognition of both classes.
+- Stability of SwinV2: SwinV2 maintains relatively consistent balanced accuracy on EngageNet (0.66, 0.64, and 0.64), suggesting lower sensitivity to changes in the training data composition.
+- Limited benefit of training on all three datasets: Although incorporating SEMPI improves performance on SEMPI itself, it does not improve balanced accuracy on EngageNet or DAiSEE for any of the evaluated models compared with the second configuration.
+
+Lora with FC
+Additional observation: Compared with the corresponding frozen-backbone baseline, LoRA consistently improves the pooled balanced accuracy of Shuffle, SwinV2, and XCiT across all three configurations, whereas Swin exhibits a decrease in the first two configurations and remains unchanged in the third. This would be worth discussing in a subsequent comparative discussion subsection.
+- XCiT benefits considerably from LoRA fine-tuning on EngageNet compared with its corresponding frozen-backbone baseline, particularly in Configuration 2, where balanced accuracy increases from 0.49 to 0.63.
+- Incorporating SEMPI into training improves performance on its corresponding test set for three of the four models, with Swin being the exception.
+- SwinV2's superior performance on unseen SEMPI does not necessarily indicate superior generalisation across all datasets, as Shuffle performs better on unseen DAiSEE.
+
+Adapter with FC:
+1. SwinV2's stability: Unlike Swin, whose pooled balanced accuracy decreases considerably when SEMPI is introduced, SwinV2 maintains relatively stable performance (0.67, 0.65, and 0.66). This may indicate that SwinV2 is less sensitive to changes in training data composition when using adapters and a fully connected classification head.
+
+2. Different responses to additional datasets: Shuffle and SwinV2 both recover some of their performance after SEMPI is introduced, whereas Swin and XCiT continue to decline. This suggests that adding more training data does not necessarily improve generalisation uniformly across architectures.
+
+One important detail: SwinV2 improves by only one percentage point from Configuration 2 to Configuration 3 (0.65 to 0.66), not nine percentage points. The nine-percentage-point difference refers to the comparison between SwinV2 and Swin in Configuration 3 (0.66 versus 0.57).
+
+Shuffle benefits from adapter fine-tuning on EngageNet: Its balanced accuracy increases consistently from 0.66 to 0.71 as additional datasets are introduced. This contrasts with its pooled performance, which decreases initially before recovering in Configuration 3.
+
+2. SwinV2 demonstrates consistent SEMPI performance: It achieves the highest balanced accuracy on SEMPI in all three configurations. This is particularly interesting because it also performs well when SEMPI is completely unseen during training.
+
+3. Additional training data can introduce negative transfer: The decrease in Shuffle's DAiSEE performance from 0.61 to 0.54 after SEMPI is introduced illustrates that increasing training data diversity does not necessarily improve cross-dataset generalisation.
+
+Adapter with MLP
+- Small performance differences between Swin and SwinV2: Their pooled balanced accuracy differs by only one percentage point across the configurations. Therefore, neither architecture consistently dominates the other.
+- XCiT's relative improvement: XCiT achieves 0.63 in Configuration 3, matching SwinV2 and approaching Swin. This is noteworthy because XCiT generally exhibited weaker performance in several of the previous baseline and fine-tuning experiments.
+

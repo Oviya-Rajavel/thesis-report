@@ -1,11 +1,58 @@
 %!TEX root = ../report.tex
 \documentclass[report.tex]{subfiles}
 \begin{document}
-    \chapter{Conclusions}
 
-    \section{Contributions}
 
-    \section{Lessons learned}
+\chapter{Conclusions}
 
-    \section{Future work}
+This thesis investigated the effectiveness of pretrained vision and video transformers for binary engagement estimation, with a particular focus on parameter-efficient fine-tuning (PEFT) using Low-Rank Adaptation (LoRA) and adapter-based fine-tuning. Four vision transformers (Swin, SwinV2, XCiT and Shuffle) and three video transformers (Video Swin, ViViT and MViTv2) were evaluated using three training configurations across the EngageNet, DAiSEE and SEMPI datasets. Furthermore, the influence of fully connected (FC) and multilayer perceptron (MLP) classification heads on engagement classification performance was investigated.
+
+Among the vision transformers, the frozen Swin backbone with an MLP classification head, trained exclusively on EngageNet, achieved the highest pooled balanced accuracy of 0.71. While PEFT did not further improve its performance under this training configuration, Shuffle, SwinV2 and XCiT benefited from backbone adaptation. Shuffle benefited particularly from adapter-based fine-tuning, whereas the effectiveness of LoRA and adapters for XCiT and SwinV2 depended on the classification head and training configuration.
+
+Among the video transformers, MViTv2 and Video Swin achieved the highest pooled balanced accuracy of 0.69 under Configuration 3. Under Configuration 1, LoRA fine-tuning provided only a marginal improvement for ViViT and did not improve the pooled performance of the remaining video transformers. When trained and evaluated exclusively on EngageNet, MViTv2 and Swin achieved balanced accuracies of 0.77 and 0.72, respectively. Overall, the evaluated video transformers did not consistently outperform the vision transformers despite incorporating temporal information.
+
+The cross-dataset evaluation revealed that generalisation to unseen datasets remains challenging for both transformer categories. Increasing training dataset diversity yielded mixed results, with its effectiveness depending on the model architecture and adaptation strategy. However, including SEMPI in training generally improved performance on SEMPI, although this was occasionally accompanied by performance reductions on previously seen datasets. 
+
+Overall, no single adaptation strategy, classification head or training configuration was consistently superior across all architectures. The results demonstrate that pretrained transformer representations can be effective for engagement estimation even without backbone adaptation, and that the benefits of PEFT are dependent on the architecture and training data.
+
+
+\section{Limitations and Future Work}
+
+The adaptation experiments conducted in this thesis were limited to a single random seed, restricting the assessment of statistical significance and variability in model performance. Future experiments could be conducted using multiple random seeds, reporting the mean and standard deviation to assess the robustness and reproducibility of the results. Although cross-dataset generalisation was investigated through three training configurations, additional configurations, such as training on a combination of DAiSEE and SEMPI, could provide further insights into the influence of training dataset composition. Furthermore, key hyperparameters, including the learning rate, LoRA rank \cite{he2026unified} and adapter reduction ratio \cite{chen2022adaptformer}, were selected based on existing literature. A systematic hyperparameter search could be conducted to identify optimal settings specifically for engagement estimation.
+
+Future work also includes extending adapter-based fine-tuning to video transformers to enable a more comprehensive comparison of PEFT methods. The best-performing models could be evaluated in real-time engagement estimation scenarios, considering inference latency and computational requirements. 
+
+
+% \section{Limitations and Future Work}
+% The current adaptation where done for one seed only, the resuls could be not statistically significant. With the 3 configurations cross datst was evaluated but another configuration of DAiSEE and SEMPi datset also could be investigated. In this thesis the key hyperparameters such as learning rate, rank and adapter reduction ratio were selected based on the papers but separate grid search could be done for their selection specifically for engagment estimation.  
+% Future work includes extending adapter-based fine-tuning to video transformers to enable a more comprehensive comparison of PEFT methods. Furthermore, the best-performing models could be evaluated in real-time engagement estimation scenarios, considering inference latency and computational requirements. Repeating the experiments using multiple random seeds and reporting the mean and standard deviation would provide a more reliable assessment of the robustness and reproducibility of the results. Additionally, domain adaptation and dataset balancing strategies could be investigated to improve cross-dataset generalisation and mitigate performance trade-offs associated with multi-domain training.
+
+% \section{Future Work}
+
+% The following directions are proposed for future research:
+
+% \begin{itemize}
+%     \item Extend adapter-based fine-tuning to video transformers to enable a comprehensive comparison of PEFT methods.
+    
+%     \item Evaluate the best-performing models in real-time engagement estimation scenarios, considering inference latency and computational requirements.
+    
+%     \item Repeat the experiments using multiple random seeds and report the mean and standard deviation to assess the robustness and reproducibility of the results.
+    
+%     \item Investigate domain adaptation and dataset balancing strategies to improve cross-dataset generalisation and reduce performance trade-offs in multi-domain training.
+    
+%     \item Investigate the influence of pretraining datasets and temporal information on engagement estimation performance.
+% \end{itemize}
+
+    % \chapter{Conclusions}
+
+    % In this research transformer based models were used to estimate engagement and the influence of LoRA adaptation and adapter adaptaion on the transformer models for engagment estimation was investigated. With the three selected datasets (EngageNet, SEMPI and DAiSEE) cross-dataset validation was also done for the selected transformer models. For vision transformers : Swin, SwinV2, XCiT and Shuffle transformers were investigated. And for video transformers Video Swin, ViVit and MViTv2 were considered. Three training configurations was designed to understand the generalisation of the models with the dataset. Also two type of classification head, fully connected and MLP classification heads were alos tested in this project.
+    
+    % Overall the in vision transformer, there no single best adaptation method and classfication head, the training configuration adaptation method and classification head all had influence in it. In the selected ViTs Swin transformer (trained on EngageNet) was the best performing model with 0.71 balanced accuracy in the combined test set. And the adpattions did not help its performance. XCiT and shuffle were the models whose performance increased after finetuning. XCiT benifited most with LoRA and Shuffle benifited most with Adapter. In video transformers the best performing model was MViTV2 baseline model on configuration 3 with balanced accuracy of 0.69 on  the combined test set. LoRA only sliglty improved the ViViT performance and did not help with other Vt models. For models trained on EngageNet  and tested on EngageNet only in VT MViTV2 performs the best with 0.77 balanced accuracy and in ViT is Swin with 0.72.
+
+
+    % \section{Future work}
+    % The future works for this reasearch includes 
+    % 1. completeion of adaptaton of video transformers with adapters. 
+    % 2. Realtime testing of the best performing models
+    % 3. For statstical improvement running multiple seeds
 \end{document}

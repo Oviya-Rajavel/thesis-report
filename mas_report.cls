@@ -76,6 +76,16 @@
 \usepackage{xcolor}
 \usepackage{colortbl}
 \usepackage{color}
+\usepackage{pifont}
+
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{pifont}
+
+\definecolor{bestrow}{RGB}{220,235,250}
+
 
 \definecolor{lightgreen}{RGB}{200,235,200}
 \definecolor{lightred}{RGB}{255,210,210}
