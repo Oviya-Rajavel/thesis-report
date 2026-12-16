@@ -13,6 +13,24 @@
 
     The remaining experimental settings, including the dataset configurations, classification head architectures, LoRA hyperparameters and optimisation procedure were maintained consistently with the corresponding experiments conducted using the original images.
 
+    Table~\ref{tab:pooled_ba_cropped} shows the results of Configuration 1 with ViT models where person-centered image processing was done.
+
+    \begin{table}[htbp]
+    \centering
+    \caption{Pooled balanced accuracy across different ViT models for LoRA fine-tuning with person-centred image preprocessing.}
+    \label{tab:pooled_ba_cropped}
+    \begin{tabular}{clc}
+        \hline
+        Configuration & ViT Model & Pooled BA \\
+        \hline
+        1 & Shuffle & 0.66 \\
+        1 & Swin    & \textbf{0.70} \\
+        1 & SwinV2  & 0.66 \\
+        1 & XCiT    & 0.65 \\
+        \hline
+    \end{tabular}
+\end{table}
+
 
 
 

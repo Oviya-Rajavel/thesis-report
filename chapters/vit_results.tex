@@ -532,7 +532,7 @@ With their respective selected MLP classification heads, the pooled balanced acc
 
     Across the baseline experiments with fully connected and MLP classification heads, Swin demonstrates the strongest overall performance in terms of pooled balanced accuracy. Replacing the fully connected classification head with an MLP improves Swin's performance across all three training configurations, with increases of two, four, and seven percentage points, respectively. Similarly, XCiT consistently benefits from the introduction of an MLP classification head, whereas SwinV2 and Shuffle exhibit mixed results. These findings suggest that the effectiveness of nonlinear classification on frozen feature representations is dependent on the underlying transformer architecture.
 
-    Overall, Swin achieves the strongest baseline performance, followed by SwinV2, Shuffle, and XCiT. The hierarchical transformer architectures, namely Swin, SwinV2, and Shuffle, consistently outperform XCiT in terms of pooled balanced accuracy. This suggests that hierarchical feature representations may be more effective for engagement recognition, potentially due to their ability to capture visual information at multiple spatial scales.
+    Overall, Swin achieves the strongest baseline performance, followed by SwinV2, Shuffle, and XCiT. The hierarchical transformer architectures, namely Swin, SwinV2, and Shuffle, generally outperform XCiT in terms of pooled balanced accuracy. This suggests that hierarchical feature representations may be more effective for engagement recognition, potentially due to their ability to capture visual information at multiple spatial scales.
 
     Furthermore, increasing the diversity of the training data does not consistently improve pooled balanced accuracy for either classification head. Although incorporating target-domain samples generally improves performance on the corresponding test dataset, these improvements do not necessarily extend to other datasets. This highlights the challenges associated with cross-dataset generalisation using frozen pretrained feature representations and motivates the subsequent investigation of parameter-efficient fine-tuning methods.
 
@@ -967,7 +967,7 @@ This section presents the results of the vision transformers fine-tuned using Lo
 % improvements when using an MLP classification head.
 
 \subsection{Comparative Discussion of ViT LoRA Results}
-Comparing the LoRA-adapted models with fully connected (FC) and MLP classification heads, Swin with an MLP classification head consistently outperforms its counterpart with an FC classification head across all three training configurations. In contrast, the remaining transformer architectures exhibit mixed results depending on the training configuration. SwinV2 with an FC classification head achieves better pooled balanced accuracy in Configurations 1 and 2, whereas the MLP-based SwinV2 model performs better in Configuration 3. Similarly, XCiT with an FC classification head achieves better performance in Configurations 1 and 3, while both classification heads produce identical pooled balanced accuracy in Configuration 2. For Shuffle, the FC classification head performs better in Configuration 2, while both classification heads achieve identical performance in Configuration 1. However, the MLP classification head achieves better performance in Configuration 3.
+Comparing the LoRA-adapted models with fully connected (FC) and MLP classification heads, Swin with an MLP classification head consistently outperforms its counterpart with an FC classification head across all three training configurations. In contrast, the remaining transformer architectures exhibit mixed results depending on the training configuration. SwinV2 with an FC classification head achieves better pooled balanced accuracy in Configurations 1 and 2, whereas the MLP-based SwinV2 model performs better in Configuration 3. Similarly, XCiT with an FC classification head achieves better performance in Configurations 1 and 3, while both classification heads produce identical pooled balanced accuracy in Configuration 2. For Shuffle, the MLP classification head performs better in Configuration 2, while both classification heads achieve identical performance in Configuration 1. However, the FC classification head achieves better performance in Configuration 3.
 
 Overall, these results indicate that the effectiveness of the classification head varies across transformer architectures and training configurations. While the MLP classification head consistently benefits Swin, the FC classification head generally performs better for SwinV2 and XCiT in the first two configurations. The results for Shuffle also vary depending on the training configuration. This suggests that the impact of the classification head on LoRA-adapted visual representations is architecture-dependent, rather than providing a consistent improvement across all vision transformer models.
 
@@ -1163,7 +1163,7 @@ Overall, the results indicate that the effectiveness of adapter fine-tuning with
 
 Across the three training configurations, the pooled balanced accuracy of the adapter fine-tuned vision transformers with an MLP classification head is presented in Table~\ref{tab:adapter_mlp_vit_pooled_balanced_accuracy}. Swin and SwinV2 demonstrate the strongest overall performance among the evaluated architectures. Both models achieve the highest pooled balanced accuracy of 0.67 in Configuration 1. In Configuration 2, SwinV2 achieves the highest score of 0.65, outperforming Swin by one percentage point. However, in Configuration 3, Swin achieves the highest performance of 0.64, outperforming SwinV2 by one percentage point.
 
-The inclusion of DAiSEE in Configuration 2 reduces the pooled balanced accuracy of Shuffle, Swin, and SwinV2, while XCiT experiences a slight decrease from 0.61 to 0.60. Following the inclusion of SEMPI in Configuration 3, Shuffle, Swin, and XCiT improve their performance, whereas SwinV2 exhibits a slight decrease from 0.65 to 0.63. XCiT demonstrates a different trend from the other architectures when comparing Configurations 1 and 3. Although its performance initially decreases with the inclusion of DAiSEE, it subsequently increases to 0.63 when SEMPI is also incorporated into training. This represents an overall improvement of two percentage points compared with Configuration 1. Shuffle exhibits the largest reduction in performance, decreasing from 0.66 to 0.60.
+The inclusion of DAiSEE in Configuration 2 reduces the pooled balanced accuracy of Shuffle, Swin, and SwinV2, while XCiT experiences a slight decrease from 0.61 to 0.60. Following the inclusion of SEMPI in Configuration 3, Shuffle and XCiT improve their performance and Swin maintains it, whereas SwinV2 exhibits a slight decrease from 0.65 to 0.63. XCiT demonstrates a different trend from the other architectures when comparing Configurations 1 and 3. Although its performance initially decreases with the inclusion of DAiSEE, it subsequently increases to 0.63 when SEMPI is also incorporated into training. This represents an overall improvement of two percentage points compared with Configuration 1. Shuffle exhibits the largest reduction in performance, decreasing from 0.66 to 0.60.
 
 Overall, Swin and SwinV2 demonstrate the strongest pooled performance among the adapter fine-tuned models with an MLP classification head, although their relative performance varies depending on the training configuration. XCiT also benefits from the inclusion of all three datasets, suggesting that the effectiveness of multi-dataset training depends on the transformer architecture.
 
@@ -1345,7 +1345,7 @@ Overall, Swin and SwinV2 demonstrate the strongest pooled performance among the 
     \end{tabular}
 \end{table}
 
-Across the individual test datasets and training configurations, the classification performance of the adapter fine-tuned vision transformers with an MLP classification head is presented in Table~\ref{tab:adapter_mlp_vit_classification_results}. On the EngageNet test set, Swin generally achieves the strongest performance, obtaining the highest balanced accuracy in Configurations 1 and 2, with scores of 0.73 and 0.71, respectively. In Configuration 3, however, Shuffle and Swin achieve identical balanced accuracy scores of 0.71. Interestingly, Shuffle demonstrates consistent improvement across the three configurations, increasing from 0.66 to 0.69 and subsequently to 0.71. In contrast, Swin, SwinV2, and XCiT experience a decrease in performance following the inclusion of DAiSEE, followed by an improvement when SEMPI is also incorporated into training.
+Across the individual test datasets and training configurations, the classification performance of the adapter fine-tuned vision transformers with an MLP classification head is presented in Table~\ref{tab:adapter_mlp_vit_classification_results}. On the EngageNet test set, Swin generally achieves the strongest performance, obtaining the highest balanced accuracy in Configurations 1 and 2, with scores of 0.73 and 0.71, respectively. In Configuration 3, however, Shuffle and Swin achieve identical balanced accuracy scores of 0.71. Interestingly, Shuffle demonstrates consistent improvement across the three configurations, increasing from 0.66 to 0.69 and subsequently to 0.71. In contrast, Swin, SwinV2, and XCiT experience a decrease in performance following the inclusion of DAiSEE, and only XCiT improves when SEMPI is also incorporated into training.
 
 On the SEMPI test set, SwinV2 and XCiT demonstrate the strongest performance. SwinV2 achieves the highest balanced accuracy in Configurations 1 and 3, with scores of 0.59 and 0.61, respectively, whereas XCiT achieves the highest score of 0.60 in Configuration 2. Incorporating DAiSEE into training improves XCiT's balanced accuracy on the unseen SEMPI test set from 0.54 to 0.60, representing an improvement of six percentage points. Swin also improves from 0.47 to 0.53, while Shuffle and SwinV2 experience slight decreases. Following the inclusion of SEMPI in Configuration 3, Shuffle and SwinV2 both achieve a balanced accuracy of 0.61, sharing the highest performance on this test set.
 
@@ -1554,7 +1554,7 @@ beneficial for Shuffle than increasing the complexity of the
 classification head alone.
 
 In contrast, Swin exhibits performance
-reductions across all four configurations, suggesting that adapting
+reductions across all four fine-tuning variants, suggesting that adapting
 its pre-trained representations does not provide additional benefits
 over the frozen backbone under the evaluated settings. The highest pooled balanced accuracy of 0.71 is achieved using an MLP classification head with a frozen backbone, which also represents the highest performance across all evaluated models and adaptation strategies. Furthermore, the MLP classification head outperforms the
 FC classification head by two percentage points in the baseline experiments. This suggests that the pre-trained feature representations of Swin are already well suited to the engagement classification task and may benefit more from non-linear transformations within the classification head than from parameter-efficient fine-tuning.
@@ -1925,7 +1925,7 @@ on cross-dataset generalisation.
 
 As shown in Figure~\ref{fig:shuffle_dumbel}, the introduction of DAiSEE provides limited improvements for Shuffle. The baseline 
 variants exhibit positive changes, while LoRA + MLP achieves 
-an improvement of 2.1 pp. In contrast, LoRA + FC and both 
+an improvement of 2.2 pp. In contrast, LoRA + FC and both 
 Adapter variants exhibit performance degradation. These results 
 indicate that the MLP classification head is more effective 
 than the FC head for baseline and LoRA-based generalisation 
@@ -1947,7 +1947,7 @@ As shown in Figure~\ref{fig:swin_dumbel}, Swin exhibits the
 most consistent improvements following the introduction of 
 DAiSEE. All variants except Baseline + MLP demonstrate 
 positive changes, with Baseline + FC achieving the largest 
-improvement of 10.3 pp, followed by LoRA + FC at 7.6 pp. 
+improvement of 10.3 pp, followed by LoRA + FC at 7.5 pp. 
 Across all three adaptation strategies, the FC classification 
 head achieves larger improvements than its MLP counterpart, 
 indicating its greater suitability for source-domain 
@@ -1988,7 +1988,7 @@ single-domain transferability.
 \end{figure}
 
 As shown in Figure~\ref{fig:xcit_dumbel}, XCiT generally benefits from the inclusion of DAiSEE, with improvements observed in all variants except Adapter + FC. Adapter + MLP achieves the 
-largest improvement of 6.2 pp, reaching a balanced accuracy 
+largest improvement of 6.3 pp, reaching a balanced accuracy 
 of 60.2\%. For the baseline and LoRA variants, the FC head 
 produces larger improvements than the corresponding MLP head.
 
@@ -2030,7 +2030,7 @@ As shown in Figure~\ref{fig:base_heatmap}, incorporating SEMPI into training imp
 Swin with an MLP head, achieving an increase of 11.8 pp. 
 However, these improvements are frequently accompanied by 
 performance reductions on DAiSEE. SwinV2 with an FC head 
-also exhibits a substantial reduction of 6.5 pp on EngageNet. 
+also exhibits a substantial reduction of 6.6 pp on EngageNet. 
 In contrast, XCiT with an FC head improves on EngageNet and 
 DAiSEE while maintaining its performance on SEMPI, demonstrating 
 greater performance retention under multi-domain training.
@@ -2077,7 +2077,7 @@ As shown in Figure~\ref{fig:adapter_heatmap}, Adapter-based
 models generally improve on SEMPI following its inclusion 
 in training, with the largest improvement of 8.5 pp observed 
 for Shuffle. However, both Shuffle variants exhibit a 
-corresponding reduction of 6.9 pp on DAiSEE. Swin with an 
+corresponding reduction of 7.0 pp on DAiSEE. Swin with an 
 MLP head improves on both DAiSEE and SEMPI while maintaining 
 its performance on EngageNet. Unlike LoRA, the Adapter-based 
 results do not demonstrate a consistent advantage for either 

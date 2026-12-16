@@ -934,13 +934,13 @@ Figure~\ref{fig:mvitv2_dumbel} illustrates the effect of introducing DAiSEE into
         \label{fig:video_swin_dumbel}
 \end{figure}
 
-As shown in Figure~\ref{fig:video_swin_dumbel}, introducing DAiSEE alongside EngageNet improves the generalisation performance of Video Swin on the unseen SEMPI dataset across all four configurations. This indicates that Video Swin benefits consistently from the additional training data, regardless of whether the baseline or LoRA fine-tuning strategy or the FC or MLP classification head is employed. Among these configurations, LoRA with an FC classification head achieves the largest improvement, with an increase of 3.50 percentage points in balanced accuracy. These results suggest that Video Swin benefits from greater training dataset diversity, particularly when combined with LoRA fine-tuning and an FC classification head.
+As shown in Figure~\ref{fig:video_swin_dumbel}, introducing DAiSEE alongside EngageNet improves the generalisation performance of Video Swin on the unseen SEMPI dataset across all four configurations. This indicates that Video Swin benefits consistently from the additional training data, regardless of whether the baseline or LoRA fine-tuning strategy or the FC or MLP classification head is employed. Among these configurations, LoRA with an FC classification head achieves the largest improvement, with an increase of 3.58 percentage points in balanced accuracy. These results suggest that Video Swin benefits from greater training dataset diversity, particularly when combined with LoRA fine-tuning and an FC classification head.
 
 \begin{figure}[!htbp]
         \centering
         \includegraphics[width=0.8\textwidth]{images/Figure2_dumbbell_vivit.pdf}
         \caption{Effect of training dataset diversity on the 
-    generalisation performance of Video Swin on the unseen SEMPI 
+    generalisation performance of ViViT on the unseen SEMPI 
     dataset. Annotated values represent changes in balanced 
     accuracy in percentage points (pp).}
         \label{fig:vivit_dumbel}
@@ -977,7 +977,7 @@ However, these improvements are accompanied by some performance reductions on En
     \includegraphics[width=0.8\textwidth]
     {images/performance_changes_VT_lora.pdf}
     \caption{Changes in balanced accuracy between Configurations 
-    2 and 3 for baseline models with MLP and FC classification 
+    2 and 3 for LoRA models with MLP and FC classification 
     heads. Positive and negative values indicate performance 
     improvement and degradation, respectively, following the 
     inclusion of SEMPI in training. All values are expressed 
