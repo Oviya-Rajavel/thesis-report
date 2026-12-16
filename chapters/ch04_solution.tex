@@ -72,7 +72,7 @@ Overall, MViTv2 demonstrates the strongest baseline performance among the three 
 
 
 
-\begin{table}[!ht]
+\begin{table}[!htbp]
     \centering
     \caption{Classification performance of video transformers
     with a fully connected (FC) classification head across individual
@@ -273,7 +273,7 @@ Overall, the pooled results indicate that the relative performance of Video Swin
 Across the individual test datasets and training configurations, the classification performance of Video Swin and ViViT with their selected MLP classification heads is presented in Table~\ref{tab:video_swin_vivit_mlp_classification_results}. The results provide further insight into the performance of both architectures on individual datasets and their ability to generalise to unseen domains. 
 
 
-\begin{table}[!ht]
+\begin{table}[!htbp]
     \centering
     \caption{Classification performance of Video Swin and ViViT
     with an MLP classification head across individual test datasets
@@ -467,7 +467,7 @@ For the SEMPI test set, ViViT achieves the highest balanced accuracy in Configur
 
 Overall, the results indicate that ViViT demonstrates relatively consistent performance across the different test datasets and training configurations, particularly in the pooled evaluation. While MViTv2 performs strongly on EngageNet and Video Swin benefits from the inclusion of all three training datasets, ViViT maintains competitive performance across all three test sets.
 
-\begin{table}[!ht]
+\begin{table}[!htbp]
     \centering
     \caption{Classification performance of LoRA fine-tuned video
     vision transformers with a fully connected (FC) classification
@@ -693,7 +693,7 @@ The results show that Video Swin and ViViT achieve identical pooled balanced acc
 %     }
 % \end{table}
 
-\begin{table}[!ht]
+\begin{table}[!htbp]
     \centering
     \caption{Classification performance of LoRA fine-tuned video
     vision transformers with an MLP classification head across
@@ -882,7 +882,7 @@ Configuration 1 evaluates the generalisation capabilities of models trained excl
 and tested on EngageNet, DAiSEE and SEMPI.
 
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
         \centering
        \includegraphics[
         width=1\textwidth,
@@ -902,7 +902,7 @@ One possible explanation relates to the data collection environments. Both Engag
 
 The effect of training dataset diversity is evaluated by comparing Configurations 1 and 2, where DAiSEE is introduced alongside EngageNet during training. Since SEMPI remains unseen in both configurations, changes in balanced accuracy on SEMPI provide an indication of how incorporating an additional source dataset influences cross-dataset generalisation.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
         \centering
         \includegraphics[width=0.8\textwidth]{images/Figure2_dumbbell_mvitv2.pdf}
         \caption{Effect of training dataset diversity on the 
@@ -914,7 +914,7 @@ The effect of training dataset diversity is evaluated by comparing Configuration
 
 Figure~\ref{fig:mvitv2_dumbel} illustrates the effect of introducing DAiSEE into the training data on the generalisation performance of MViTv2. The results indicate that the effect depends on the fine-tuning strategy. For the baseline model with an FC classification head, adding DAiSEE produces a small improvement in balanced accuracy on SEMPI (+0.89 percentage points). In contrast, the LoRA-based model with an FC classification head exhibits a reduction in performance (-2.18 percentage points). This suggests that increasing training dataset diversity does not necessarily improve cross-dataset generalisation for MViTv2, and that its effect may depend on the fine-tuning approach.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
         \centering
         \includegraphics[width=0.8\textwidth]{images/Figure2_dumbbell_video_swin.pdf}
         \caption{Effect of training dataset diversity on the 
@@ -926,7 +926,7 @@ Figure~\ref{fig:mvitv2_dumbel} illustrates the effect of introducing DAiSEE into
 
 As shown in Figure~\ref{fig:video_swin_dumbel}, introducing DAiSEE alongside EngageNet improves the generalisation performance of Video Swin on the unseen SEMPI dataset across all four configurations. This indicates that Video Swin benefits consistently from the additional training data, regardless of whether the baseline or LoRA fine-tuning strategy or the FC or MLP classification head is employed. Among these configurations, LoRA with an FC classification head achieves the largest improvement, with an increase of 3.50 percentage points in balanced accuracy. These results suggest that Video Swin benefits from greater training dataset diversity, particularly when combined with LoRA fine-tuning and an FC classification head.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
         \centering
         \includegraphics[width=0.8\textwidth]{images/Figure2_dumbbell_vivit.pdf}
         \caption{Effect of training dataset diversity on the 
@@ -945,7 +945,7 @@ Overall, the results demonstrate that the effect of training dataset diversity v
 The effect of multi-domain training is evaluated by comparing Configurations 2 and 3, where SEMPI
 is introduced alongside EngageNet and DAiSEE during training. Unlike the preceding configurations, all evaluation domains are represented during training. The analysis therefore focuses on improvements on the newly introduced domain and performance retention on the previously seen domains.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.8\textwidth]
     {images/performance_changes_VT_baseline.pdf}
@@ -962,7 +962,7 @@ Figure~\ref{fig:base_vt_heatmap} shows that introducing SEMPI consistently impro
 
 However, these improvements are accompanied by some performance reductions on EngageNet and DAiSEE. Notably, Video Swin with an MLP head also improves on EngageNet (+5.5 pp), although its performance on DAiSEE decreases slightly (-1.6 pp). These results suggest that Video Swin adapts effectively to the newly introduced domain while retaining performance on the previously seen behavioural engagement domain.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.8\textwidth]
     {images/performance_changes_VT_lora.pdf}
