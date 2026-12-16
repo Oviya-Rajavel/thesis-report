@@ -4,25 +4,86 @@
 
 \chapter{Introduction}
 
-The user's attention, interest  and involvement in a task can be called as user engagement (UE), or engagement. It is a broad concept with multiple definitions \cite{o2008user} depending on the specific context or scenario. It can be divided into three main categories: cognitive engagement, behavioral engagement, and affective engagement. Cognitive engagement is stimulated by intellectual challenges or interests, it is the cognitive load/mental effort required to complete a particular task. The behavioral engagement develops through interactions. For instance, users may become more engaged when the robot communicates in a polite and encouraging manner \cite{o2016theoretical}. Affective engagement is associated with user's emotions and motivations, leading to a deeper emotional investment in the interaction \cite{o2008user}. 
+The user's attention, interest  and involvement in a task can be called as user engagement (UE), or engagement. It is a broad concept with multiple definitions \cite{o2008user} depending on the specific context or scenario. It can be divided into three main categories: cognitive engagement, behavioural engagement, and affective engagement. Cognitive engagement is stimulated by intellectual challenges or interests, it is the cognitive load/mental effort required to complete a particular task. The behavioural engagement develops through interactions. For instance, users may become more engaged when the robot communicates in a polite and encouraging manner \cite{o2016theoretical}. Affective engagement is associated with user's emotions and motivations, leading to a deeper emotional investment in the interaction \cite{o2008user}.  
 
-% Assistive robotics (AR) refers to robotic systems developed to support and interact with humans in accomplishing specific tasks and goals. These systems can be classified into two main categories based on their interaction modalities: physical and social human–robot interaction (HRI) \cite{mataric2016socially}. Physical HRI involves direct physical contact between humans and robots through modalities such as object manipulation and haptic feedback, and is widely used in applications such as medical and rehabilitation robotics. Whearas social HRI focuses on non-contact interaction, employing communication modalities such as speech, facial expressions, and gestures to provide assistance. Social HRI relies on both verbal and nonverbal communication to enable effective interaction between humans and robots \cite{mataric2016socially}. Some of its application includes teaching assistance \cite{de2020effects}, physical rehabilitation \cite{tsiakas2018task}, therapeutic interventions for children with Autism Spectrum Disorder \cite{hadfield2019deep}, and elderly care \cite{zhang2022engagement}. In all the above mentioned applications of Social Assistive Robotics (SAR) user engagement plays a critical role,  as it allows the robot to upadate its behavior based on the users engagment and receive optimal output, rather than following a fixed behaviour without any input of the user.
+Engagement estimation refers to the process of assessing the extent to which an individual is engaged in a task or interaction. It plays an important role in Social Human Robot Interaction (HRI), where both verbal and non-verbal communication contribute to effective interaction between humans and robots \cite{mataric2016socially}. The ability to estimate user engagement during an interaction can enable robotic systems to adapt their behaviour and interaction strategies according to the user's engagement state. Engagement estimation has applications in various domains, including teaching assistance \cite{de2020effects}, physical rehabilitation \cite{tsiakas2018task}, therapeutic interventions for children with Autism Spectrum Disorder (ASD) \cite{hadfield2019deep}, and elderly care \cite{zhang2022engagement}. Beyond HRI, engagement estimation is also relevant to online learning environments, where it can be used to assess students' engagement during learning activities \cite{alarefah2025transformer,mandia2025transformer}.
 
-Previous work for engagement estimation, has employed multiple approaches, including dynamic Bayesian networks, traditional machine learning techniques, and deep learning models. Recent studies indicate that transformer-based methods have achieved improved performance in this domain \cite{mandia2025transformer}. 
-
-% need to rewrite the below para
+% Estimating, how much a person is involved in a task/activity is called as engagement estimation. It has multiple applications including Social HRI relies on both verbal and nonverbal communication to enable effective interaction between humans and robots \cite{mataric2016socially}. Some of its application includes teaching assistance \cite{de2020effects}, physical rehabilitation \cite{tsiakas2018task}, therapeutic interventions for children with Autism Spectrum Disorder \cite{hadfield2019deep}, and elderly care \cite{zhang2022engagement}, it could also be applied to online learning \cite{alarefah2025transformer} \cite{mandia2025transformer}
 
 
-The introduction of the Transformer architecture marked a significant advancement in sequential data processing through its attention mechanism, which enables models to capture long-range dependencies and global relationships between input and output sequences \cite{vaswani2017attention}. Following their success in Natural Language Processing (NLP), Transformer architectures have been adopted across various other domains, including computer vision, speech processing, and multimodal learning \cite{jamil2023comprehensive}. In the field of computer vision, the Vision Transformer (ViT), introduced in 2020, represents an adaptation of the Transformer architecture for image processing. ViT demonstrated competitive performance compared to convolutional neural networks (CNNs), while reducing reliance on the inductive biases inherent in CNN architectures \cite{jamil2023comprehensive}. Inductive bias refers to the pre-training assumptions, such as weight sharing (this bias assumes that the same feature detectors are useful throughout the image), local receptive fields (this bias is based on the belief that local features can represent meaningful patterns). Extending Transformer architectures to video data has led to the development of Video Transformers (VTs), which are designed to capture both spatial and temporal information. VTs model global dependencies by establishing interactions across spatial and temporal dimensions. This capability enables them to capture complex motion patterns, long-range temporal dependencies, and dynamic variations in visual appearance throughout video sequences \cite{khan2022transformers}.
 
-Fine-tuning in refers to the process of adapting a pre-trained network to a specific task. In this project, Vision Transformer (ViT) and Video Transformer (VT) architectures are considered for fine-tuning in the context of engagement estimation. Fine-tuning is beneficial not only for improving classification accuracy but
+Previous work for engagement estimation, has employed multiple approaches, including dynamic Bayesian networks, traditional machine learning techniques, and deep learning models. Recent studies indicate that transformer-based methods have achieved improved performance in this domain \cite{mandia2025transformer}.
+
+The introduction of the Transformer architecture marked a significant advancement in representation learning through its attention mechanism, which enables the modelling of long-range dependencies and relationships within input sequences \cite{vaswani2017attention}. Following their success in Natural Language Processing (NLP), transformer architectures have been extended to various domains, including computer vision, speech processing, and multimodal learning \cite{jamil2023comprehensive}. The introduction of the Vision Transformer (ViT) in 2020 demonstrated the applicability of transformer architectures to image processing, achieving competitive performance compared to Convolutional Neural Networks (CNNs) while relying less on convolution-specific inductive biases \cite{jamil2023comprehensive}. In the context of engagement estimation, vision transformers offer the potential to automatically extract spatial feature representations associated with engagement-related visual cues, reducing the reliance on manually engineered features.
+
+Engagement is a dynamic state that may vary throughout an interaction, and individual image frames may not always provide sufficient information to accurately determine an individual's engagement state. Video Transformers (VTs) extend transformer architectures to video sequences by incorporating both spatial and temporal information. Their ability to capture motion patterns, temporal dependencies, and variations in visual appearance makes them relevant to engagement estimation, where behavioural cues may evolve over time \cite{khan2022transformers}.
+
+Fine-tuning refers to the process of adapting a pre-trained network to a specific task. In this project, Vision Transformer (ViT) and Video Transformer (VT) architectures are considered for fine-tuning in the context of engagement estimation. Fine-tuning is beneficial not only for improving classification accuracy but
 also for improving task-specific feature extraction \cite{mai2024fine}. By updating the model
-weights using engagement-labeled data, the model could become more sensitive
-to patterns relevant to engagement. Fine-tuning of transformer-based models can be performed using several strategies, including adaptation of the final classification layer, full fine-tuning, parameter
-efficient fine-tuning (PEFT).
+weights using engagement-labelled data, the model could become more sensitive
+to patterns relevant to engagement. Fine-tuning of transformer-based models can be performed using several strategies, including adaptation of the final classification layer, full fine-tuning, Parameter-Efficient Fine-Tuning (PEFT). Given the computational requirements of transformer architectures and the limited availability of annotated engagement datasets, PEFT provides an alternative to full fine-tuning by restricting training to a relatively small number of parameters.
+
+
+\section{Overview of the Project}
+
+This thesis investigates the effectiveness of pre-trained vision and video transformer architectures for  engagement recognition using visual information. While vision transformers capture spatial information from individual frames, video transformers incorporate both spatial and temporal information. The primary objective is to evaluate the effectiveness of Parameter-Efficient Fine-Tuning (PEFT) methods in adapting these architectures to binary engagement classification. To this end, baseline performance is first established through linear probing of pre-trained vision and video transformers. Subsequently, PEFT methods are evaluated on Vision Transformers (ViTs) pre-trained on large-scale image datasets (ImageNet-1K, ImageNet-21K, and LVD-1689M) and Video Transformers (VTs) pre-trained on large-scale image datasets (ImageNet-21K and ImageNet-22K-ext) and action-centric video datasets (Kinetics and AVA).
 
 
 
+\section{Challenges}
+
+ \textbf{Limited availability of engagement datasets \cite{alarefah2025transformer}:}
+The collection of engagement recognition datasets involves several 
+challenges, as these datasets often contain sensitive personal 
+information, such as facial images and video recordings of 
+individuals. The data collection must comply with privacy 
+regulations and ethical requirements. Collecting these datasets are time-consuming and expensive in nature.
+
+
+\textbf{Adaptation of pretrained transformers:}
+    Transformer architectures typically require large amounts of training 
+    data and substantial computational resources when trained from scratch \cite{khan2022transformers}. Although pretrained transformers have demonstrated strong representation 
+    learning capabilities, the features acquired during pretraining may not 
+    be directly suitable for engagement recognition. Furthermore, the 
+    relatively limited availability of annotated engagement datasets makes 
+    effective adaptation to the downstream task challenging.
+
+\textbf{Computational expensiveness:}
+    Transformer architectures typically contain a large number of parameters and require substantial computational resources for training and fine-tuning. Fully fine-tuning these architectures can be computationally expensive in terms of memory consumption, training time and hardware requirements \cite{tiwary2025fine}.
+
+
+\section{Thesis Outline}
+
+The remainder of this thesis is organised as follows:
+
+\textbf{Chapter 2 - State of the Art} reviews existing approaches to engagement estimation, with particular emphasis on transformer-based methods, and identifies limitations in the current state of research.
+
+\textbf{Chapter 3 - Problem Statement} defines the research problem and establishes the objectives and scope of this thesis.
+
+\textbf{Chapter 4 - Background} provides the theoretical background of the selected vision and video transformer architectures and describes the engagement datasets used in this work.
+
+\textbf{Chapter 5 - Methodology} presents the proposed methodological framework and describes the selected model adaptation strategies, including Low-Rank Adaptation (LoRA) and adapter-based fine-tuning.
+
+\textbf{Chapter 6 - Experimental Setup and Evaluation Metrics} describes the dataset preparation procedures, training configurations, classification head selection, model adaptation setups, and evaluation metrics.
+
+\textbf{Chapter 7 - Vision Transformer Results and Discussion} presents and discusses the experimental results of the vision transformers, comparing the effectiveness of adaptation strategies and cross-dataset generalisation performance.
+
+\textbf{Chapter 8 - Video Transformers Results and Discussion} presents and discusses the experimental results of the video transformers, examining the effectiveness of LoRA fine-tuning and and cross-dataset generalisation performance.
+
+Finally, \textbf{Chapter 9 - Conclusions} summarises the key findings of this thesis, discusses the limitations of the conducted experiments, and outlines potential directions for future research.
+
+
+
+% The introduction of the Transformer architecture marked a significant advancement in sequential data processing through its attention mechanism, which enables models to capture long-range dependencies and global relationships between input and output sequences \cite{vaswani2017attention}. Following their success in Natural Language Processing (NLP), Transformer architectures have been adopted across various other domains, including computer vision, speech processing, and multimodal learning \cite{jamil2023comprehensive}. In the field of computer vision, the Vision Transformer (ViT), introduced in 2020, represents an adaptation of the Transformer architecture for image processing. ViT demonstrated competitive performance compared to convolutional neural networks (CNNs), while reducing reliance on the inductive biases inherent in CNN architectures \cite{jamil2023comprehensive}. Inductive bias refers to the pre-training assumptions, such as weight sharing (this bias assumes that the same feature detectors are useful throughout the image), local receptive fields (this bias is based on the belief that local features can represent meaningful patterns). Extending Transformer architectures to video data has led to the development of Video Transformers (VTs), which are designed to capture both spatial and temporal information. VTs model global dependencies by establishing interactions across spatial and temporal dimensions. This capability enables them to capture complex motion patterns, long-range temporal dependencies, and dynamic variations in visual appearance throughout video sequences \cite{khan2022transformers}.
+
+% Fine-tuning in refers to the process of adapting a pre-trained network to a specific task. In this project, Vision Transformer (ViT) and Video Transformer (VT) architectures are considered for fine-tuning in the context of engagement estimation. Fine-tuning is beneficial not only for improving classification accuracy but
+% also for improving task-specific feature extraction \cite{mai2024fine}. By updating the model
+% weights using engagement-labeled data, the model could become more sensitive
+% to patterns relevant to engagement. Fine-tuning of transformer-based models can be performed using several strategies, including adaptation of the final classification layer, full fine-tuning, parameter
+% efficient fine-tuning (PEFT).
+
+
+%% Assistive robotics (AR) refers to robotic systems developed to support and interact with humans in accomplishing specific tasks and goals. These systems can be classified into two main categories based on their interaction modalities: physical and social human–robot interaction (HRI) \cite{mataric2016socially}. Physical HRI involves direct physical contact between humans and robots through modalities such as object manipulation and haptic feedback, and is widely used in applications such as medical and rehabilitation robotics. Whearas social HRI focuses on non-contact interaction, employing communication modalities such as speech, facial expressions, and gestures to provide assistance. Social HRI relies on both verbal and nonverbal communication to enable effective interaction between humans and robots \cite{mataric2016socially}. Some of its application includes teaching assistance \cite{de2020effects}, physical rehabilitation \cite{tsiakas2018task}, therapeutic interventions for children with Autism Spectrum Disorder \cite{hadfield2019deep}, and elderly care \cite{zhang2022engagement}. In all the above mentioned applications of Social Assistive Robotics (SAR) user engagement plays a critical role,  as it allows the robot to upadate its behavior based on the users engagment and receive optimal output, rather than following a fixed behaviour without any input of the user.
 % Some of the applications of Social Assistive Robotics (SAR) include therapy programs, assistance to elderly care and supporting individualized education \cite{tapus2007grand}. 
 
 
@@ -36,54 +97,8 @@ efficient fine-tuning (PEFT).
 
 
 
-\section{Overview of the project}
-This thesis investigates the effectiveness of pretrained vision and video transformer architectures for automatic engagement recognition using visual information. While vision transformers capture spatial information from individual frames, video transformers incorporate both spatial and temporal information. The primary focus of this work is to investigate Parameter-Efficient Fine-Tuning (PEFT) methods for adapting pretrained transformer architectures to the task of binary engagement classification.
-
-This thesis focues on the following objectives:
-\begin{itemize}
-   \item Establishing baseline performance through linear probing of 
-    pretrained vision and video transformers for engagement estimation.
-
-    \item Investigating the effectiveness of PEFT methods in adapting 
-    Vision Transformers (ViTs) pretrained on large-scale image datasets 
-    (ImageNet-1K, ImageNet-21K, and LVD-1689M) to the task of engagement 
-    estimation.
-
-    \item Investigating the effectiveness of PEFT methods in adapting 
-    Video Transformers (VTs) pretrained on large-scale image datasets 
-    (ImageNet-21K and ImageNet-22K-ext) and action-centric video datasets 
-    (Kinetics and AVA) to the same downstream task.
-
-\end{itemize}
 
 
-\section{Challenges}
-
- \textbf{Limited availability of engagement datasets \cite{alarefah2025transformer}:}
-The collection of engagement recognition datasets involves several 
-challenges, as these datasets often contain sensitive personal 
-information, such as facial images and video recordings of 
-individuals. The data collection must comply with privacy 
-regulations and ethical requirements. Collecting these dataset are time-consuming and expensive in nature.
-
-
-\textbf{Adaptation of pretrained transformers:}
-    Transformer architectures typically require large amounts of training 
-    data and substantial computational resources when trained from scratch \cite{khan2022transformers}. Although pretrained transformers have demonstrated strong representation 
-    learning capabilities, the features acquired during pretraining may not 
-    be directly suitable for engagement recognition. Furthermore, the 
-    relatively limited availability of annotated engagement datasets makes 
-    effective adaptation to the downstream task challenging.
-
-\textbf{Computational expensivenes:}
-    Transformer architectures typically contain a large number of parameters and require substantial computational resources for training and fine-tuning. Fully fine-tuning these architectures can be computationally expensive in terms of memory consumption, training time and hardware requirements \cite{tiwary2025fine}.
-
-\textbf{Catastrophic forgetting:}
-    Catastrophic forgetting refers to the degradation or loss of previously 
-    acquired knowledge when a pretrained model is adapted to a new task. 
-    During conventional full fine-tuning, updating the pretrained model 
-    parameters may alter the learned representations and reduce the model's 
-    previously acquired capabilities \cite{bafghi2024parameter}. 
 
 
 
@@ -98,41 +113,41 @@ regulations and ethical requirements. Collecting these dataset are time-consumin
 
 
 
-    \section{Thesis Outline}
-    This section outlines the structure of this thesis
+%     \section{Thesis Outline}
+%     This section outlines the structure of this thesis
 
-    \textbf{Chapter 2 - State of the Art}: presents the current state of the art of engagment estimation models, background of the selected models, and details of the available datasets and limitations of the state of the art 
+%     \textbf{Chapter 2 - State of the Art}: presents the current state of the art of engagment estimation models, background of the selected models, and details of the available datasets and limitations of the state of the art 
 
-    \textbf{Chapter 3 - Problem Statement}: Defines the research problem addressed in this thesis and outlines 
-the objectives and scope of the proposed work.
-
-
-    \textbf{Chapter 4 - Methodology:} Describes the methodology employed in this thesis, including data 
-preprocessing, classification heads, parameter-efficient fine-tuning techniques, and experimental 
-configurations.
+%     \textbf{Chapter 3 - Problem Statement}: Defines the research problem addressed in this thesis and outlines 
+% the objectives and scope of the proposed work.
 
 
-    \textbf{Chapter 5 - Evaluation and Results:} presents the evalauation metrics,the experimental results obtained from the baseline models and parameter-efficient fine-tuning approaches.
+%     \textbf{Chapter 4 - Methodology:} Describes the methodology employed in this thesis, including data 
+% preprocessing, classification heads, parameter-efficient fine-tuning techniques, and experimental 
+% configurations.
 
-    \textbf{Chapter 6 -  Discussion:} presents the comparision results of the models
+
+%     \textbf{Chapter 5 - Evaluation and Results:} presents the evalauation metrics,the experimental results obtained from the baseline models and parameter-efficient fine-tuning approaches.
+
+%     \textbf{Chapter 6 -  Discussion:} presents the comparision results of the models
     
-    \textbf{Chapter 7 - Conclusions:} presents the contributions, findings and future work
+%     \textbf{Chapter 7 - Conclusions:} presents the contributions, findings and future work
 
 
 
-\section{USE LATER REMOVE BEFORE SENDING}
-\textbf{from swin paper:}
+% \section{USE LATER REMOVE BEFORE SENDING}
+% \textbf{from swin paper:}
 
-    the Transformer is notable for its use of attention to model long-range dependencies in the data. Its tremendous success in the language domain has led researchers to investigate its adaptation to computer vision, where it has recently demonstrated promising results on certain tasks, specifically image classification [19] and joint vision-language modeling [43]
+%     the Transformer is notable for its use of attention to model long-range dependencies in the data. Its tremendous success in the language domain has led researchers to investigate its adaptation to computer vision, where it has recently demonstrated promising results on certain tasks, specifically image classification [19] and joint vision-language modeling [43]
 
-    We observe that significant challenges in transferring its high performance in the language domain to the visual domain can be explained by differences between the two modalities. One of these differences involves scale. Unlike the word tokens that serve as the basic elements of processing in language Transformers, visual elements can vary substantially in scale, a problem that receives attention in tasks such as object detection [38, 49, 50]. In existing Transformer-based models [58, 19], tokens are all of a fixed scale, a property unsuitable for these vision applications. Another difference is the much higher resolution of pixels in images compared to words in passages of text.
+%     We observe that significant challenges in transferring its high performance in the language domain to the visual domain can be explained by differences between the two modalities. One of these differences involves scale. Unlike the word tokens that serve as the basic elements of processing in language Transformers, visual elements can vary substantially in scale, a problem that receives attention in tasks such as object detection [38, 49, 50]. In existing Transformer-based models [58, 19], tokens are all of a fixed scale, a property unsuitable for these vision applications. Another difference is the much higher resolution of pixels in images compared to words in passages of text.
 
-\textbf{XCIT paper}
-The self-attention operation  underlying transformers yields global interactions between all tokens, i.e. words or image patches, and enables flexible modelling of image data beyond the local interactions of convolutions. This flexibility, however, comes with a quadratic complexity in time and memory, hindering application to long sequences and highresolution images.
+% \textbf{XCIT paper}
+% The self-attention operation  underlying transformers yields global interactions between all tokens, i.e. words or image patches, and enables flexible modelling of image data beyond the local interactions of convolutions. This flexibility, however, comes with a quadratic complexity in time and memory, hindering application to long sequences and highresolution images.
 
-in related work add the new paper also and add a summary table, with things done or not, a conclusion and then write the problem statement
-In swinv2 check postitional table thing mentioned
+% in related work add the new paper also and add a summary table, with things done or not, a conclusion and then write the problem statement
+% In swinv2 check postitional table thing mentioned
 
-In intro add the rnd and dataset used
+% In intro add the rnd and dataset used
   
 \end{document}

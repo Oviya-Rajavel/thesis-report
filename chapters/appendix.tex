@@ -2,13 +2,35 @@
 \documentclass[report.tex]{subfiles}
 \begin{document}
 
-    \chapter{Design Details}
-    Your first appendix
+    \chapter{Additional Experiments}
+    \section{LoRA Fine-Tuning with Person-Centred Image Preprocessing}
 
-    \chapter{Parameters}
-    Your second chapter appendix
+    In addition to the experiments conducted using the original, uncropped images, a separate set of experiments was designed to investigate the influence of person-centred image preprocessing on engagement classification performance.The motivation for this approach was derived from \cite{vedernikov2026priornet}, in which the authors proposed a framework that uniformly samples 16 frames from each video and employs an OpenCV Single Shot MultiBox Detector (SSD) with a ResNet-10 backbone and a confidence threshold of 0.5 for face detection. The detected facial regions were cropped using their corresponding bounding boxes and resized before performing LoRA-based fine-tuning of the frozen SVFAP backbone. The authors suggested that face-centred preprocessing enables the model to focus on engagement-relevant facial features while reducing the influence of irrelevant background information.
 
-    \chapter{[in the case of using AI-assistants] Description of AI-Generated Content}
-    Describe in detail what content was generated using an AI assistant.
-    Name the AI assistant and how it was used (e.g. which prompts were used, and for which parts of the project).
+    Inspired by this approach, a person-centred preprocessing strategy was incorporated into the experimental pipeline of this thesis. However, rather than restricting the input to the facial region, the entire visible region of the individual was retained. This design choice was motivated by the consideration that engagement may be reflected not only through facial expressions but also through body posture and gestures.
+
+    A YOLO-based person detection model was employed to identify individuals within the input images. The detected person regions were subsequently cropped using their corresponding bounding boxes and supplied to the transformer models for LoRA fine-tuning. The objective of this preprocessing strategy was to reduce the influence of irrelevant background information while preserving both facial and bodily features potentially relevant to engagement estimation.
+
+    The remaining experimental settings, including the dataset configurations, classification head architectures, LoRA hyperparameters and optimization procedure were maintained consistently with the corresponding experiments conducted using the original images.
+
+
+
+
+
+    % In this study, LoRA was implemented using the Hugging Face PEFT library. The original parameters of the pretrained transformer backbones were frozen, and low-rank adaptation matrices were introduced into the selected attention projection layers.As mentioned earlier, a rank of 8 and a scaling parameter of 16 were employed, resulting in a scaling factor of 2. The LoRA parameters were initialized using the Gaussian initialization strategy provided by the PEFT library, and a dropout probability of 0.1 was applied within the LoRA modules as a regularization mechanism. The original bias parameters remained frozen.
+
+    % The classification heads were attached to the output feature representations of the pretrained backbones to perform binary engagement classification. A linear classification head and a multi-layer perceptron were employed. The classification heads remained fully trainable.
+
+    % The same three configurations employed in the linear probing experiments were considered for LoRA fine-tuning.The AdamW optimizer was employed with a learning rate of 0.0002 and a weight decay coefficient of 0.01. The cross-entropy loss function was used and training was performed using a batch size of four for a maximum of 20 epochs. A cosine learning rate scheduler with a warm-up phase covering the initial 5\% of the planned optimization steps was employed. The early stopping mechanisma was also imlemented in the lora finetunning, were the validatoin loss was used as the early stopping criteria.
+
+    % After, training the best performing checkpoint on the validation set, based on the balanced accurcy is saved and was evaluated on the test sets of EngageNet, SEMPI and DAiSEE.
+
+    % In \cite{vedernikov2026priornet} proposes a framework , which uniformly samples 16 frames from each video and employs an OpenCV SSD-based face detector with a ResNet-10 backbone and a confidence threshold of 0.5. Detected faces are cropped using their bounding boxes and resized before doing LoRA finetunning the frozen SVFAP backbone . The authors claims that the face-centered preprocessing allows the model to focus on engagement-relevant facial features while reducing irrelevant background information. The idea from this paper was adopted to in the pipeline, but instead of cropping just the face the entire user was cropped.  YOLO- based person detction was used to detect and crop the person, then instead of the full images, the cropeed images were used for training in these experminents while rest of the set up remains the same.
+
+    % \chapter{Parameters}
+    % Your second chapter appendix
+
+    % \chapter{[in the case of using AI-assistants] Description of AI-Generated Content}
+    % Describe in detail what content was generated using an AI assistant.
+    % Name the AI assistant and how it was used (e.g. which prompts were used, and for which parts of the project).
 \end{document}
