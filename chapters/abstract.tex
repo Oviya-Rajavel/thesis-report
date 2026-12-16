@@ -1,7 +1,15 @@
 %!TEX root = ../report.tex
 \documentclass[report.tex]{subfiles}
 \begin{document}
+    % DRAFT written by Claude Code (AI assistant) during the review, from the
+    % Introduction, Problem Statement and Conclusions. Not the author's text:
+    % rewrite in your own words, then remove the orange colour and this note.
     \begin{abstract}
-        Your abstract
+        \textbf{\textcolor{orange}{DRAFT, AI-generated (Claude Code) from the Introduction, Problem Statement and Conclusions. To be rewritten by the author before submission.}}
+
+        \color{orange}
+        Engagement refers to the user's attention, interest and involvement in a task. Recent studies indicate that transformer-based methods have achieved improved performance in engagement estimation; however, a systematic comparison of vision and video transformer architectures and of parameter-efficient fine-tuning (PEFT) techniques for this task has not been identified in the reviewed literature. This thesis investigates the effectiveness of pretrained vision and video transformers for binary engagement estimation using visual information. Four vision transformers (Swin, SwinV2, XCiT and Shuffle) and three video transformers (Video Swin, ViViT and MViTv2) were evaluated on the EngageNet, DAiSEE and SEMPI datasets. Baseline performance was established through linear probing of the frozen backbones with fully connected (FC) and multilayer perceptron (MLP) classification heads. The backbones were then adapted using Low-Rank Adaptation (LoRA) and, for the vision transformers, adapter-based fine-tuning. Single-dataset and multi-dataset training were compared across three training configurations to investigate cross-dataset generalisation.
+
+        Among the vision transformers, the frozen Swin backbone with an MLP classification head, trained exclusively on EngageNet, achieved the highest pooled balanced accuracy of 0.71. PEFT did not further improve its performance, whereas Shuffle, SwinV2 and XCiT benefited from backbone adaptation depending on the classification head and training configuration. Among the video transformers, MViTv2 and Video Swin achieved the highest pooled balanced accuracy of 0.69 when trained on all three datasets, and LoRA fine-tuning did not consistently improve their performance. Generalisation to unseen datasets remained challenging for both transformer categories, and increasing training dataset diversity yielded mixed results. Overall, no single adaptation strategy, classification head or training configuration was consistently superior across all architectures. The results demonstrate that pretrained transformer representations can be effective for engagement estimation even without backbone adaptation, and that the benefits of PEFT are dependent on the architecture and training data.
     \end{abstract}
 \end{document}
