@@ -1929,7 +1929,7 @@ on cross-dataset generalisation.
 Figure~\ref{fig:shuffle_dumbel} shows that the introduction of 
 DAiSEE provides limited improvements for Shuffle. The baseline 
 variants exhibit positive changes, while LoRA + MLP achieves 
-an improvement of 2.1 pp. In contrast, LoRA + FC and both 
+an improvement of 2.2 pp. In contrast, LoRA + FC and both 
 Adapter variants exhibit performance degradation. These results 
 indicate that the MLP classification head is more effective 
 than the FC head for baseline and LoRA-based generalisation 
@@ -1951,7 +1951,7 @@ As shown in Figure~\ref{fig:swin_dumbel}, Swin exhibits the
 most consistent improvements following the introduction of 
 DAiSEE. All variants except Baseline + MLP demonstrate 
 positive changes, with Baseline + FC achieving the largest 
-improvement of 10.3 pp, followed by LoRA + FC at 7.6 pp. 
+improvement of 10.3 pp, followed by LoRA + FC at 7.5 pp. 
 Across all three adaptation strategies, the FC classification 
 head achieves larger improvements than its MLP counterpart, 
 indicating its greater suitability for source-domain 
@@ -1994,7 +1994,7 @@ single-domain transferability.
 Figure~\ref{fig:xcit_dumbel} shows that XCiT generally benefits 
 from the inclusion of DAiSEE, with improvements observed in 
 all variants except Adapter + FC. Adapter + MLP achieves the 
-largest improvement of 6.2 pp, reaching a balanced accuracy 
+largest improvement of 6.3 pp, reaching a balanced accuracy 
 of 60.2\%. For the baseline and LoRA variants, the FC head 
 produces larger improvements than the corresponding MLP head.
 
@@ -2038,7 +2038,7 @@ baseline variants. The largest improvement is observed for
 Swin with an MLP head, achieving an increase of 11.8 pp. 
 However, these improvements are frequently accompanied by 
 performance reductions on DAiSEE. SwinV2 with an FC head 
-also exhibits a substantial reduction of 6.5 pp on EngageNet. 
+also exhibits a substantial reduction of 6.6 pp on EngageNet. 
 In contrast, XCiT with an FC head improves on EngageNet and 
 DAiSEE while maintaining its performance on SEMPI, demonstrating 
 greater performance retention under multi-domain training.
@@ -2085,7 +2085,7 @@ As shown in Figure~\ref{fig:adapter_heatmap}, Adapter-based
 models generally improve on SEMPI following its inclusion 
 in training, with the largest improvement of 8.5 pp observed 
 for Shuffle. However, both Shuffle variants exhibit a 
-corresponding reduction of 6.9 pp on DAiSEE. Swin with an 
+corresponding reduction of 7.0 pp on DAiSEE. Swin with an 
 MLP head improves on both DAiSEE and SEMPI while maintaining 
 its performance on EngageNet. Unlike LoRA, the Adapter-based 
 results do not demonstrate a consistent advantage for either 
