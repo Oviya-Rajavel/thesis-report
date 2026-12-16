@@ -6,7 +6,7 @@
 \chapter{Background}
 \label{chap:background}
 
-This chapter provides an overview of the ViTs, VTs selected  along with the selected datasets for this study. It discusses their underlying architectures, attention mechanisms and key design principles.The selected Vision Transformers include 
+This chapter provides an overview of the ViTs, VTs selected  along with the selected datasets for this study. It discusses their underlying architectures, attention mechanisms and key design principles. The selected Vision Transformers include 
 Swin Transformer, Swin Transformer V2, Shuffle Transformer and XCiT, while the selected Video Transformers include MViTv2, Video Swin Transformer and ViViT. 
 
 \section{Vision Transformers}
@@ -72,7 +72,7 @@ self-attention (SW-MSA) to facilitate cross-window information exchange. The Swi
 % However, this shifted partitioning increases the number of windows and results in smaller windows along the boundaries of the feature map. To overcome this issue, the authors introduce a cyclic shifting mechanism towards the top-left direction, in which the entire feature map is shifted upwards and leftwards, with tokens crossing the top and left boundaries being repositioned at the bottom and right boundaries, respectively. This allows the feature map to be partitioned into the same number of equally sized computational windows as in regular window partitioning. However, cyclic shifting may bring spatially non-adjacent tokens into the same computational window. Therefore, an attention masking mechanism is employed to prevent interactions between these non-adjacent sub-windows. After computing masked self-attention, a reverse cyclic shift towards the bottom-right direction restores the original spatial arrangement of the tokens while retaining their updated feature representations. Consequently, this mechanism enables cross-window information exchange without increasing the number of computational windows, thereby preserving the computational efficiency of local window-based self-attention.
 
 \subsection{SwinV2 Transformer}
-Swin Transformer V2 \cite{liu2022swin}, is an extension of the original Swin Transformer designed to address training instability when scaling up model capacity and performance degradation when transferring pretrained models to higher window resolutions. SwinV2 introduces three major architectural modifications: residual post-normalisation, scaled cosine attention, and log-spaced continuous relative position bias (Log-CPB). These modifications enabled the authors to scale the architecture to 3 billion parameters and process images with resolutions of up to \(1536 \times 1536\). SwinV2 achives a  a highest Top-1 accuracy of 87.7\% for classification on ImageNet-1K dataset.
+Swin Transformer V2 \cite{liu2022swin}, is an extension of the original Swin Transformer designed to address training instability when scaling up model capacity and performance degradation when transferring pretrained models to higher window resolutions. SwinV2 introduces three major architectural modifications: residual post-normalisation, scaled cosine attention, and log-spaced continuous relative position bias (Log-CPB). These modifications enabled the authors to scale the architecture to 3 billion parameters and process images with resolutions of up to \(1536 \times 1536\). SwinV2 achieves the highest Top-1 accuracy of 87.7\% for classification on ImageNet-1K dataset.
 
 \subsubsection{Architecture}
 Swin Transformer V2 retains the hierarchical architecture of the original Swin Transformer, including its four-stage structure, patch merging layers, and alternating regular and shifted window-based self-attention mechanisms. The modifications are introduced within the Transformer blocks to improve training stability and facilitate transfer learning across different window resolutions.
@@ -80,11 +80,11 @@ Swin Transformer V2 retains the hierarchical architecture of the original Swin T
 \begin{figure}[!htbt]
         \centering
         \includegraphics[width=0.7\textwidth]{images/swinv2_architecture.pdf}
-        \caption{Comparision of Swin and SwinV2 architecture, from \cite{liu2022swin}}
+        \caption{Comparison of Swin and SwinV2 architecture, from \cite{liu2022swin}}
         \label{fig:swinv2_arch}
     \end{figure}
 
-Figure\ref{fig:swinv2_arch}, architectural differences between Swin Transformer V1 and V2, where V1 shows the swin transformer block and V2 shows the swinv2 transformer block. The three main diffierence include: residual post-normalisation (Res-Post-Norm), scaled cosine attention, log-spaced continuous relative position bias (Log-CPB).
+Figure\ref{fig:swinv2_arch}, architectural differences between Swin Transformer V1 and V2, where V1 shows the swin transformer block and V2 shows the swinv2 transformer block. The three main differences include: residual post-normalisation (Res-Post-Norm), scaled cosine attention, log-spaced continuous relative position bias (Log-CPB).
 
 The original Swin Transformer employs a pre-normalisation configuration, in which layer normalisation is applied before the self-attention and MLP modules. When scaling up model capacity, the output activations of the residual branches accumulate across successive layers, resulting in increasingly large activation amplitudes in deeper layers and causing training instability. To address this limitation, SwinV2 introduces residual post-normalisation (Res-Post-Norm), in which layer normalisation is applied after each self-attention and MLP module but before the output is added to the residual connection. This reduces the discrepancy in activation amplitudes across layers, thereby improving training stability.
 
@@ -96,7 +96,7 @@ The original Swin Transformer computes attention scores using scaled dot-product
     \label{eq:scaled_cosine_attention}
 \end{equation}
 
-where $q_i$ and $k_j$ represent the query and key vectors, respectively, $B_{ij}$ denotes the relative position bias between tokens $i$ and $j$, and $\tau$ is a learnable temperature parameter that is independent across attention heads and layers.Since cosine similarity is independent of the magnitudes of the query and key vectors, it produces more moderate attention scores, contributing to improved training stability. 
+where $q_i$ and $k_j$ represent the query and key vectors, respectively, $B_{ij}$ denotes the relative position bias between tokens $i$ and $j$, and $\tau$ is a learnable temperature parameter that is independent across attention heads and layers. Since cosine similarity is independent of the magnitudes of the query and key vectors, it produces more moderate attention scores, contributing to improved training stability. 
 
 The original Swin Transformer uses a learnable relative position bias table to encode spatial relationships between tokens within a window. When transferring a pretrained model to a different window resolution, bicubic interpolation is used to resize the bias table. However, this approach may result in performance degradation when the difference between window resolutions is substantial. To address this limitation, SwinV2 introduces a continuous relative position bias mechanism that uses a small two-layer MLP with a ReLU activation function to generate relative position biases from the relative spatial coordinates. The relative coordinates are transformed into logarithmic space before being passed to the MLP. This reduces the extrapolation required when transferring the model to larger window sizes, thereby facilitating more effective transfer of pretrained models across different window resolutions.
 
@@ -105,10 +105,10 @@ The original Swin Transformer uses a learnable relative position bias table to e
 \subsection{XCiT Transformer}
 
 The Cross-Covariance Image Transformer (XCiT) \cite{ali2021xcit} introduces a self-attention mechanism that operates across feature channels rather than spatial tokens. This reduces the computational complexity of the attention mechanism from quadratic to linear with respect to the number of input tokens, making the architecture 
-suitable for processing high-resolution images. XCiT achives a highest Top-1 accuracy of 86\% on Imagenet-1K dataset.
+suitable for processing high-resolution images. XCiT achieves a highest Top-1 accuracy of 86\% on ImageNet-1K dataset.
 
 \subsubsection{Architecture}
-XCiT uses convolutional patch projection layers to convert image patches into token embeddings of dimension $d$.To incorporate spatial information, sinusoidal positional encodings are generated in 64 dimensions from the 2D patch coordinates, linearly projected to dimension $d$, and added to the input tokens. This approach eliminates the need to interpolate positional embeddings or fine-tune the model when the input image resolution changes during inference. XCiT maintains the spatial resolution and feature dimensionality of the patch representations throughout its main transformer blocks. Following these blocks, class attention blocks aggregate information from the patch tokens into a classification token (CLS token), which is subsequently used for image classification.
+XCiT uses convolutional patch projection layers to convert image patches into token embeddings of dimension $d$. To incorporate spatial information, sinusoidal positional encodings are generated in 64 dimensions from the 2D patch coordinates, linearly projected to dimension $d$, and added to the input tokens. This approach eliminates the need to interpolate positional embeddings or fine-tune the model when the input image resolution changes during inference. XCiT maintains the spatial resolution and feature dimensionality of the patch representations throughout its main transformer blocks. Following these blocks, class attention blocks aggregate information from the patch tokens into a classification token (CLS token), which is subsequently used for image classification.
 
 \begin{figure}[!htbt]
     \centering
@@ -168,12 +168,12 @@ Similar to the Swin Transformer, the Shuffle Transformer adopts a hierarchical a
 \end{figure}
 
 
-Figure \ref{fig:shuffle_arch} shows the architecture of the shuffle transformer. Between the consecutive stages, token erging layers are introduced to progressively reduce the spatial resolution and increase the feature dimension. Each token merging layer employs a convolutional layer with a kernel size of \(2 \times 2\) and a stride of 2. Consequently, the spatial resolution decreases progressively across the four stages, while the feature dimension increases from \(C\) to \(2C\), \(4C\), and \(8C\). 
+Figure \ref{fig:shuffle_arch} shows the architecture of the shuffle transformer. Between the consecutive stages, token merging layers are introduced to progressively reduce the spatial resolution and increase the feature dimension. Each token merging layer employs a convolutional layer with a kernel size of \(2 \times 2\) and a stride of 2. Consequently, the spatial resolution decreases progressively across the four stages, while the feature dimension increases from \(C\) to \(2C\), \(4C\), and \(8C\). 
 
 \begin{figure}[!htbt]
         \centering
         \includegraphics[width=0.9\textwidth]{images/shuffle_transformer_block.pdf}
-        \caption{Two successive Shuffle Transformer Block, apadted from \cite{huang2021shuffle}}
+        \caption{Two successive Shuffle Transformer Block, adapted from \cite{huang2021shuffle}}
         \label{fig:shuffle_transformer_block}
 \end{figure}
 
@@ -185,10 +185,10 @@ Figure\ref{fig:shuffle_transformer_block}, shows the two successive shuffle tran
 
 The Shuffle Transformer introduces a spatial shuffle mechanism that rearranges tokens from different windows before computing self-attention in the subsequent block, to improve information exchange between windows. For a one-dimensional sequence of $N$ tokens with a window size $M$, spatial shuffling is performed by reshaping 
 the feature representation into $(M, N/M)$, transposing it, and flattening it. This operation groups tokens from distant windows into the same computational window, enabling long-range cross-window interactions. After self-attention, spatial alignment restores the original spatial positions of the tokens by performing the inverse 
-operation, which involves reshaping the feature representation into $(N/M, M)$, transposing it, and flattening it.Consecutive Shuffle Transformer blocks alternate between WMSA and Shuffle-WMSA to capture both local and long-range spatial dependencies. While WMSA facilitates information exchange within local windows, Shuffle-WMSA enables information exchange between distant windows without increasing the computational complexity of the attention mechanism.
+operation, which involves reshaping the feature representation into $(N/M, M)$, transposing it, and flattening it. Consecutive Shuffle Transformer blocks alternate between WMSA and Shuffle-WMSA to capture both local and long-range spatial dependencies. While WMSA facilitates information exchange within local windows, Shuffle-WMSA enables information exchange between distant windows without increasing the computational complexity of the attention mechanism.
 
 
-Although spatial shuffling facilitates long-range cross-window interactions, it may result in a grid issue. It occurs when the input image resolution is considerably larger than the window size. To address this limitation, the Shuffle Transformer introduces a Neighbour-Window Connection (NWC) module between the attention and MLP modules. The NWC module consists of a depthwise convolutional layer with a residual connection, where the kernel size is equal to the attention window size. Unlike window-based self-attention, the convolution operates across the entire feature map and is not restricted by window boundaries.As the convolutional kernel moves across the feature map, it aggregates spatial information from neighbouring tokens, including those belonging to different windows. A residual connection adds the original input features to the convolutional output. This module strengthens information exchange between neighbouring windows, complementing the long-range connections established by the spatial shuffle mechanism. 
+Although spatial shuffling facilitates long-range cross-window interactions, it may result in a grid issue. It occurs when the input image resolution is considerably larger than the window size. To address this limitation, the Shuffle Transformer introduces a Neighbour-Window Connection (NWC) module between the attention and MLP modules. The NWC module consists of a depthwise convolutional layer with a residual connection, where the kernel size is equal to the attention window size. Unlike window-based self-attention, the convolution operates across the entire feature map and is not restricted by window boundaries. As the convolutional kernel moves across the feature map, it aggregates spatial information from neighbouring tokens, including those belonging to different windows. A residual connection adds the original input features to the convolutional output. This module strengthens information exchange between neighbouring windows, complementing the long-range connections established by the spatial shuffle mechanism. 
 
 
 \section{Video Transformers}
@@ -200,7 +200,7 @@ This section describes the architectures and working principles of the selected 
 % This section discusses the working of the selected VTs. The VTs calculate the spatial as well as the temporal informations, and could be usefulr for engagment estimation. Its inputs include images and time frames for temporal information. And each selected VTs implaement a differnt method to clalcute the saptiotemporal information, which is further discussed in this chapter
 
 \subsection{Video Swin Transformer}
-The Video Swin Transformer \cite{liu2022video}, extends the Swin transformer architecture to video recognition tasks by incorporating temporal information into its attention mechanism. It computes joint spatiotemporal self-attention within non-overlapping three-dimensional windows. This approach exploits the spatiotemporal locality of videos, where pixels located close to each other in the spatial and temporal dimensions are more likely to be correlated. Consequently, the architecture reduces computational complexity while effectively modelling spatial and temporal dependencies. The model achieves a top-1 classification accuracies of 84.9\%  on the Kinetics-400 dataset.
+The Video Swin Transformer \cite{liu2022video}, extends the Swin transformer architecture to video recognition tasks by incorporating temporal information into its attention mechanism. It computes joint spatiotemporal self-attention within non-overlapping three-dimensional windows. This approach exploits the spatiotemporal locality of videos, where pixels located close to each other in the spatial and temporal dimensions are more likely to be correlated. Consequently, the architecture reduces computational complexity while effectively modelling spatial and temporal dependencies. The model achieves a top-1 classification accuracy of 84.9\%  on the Kinetics-400 dataset.
 
 \subsubsection{Architecture}
 
@@ -209,12 +209,12 @@ Video Swin Transformer retains the four-stage hierarchical architecture of the o
 \begin{figure}[!htbt]
         \centering
         \includegraphics[width=0.9\textwidth]{images/video_swin_architecture.pdf}
-        \caption{Video Swin Tracformer Archtecture for base model, apadted from \cite{liu2022video}}
+        \caption{Video Swin Transformer Architecture for base model, adapted from \cite{liu2022video}}
         \label{fig:video_swin_transformer_archtecture}
 \end{figure}
 
 
-Figure \ref{fig:video_swin_transformer_archtecture}, show the Video Swin transformer architecture. Similar to the original Swin Transformer, patch merging layers are introduced between consecutive stages to progressively reduce the spatial resolution and increase the feature dimensionality. However, patch merging is performed exclusively along the spatial dimensions, preserving the temporal resolution throughout the four stages. Each patch merging layer concatenates the features of four spatially neighbouring tokens and projects the resulting features to twice the input feature dimension. Consequently, the 
+Figure \ref{fig:video_swin_transformer_archtecture}, shows the Video Swin transformer architecture. Similar to the original Swin Transformer, patch merging layers are introduced between consecutive stages to progressively reduce the spatial resolution and increase the feature dimensionality. However, patch merging is performed exclusively along the spatial dimensions, preserving the temporal resolution throughout the four stages. Each patch merging layer concatenates the features of four spatially neighbouring tokens and projects the resulting features to twice the input feature dimension. Consequently, the 
 spatiotemporal resolutions across the four stages are 
 $\frac{T}{2} \times \frac{H}{4} \times \frac{W}{4}$,
 $\frac{T}{2} \times \frac{H}{8} \times \frac{W}{8}$,
@@ -226,14 +226,14 @@ from $C$ to $2C$, $4C$, and $8C$
 \begin{figure}[!htbt]
         \centering
         \includegraphics[width=0.5\textwidth]{images/video_swin_transformer_block.pdf}
-        \caption{Two successive Video Swin Transformer blocks, apadted from \cite{liu2022video}}
+        \caption{Two successive Video Swin Transformer blocks, adapted from \cite{liu2022video}}
         \label{fig:video_swin_transformer_block}
 \end{figure}
 
 
 Figure \ref{fig:video_swin_transformer_block} shows the  two successive Video Swin Transformer blocks consisting of a 3D window-based multi-head self-attention module (3D W-MSA)/3D Shifted Window-based Multi-Head Self-Attention (3D SW-MSA) followed by a two-layer MLP with a GELU activation function between its layers. Layer normalisation (LN) is applied before each attention and MLP module, and a residual connection is incorporated around each module. Consecutive Transformer blocks alternate between regular 3D W-MSA and 3D SW-MSA Self-Attention.
 
-Swin Transformer,computes self-attention within two-dimensional spatial windows,  whereas Video Swin Transformer extends the window partitioning mechanism to the temporal dimension. Given a feature representation of dimensions $T' \times H' \times W'$, the tokens are partitioned into non-overlapping three-dimensional windows of size $P \times M \times M$, where $P$ denotes the temporal window size and $M$ denotes the spatial window size. Self-attention is computed independently within each window, enabling joint modelling of spatial and temporal dependencies.
+Swin Transformer, computes self-attention within two-dimensional spatial windows,  whereas Video Swin Transformer extends the window partitioning mechanism to the temporal dimension. Given a feature representation of dimensions $T' \times H' \times W'$, the tokens are partitioned into non-overlapping three-dimensional windows of size $P \times M \times M$, where $P$ denotes the temporal window size and $M$ denotes the spatial window size. Self-attention is computed independently within each window, enabling joint modelling of spatial and temporal dependencies.
 
 To facilitate information exchange between neighbouring windows,
 the window partitioning is shifted along the temporal, height,
@@ -273,7 +273,7 @@ allowing the attention mechanism to incorporate the relative
 spatial and temporal positions of tokens within each window.
 
 
-\subsection{MviTV2 Video Transformer}
+\subsection{MViTv2 Video Transformer}
 
 MViTv2 \cite{li2022mvitv2} is an improved version of the Multiscale 
 Vision Transformer (MViT). It employs a hierarchical architecture 
@@ -414,12 +414,12 @@ computational benefits of pooling attention.
 
 
 
-\subsection{ViVit Video Transformer}
+\subsection{ViViT Video Transformer}
 
 ViViT \cite{arnab2021vivit} is a Transformer-based architecture 
 for video classification that extends the Vision Transformer 
 (ViT) to process spatiotemporal information from videos. ViViT captures both spatial and temporal dependencies 
-across video frames. The ViViT model achives a top-1 classification accuracy of 84.9\% Kinetics-400.
+across video frames. The ViViT model achieves a top-1 classification accuracy of 84.9\% on Kinetics-400.
 
 \subsubsection{Architecture}
 
@@ -431,7 +431,7 @@ connections and MLP layers. Figure \ref{fig:vivit_architecture} shows the ViViT 
 \begin{figure}[!htbt]
         \centering
         \includegraphics[width=0.5\textwidth]{images/vivit_architecture.pdf}
-        \caption{ViViT video transformer architecture, apadted from \cite{arnab2021vivit}}
+        \caption{ViViT video transformer architecture, adapted from \cite{arnab2021vivit}}
         \label{fig:vivit_architecture}
 \end{figure}
 
@@ -461,7 +461,7 @@ the classification token is passed to the classification
 head to perform video classification.
 
 \section{Datasets}
-The selected datasets for this project include: DAiSEE (Dataset for Affective States in E-Environments) \cite{gupta2016daisee}, EngageNet \cite{singh2023have} and SEMPI \cite{siniukov2024sempi}. These were the datasets selected during the R\&D project and are also nused in the thesis project, for using automatic feature extraction instead of manual feature engieering as doone in the R\&d.
+The selected datasets for this project include: DAiSEE (Dataset for Affective States in E-Environments) \cite{gupta2016daisee}, EngageNet \cite{singh2023have} and SEMPI \cite{siniukov2024sempi}. These were the datasets selected during the R\&D project and are also used in the thesis project, for using automatic feature extraction instead of manual feature engineering as done in the R\&D.
 
 \begin{table}[H]
 \scriptsize
@@ -483,12 +483,12 @@ The selected datasets for this project include: DAiSEE (Dataset for Affective St
 \end{tabularx}
 \end{table}
 
-Table \ref{tab:dataset} show the summary of the selected datasets with their interaction type, number of subjects, modalities and annotation type.
+Table \ref{tab:dataset} shows the summary of the selected datasets with their interaction type, number of subjects, modalities and annotation type.
 
 \subsection{DAiSEE Dataset}
 
 The DAiSEE \cite{gupta2016daisee} dataset is a multi-label video 
-classification dataset designed to recognize users' affective states 
+classification dataset designed to recognise users' affective states 
 in e-learning environments. It captures four affective states: 
 boredom, confusion, engagement, and frustration, each annotated 
 across four intensity levels: very low, low, high, and very high. 
@@ -503,7 +503,7 @@ CrowdFlower platform, with ten annotators evaluating each video
 snippet. To ensure annotation quality, a gold standard was 
 established using a subset of 1,157 video snippets annotated by 
 two teams of experts, each comprising a social, clinical, and 
-behavioral psychologist. The gold standard was used to identify 
+behavioural psychologist. The gold standard was used to identify 
 and exclude unreliable annotators. The remaining annotations 
 were aggregated using the Dawid--Skene algorithm to establish 
 the ground truth. The dataset reports a Cohen's Kappa of 
@@ -581,7 +581,7 @@ samples (5,443), followed by engaged (2,350), not engaged
 
 \subsection{SEMPI Dataset}
 The SEMPI dataset \cite{siniukov2024sempi} is designed to capture engagement in video-mediated multiparty interactions. The dataset consists of publicly available video recordings of virtual meetings, primarily involving online support group 
-discussions. It comprises 3,505 video clips of five to ten seconds each, collected from 76 participants. The SEMPI dataset was annotated through crowdsourcing using the Prolific platform. To ensure annotation quality, a pilot study was conducted with 300 annotators, of whom 170 were selected based on their agreement with internal annotations. Each video clip was evaluated using a six-question questionnaire addressing behavioral cues associated with engagement. The first five questions were rated on a five-point scale, while the last question used a three-point scale. The responses were aggregated and normalized to obtain a continuous engagement score ranging from $-1$ (no engagement) to $1$ (fully engaged). The final engagement score for each clip was obtained by averaging the annotations from three raters. The dataset reports a Krippendorff's alpha of 0.693, indicating moderate to high inter-annotator agreement. Figure~\ref{fig:sempi_dataset_distribution} illustrates the distribution of engagement scores in the SEMPI dataset. The distribution approximately follows a bell-shaped curve with a slight skew towards positive engagement. Most samples are 
+discussions. It comprises 3,505 video clips of five to ten seconds each, collected from 76 participants. The SEMPI dataset was annotated through crowdsourcing using the Prolific platform. To ensure annotation quality, a pilot study was conducted with 300 annotators, of whom 170 were selected based on their agreement with internal annotations. Each video clip was evaluated using a six-question questionnaire addressing behavioural cues associated with engagement. The first five questions were rated on a five-point scale, while the last question used a three-point scale. The responses were aggregated and normalised to obtain a continuous engagement score ranging from $-1$ (no engagement) to $1$ (fully engaged). The final engagement score for each clip was obtained by averaging the annotations from three raters. The dataset reports a Krippendorff's alpha of 0.693, indicating moderate to high inter-annotator agreement. Figure~\ref{fig:sempi_dataset_distribution} illustrates the distribution of engagement scores in the SEMPI dataset. The distribution approximately follows a bell-shaped curve with a slight skew towards positive engagement. Most samples are 
 concentrated around zero, with relatively few samples representing extremely low or high engagement levels.
 \begin{figure}[!htbt]
     \centering
@@ -595,9 +595,9 @@ concentrated around zero, with relatively few samples representing extremely low
 
 \section{Summary}
 
-This chapter presented the architectures, attention mechanisms and key design principles of the selected vision transformers and video transformers. The information about the selected datasets including its class distribution and annotation quality were also discussed in this chapter. 
+This chapter presented the architectures, attention mechanisms and key design principles of the selected vision transformers and video transformers. The information about the selected datasets including its class distribution and annotation quality was also discussed in this chapter. 
 
-The selected Vision Transformers encompass both hierarchical architectures (Swin Transformer, Swin Transformer V2 and Shuffle Transformer) and a non-hierarchical architecture (XCiT). Similarly, the selected Video Transformers employ diverse architectural designs and attention mechanisms to capture spatiotemporal dependencies. The ViViT transformer employs factorized spatial and temporal attention mechanisms, while MViTv2-L introduces pooling-based attention mechanisms and the Video Swin Transformer utilizes local 3D shifted windows for feature representation.
+The selected Vision Transformers encompass both hierarchical architectures (Swin Transformer, Swin Transformer V2 and Shuffle Transformer) and a non-hierarchical architecture (XCiT). Similarly, the selected Video Transformers employ diverse architectural designs and attention mechanisms to capture spatiotemporal dependencies. The ViViT transformer employs factorised spatial and temporal attention mechanisms, while MViTv2-L introduces pooling-based attention mechanisms and the Video Swin Transformer utilises local 3D shifted windows for feature representation.
 
 Although these models have demonstrated strong performance in their respective image and video classification tasks, their effectiveness in engagement estimation requires further investigation. The architectural understanding established in this chapter provides the foundation for evaluating and comparing the effectiveness of these models for engagement estimation through linear probing and parameter-efficient fine-tuning (PEFT). The methodology adopted for this investigation is presented in the following chapter.
 
