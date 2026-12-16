@@ -23,6 +23,10 @@
  \chapter{Vision Transformer Results and Discussion}
 \section{Baseline Results}
 
+% Section introduction drafted with Claude Code; to be reviewed by the author.
+This section presents the baseline results of the vision transformers with frozen pretrained backbones. The results are first presented for a fully connected classification head and then for an MLP classification head, followed by a comparative discussion of both classification heads. For each classification head, the results are reported on the pooled test sets and on each individual test dataset.
+
+
     \subsection{Baseline Results for ViT with a Fully-Connected layer for Classification Head}
 
     \begin{table}[!htbp]
@@ -553,6 +557,10 @@ With their respective selected MLP classification heads, the pooled balanced acc
 
 \section{LoRA Adaptation Results}
 
+% Section introduction drafted with Claude Code; to be reviewed by the author.
+This section presents the results of the vision transformers fine-tuned using LoRA. As in the baseline experiments, the results are presented for a fully connected classification head and for an MLP classification head, followed by a comparative discussion of both classification heads. The MLP classification head configurations selected in the baseline experiments are retained for LoRA fine-tuning. For each classification head, the results are reported on the pooled test sets and on each individual test dataset.
+
+
 \subsection{LoRA Fine-tuning Results for ViT with a Fully-Connected Classification Head}
 
     Across the three training configurations, the pooled balanced accuracy of the LoRA fine-tuned vision transformers with a fully connected classification head is presented in Table~\ref{tab:vit_lora_pooled_balanced_accuracy}.
@@ -968,6 +976,10 @@ Overall, these results indicate that the effectiveness of the classification hea
 
 
 \section{Adapter fine-tuning results }
+
+% Section introduction drafted with Claude Code; to be reviewed by the author.
+This section presents the results of the vision transformers fine-tuned using adapters. As in the LoRA experiments, the results are presented for a fully connected classification head and for an MLP classification head, followed by a comparative discussion of both classification heads. The MLP classification head configurations selected in the baseline experiments are retained for adapter fine-tuning. For each classification head, the results are reported on the pooled test sets and on each individual test dataset.
+
 
 \subsection{Adapter fine-tuning results for ViT with a Fully connected layer as Classification head}
 
