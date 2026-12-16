@@ -2,22 +2,22 @@
 \documentclass[report.tex]{subfiles}
 \begin{document}
     \chapter{State of the Art}
-    For Engagement estimation, multiple methods have been found from the conducted literature survey. The engagement estimation models can be broadly classified into: dynamic Bayesian network-based, traditional and deep machine learning-based, and transformer-based. This chapter presents an overview of existing engagement estimation methods, along with their respective drawbacks and limitations. Furthermore, different fine-tuning strategies for pretrained transformers are discussed, followed by an overview of existing Vision Transformer and Video Transformer architectures.
+    For engagement estimation, multiple methods have been found from the conducted literature survey. The engagement estimation models can be broadly classified into: dynamic Bayesian network-based, traditional and deep machine learning-based, and transformer-based. This chapter presents an overview of existing engagement estimation methods, along with their respective drawbacks and limitations. Furthermore, different fine-tuning strategies for pretrained transformers are discussed, followed by an overview of existing Vision Transformer and Video Transformer architectures.
     \section{Related Work}
     This section reviews existing engagement estimation methods, 
-categorized into three main groups: Dynamic Bayesian Network-based models, traditional and deep machine learning-based 
+categorised into three main groups: Dynamic Bayesian Network-based models, traditional and deep machine learning-based 
 models, and Transformer-based models.
 
-    \subsection{Dynamic Bayesian network based models}
-    As discussed in the R\&D project \cite{rndProject}, the authors of \cite{ritschel2017adapting} considered the user's head and body poses as features and employed a Dynamic Bayesian Network model for engagement estimation. In this study, the robot was narrating ``Alice's Adventures in Wonderland'' story to the users and the users' engagement was estimated.  
+    \subsection{Dynamic Bayesian network-based models}
+    As discussed in the R\&D project \cite{rndProject}, the authors of \cite{ritschel2017adapting} considered the user's head and body poses as features and employed a Dynamic Bayesian Network model for engagement estimation. In this study, the robot was narrating the ``Alice's Adventures in Wonderland'' story to the users and the users' engagement was estimated.  
     % The authors use engagement as a reward signal to update the robot's personality with the aim of maintaining the user's engagement.
-    Similarly, the authors of  \cite{feng2017engagement} also use dynamic Bayesian network to model engagement for the use case of giving therapy to children with autism spectrum disorder (ASD). The features considered for engagement estimation includes the face orientation of the child, acoustical and interpersonal distance between the robot and the child.
+    Similarly, the authors of  \cite{feng2017engagement} also use a dynamic Bayesian network to model engagement for the use case of giving therapy to children with autism spectrum disorder (ASD). The features considered for engagement estimation include the face orientation of the child, acoustical and interpersonal distance between the robot and the child.
 
-    \subsection{Traditional and deep machine learning based models}
+    \subsection{Traditional and deep machine learning-based models}
 
-     In the previously done R\&D project \cite{rndProject}, multiple traditional machine models and their features for engagement were compared. The Support vector machine (SVM) and Random forest (RF) were selected to model engagement with the following features: head and body pose, facial expressions, and eye gaze direction. These features were manually extracted and given to the model. The best performance was achieved on the SEMPI dataset, a F1-score of 0.61 with the RF classifier.
+     In the previously done R\&D project \cite{rndProject}, multiple traditional machine learning models and their features for engagement were compared. The Support vector machine (SVM) and Random forest (RF) were selected to model engagement with the following features: head and body pose, facial expressions, and eye gaze direction. These features were manually extracted and given to the model. The best performance was achieved on the SEMPI dataset, an F1-score of 0.61 with the RF classifier.
 
-    In \cite{hadfield2019deep} Long Short-Term Memory (LSTM) was used to estimate the engagement of children with ASD in their therapy sessions. The authors used multi model inputs, including degree of collaboration demonstrated during the task, body posture and eye gaze direction.
+    In \cite{hadfield2019deep}, Long Short-Term Memory (LSTM) was used to estimate the engagement of children with ASD in their therapy sessions. The authors used multimodal inputs, including degree of collaboration demonstrated during the task, body posture and eye gaze direction.
 
      \subsection{Transformer-Based Models}
 
@@ -33,7 +33,7 @@ models, and Transformer-based models.
     fine-tuning (PEFT) technique. Facial regions are extracted from individual video frames using an OpenCV Single Shot Detector (SSD)-based face detector with a ResNet-10 backbone. Furthermore, the framework incorporates zero-frame placeholders to maintain the temporal structure of video sequences when facial detections are unavailable. An uncertainty-aware loss function is employed to address the inherent subjectivity and uncertainty associated with engagement annotations. The proposed framework was evaluated on four engagement datasets: EngageNet, DAiSEE, DREAMS, and PAFE.
 
     In \cite{penchala2026learning}, six Vision Transformer-based models were fine-tuned on the ChildPlay Gaze dataset to recognise behavioural and collaborative engagement in children. The evaluated architectures include ViT (Vision 
-    Transformer), DeiT (Data-efficient Image Transformer), Swin Transformer, ViTGaze, APViT, and GazeTR. The authors finetuned the models to classify 4 classes namely: engaged, not engaged, collaborative, not collaborative. The models were initialised with pretrained weights and subsequently fine-tuned for the respective engagement classification task.
+    Transformer), DeiT (Data-efficient Image Transformer), Swin Transformer, ViTGaze, APViT, and GazeTR. The authors fine-tuned the models to classify four classes, namely: engaged, not engaged, collaborative, not collaborative. The models were initialised with pretrained weights and subsequently fine-tuned for the respective engagement classification task.
     
     
     % The authors curated the dataset by annotating images extracted from video recordings for two engagement classification tasks: 
@@ -65,7 +65,7 @@ models, and Transformer-based models.
 
     Parameter-efficient fine-tuning (PEFT) methods have been introduced to address these limitations. Rather than updating all the parameters of a pre-trained model, PEFT methods restrict training to a small subset of existing or newly introduced parameters. This reduces computational and memory requirements while helping preserve the knowledge acquired during pre-training \cite{bafghi2024parameter}. Such approaches are particularly relevant when adapting large transformer-based models to downstream tasks with limited annotated data and computational resources \cite{tenagyei2026beyond}.
 
-    Low-Rank Adaptation (LoRA) and adapter-based fine-tuning are two of the PEFT methods which finetunes the transformer model with very few parameters and still achieve results similar to full-finetuning \cite{hu2021lora} \cite{bafghi2024parameter}\cite{chen2022adaptformer}. LoRA adapts a pre-trained model by introducing trainable low-rank matrices while keeping the original weight matrices unchanged. During fine-tuning, only the newly introduced matrices are optimised to learn task-specific adjustments. Adapter-based fine-tuning introduces lightweight trainable modules within the existing network layers. Only the parameters of these additional modules are optimised, while the pre-trained model parameters remain frozen.
+    Low-Rank Adaptation (LoRA) and adapter-based fine-tuning are two of the PEFT methods which fine-tune the transformer model with very few parameters and still achieve results similar to full fine-tuning \cite{hu2021lora} \cite{bafghi2024parameter}\cite{chen2022adaptformer}. LoRA adapts a pre-trained model by introducing trainable low-rank matrices while keeping the original weight matrices unchanged. During fine-tuning, only the newly introduced matrices are optimised to learn task-specific adjustments. Adapter-based fine-tuning introduces lightweight trainable modules within the existing network layers. Only the parameters of these additional modules are optimised, while the pre-trained model parameters remain frozen.
 
     \section{Review and Selection of Vision Transformers}
 
@@ -240,7 +240,7 @@ The potential of such approaches has been demonstrated in
 previous studies employing both conventional machine learning 
 methods \cite{rndProject} and deep learning techniques 
 \cite{hadfield2019deep}, which reported recognition 
-performances of F1 score of 61\% and accuracy of 77\%, respectively. However, the conducted literature study for this project and the R\&D project, indicates that conventional machine learning approaches often neglect spatial information and have limited capabilities in modelling long-range dependencies, potentially restricting their effectiveness in engagement estimation. Similarly, conventional deep learning architectures, such as CNNs and RNNs, may also encounter difficulties in capturing long-range dependencies and recent studies have demonstrated the potential of transformer-based architectures to outperform conventional deep learning models \cite{jamil2023comprehensive}.
+performance of an F1-score of 61\% and an accuracy of 77\%, respectively. However, the conducted literature study for this project and the R\&D project indicates that conventional machine learning approaches often neglect spatial information and have limited capabilities in modelling long-range dependencies, potentially restricting their effectiveness in engagement estimation. Similarly, conventional deep learning architectures, such as CNNs and RNNs, may also encounter difficulties in capturing long-range dependencies, and recent studies have demonstrated the potential of transformer-based architectures to outperform conventional deep learning models \cite{jamil2023comprehensive}.
 
 The approach proposed in \cite{tran2025student} estimates student engagement exclusively from facial expressions by 
 assuming a predefined relationship between the frequency of recognised emotions and engagement levels. However, the 
@@ -250,7 +250,7 @@ Although facial expressions provide valuable information for engagement estimati
 such as gaze direction and body posture, can provide additional information regarding an individual's engagement 
 state. The incorporation of such cues has been shown to improve engagement recognition performance \cite{pellet2023multimodal, alarefah2025transformer}.
 
-Furthermore, the hybrid architecture proposed in \cite{alarefah2025transformer} combines a Vision Transformer with an LSTM network to capture spatial and temporal dependencies. Although such an architectural combination enables the modelling of spatiotemporal information, and may enhance performance on the downstream task, this may add the additional computational overhead and reliance on sequential processing may limit their scalability compared to end-to-end transformer-based architectures.
+Furthermore, the hybrid architecture proposed in \cite{alarefah2025transformer} combines a Vision Transformer with an LSTM network to capture spatial and temporal dependencies. Although such an architectural combination enables the modelling of spatiotemporal information, and may enhance performance on the downstream task, this may add additional computational overhead, and reliance on sequential processing may limit its scalability compared to end-to-end transformer-based architectures.
 
 \paragraph{Limited Investigation of Cross-Dataset 
 Evaluation and Multi-Dataset Training.}
@@ -273,13 +273,13 @@ on an independent target dataset without further adaptation,
 provides a more comprehensive assessment of its ability 
 to generalise across different data distributions.
 
-Whereas multi-dataset training on a combination of engagement 
+By contrast, multi-dataset training on a combination of engagement 
 datasets may expose models to a greater diversity of behavioural 
 patterns, participant characteristics, recording conditions, 
 and interaction contexts, potentially reducing their dependence 
 on dataset-specific characteristics.
 
-Investigating cross-dataset generalisation and multi-dataset training is particularly relevant to engagement estimation, as models capable of generalising across different domains could reduce the need for collecting and annotating additional domain-specific training data as they are expensive and time-consuming processes.
+Investigating cross-dataset generalisation and multi-dataset training is particularly relevant to engagement estimation, as models capable of generalising across different domains could reduce the need for collecting and annotating additional domain-specific training data as these are expensive and time-consuming processes.
 
 % Investigating cross-dataset generalization and multi-dataset training is particularly 
 % relevant to engagement estimation, as the collection and 
@@ -319,7 +319,7 @@ selected action recognition benchmarks
 \cite{chen2022adaptformer}. Similarly, LoRA-based fine-tuning 
 has demonstrated competitive and, in certain experimental 
 settings, superior performance compared to full fine-tuning 
-of Vision Transformers \cite{bafghi2024parameter}. But the application and evaluation of different parameter-efficient fine-tuning techniques for transformer-based engagement 
+of Vision Transformers \cite{bafghi2024parameter}. However, the application and evaluation of different parameter-efficient fine-tuning techniques for transformer-based engagement 
 estimation remain relatively limited in the reviewed literature.
 
 \paragraph{Limited comparative evaluation of transformer 

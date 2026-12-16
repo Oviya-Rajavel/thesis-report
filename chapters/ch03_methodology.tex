@@ -22,7 +22,7 @@
 
     The proposed methodology begins with the preparation of the three selected engagement datasets: DAiSEE, EngageNet, and SEMPI. Since these datasets differ in their engagement annotation schemes, their labels are binarised into two common classes, engaged and disengaged, to establish a consistent classification framework and facilitate cross-dataset evaluation. The datasets are partitioned into training, validation, and test sets using a subject-independent splitting strategy while approximately preserving their original class distributions. The resulting subsets are then preprocessed according to the input requirements of the respective transformer architectures.
 
-     To investigate the generalisation capability of the models, three experimental configurations are defined: single-dataset model, dual-dataset model and combined-dataset model (Further details about the configuration are discussed in the sections below). For each selected transformer architecture, a linear probing baseline is established by freezing the pretrained backbone and training only the classification layer. Two Parameter-Efficient Fine-Tuning (PEFT) techniques, namely Low-Rank Adaptation (LoRA) and adapters, are employed to adapt the pretrained models to the engagement estimation task. Figure~\ref{fig:lora} shows the overview of the methodology.
+     To investigate the generalisation capability of the models, three experimental configurations are defined: single-dataset model, dual-dataset model and combined-dataset model (further details about the configuration are discussed in the sections below). For each selected transformer architecture, a linear probing baseline is established by freezing the pretrained backbone and training only the classification layer. Two Parameter-Efficient Fine-Tuning (PEFT) techniques, namely Low-Rank Adaptation (LoRA) and adapters, are employed to adapt the pretrained models to the engagement estimation task. Figure~\ref{fig:lora} shows the overview of the methodology.
 
 
     \begin{figure}[H]
@@ -44,7 +44,7 @@ in the proposed method and describes their respective methodologies.
    
    The frozen backbone baseline is established to evaluate the effectiveness of the pretrained feature representations for engagement estimation without modifying the parameters of the pretrained transformer architectures. 
     
-   In this approach, the pretrained transformer backbone is kept frozen, meaning that its weights remain unchanged throughout the training process. Given an input image the pretrained backbone extracts the corresponding feature representation. These features are subsequently passed to a classification head, which maps the extracted representations to the two engagement classes: engaged and disengaged.
+   In this approach, the pretrained transformer backbone is kept frozen, meaning that its weights remain unchanged throughout the training process. Given an input image, the pretrained backbone extracts the corresponding feature representation. These features are subsequently passed to a classification head, which maps the extracted representations to the two engagement classes: engaged and disengaged.
 
     The classification head can consist of either a fully connected (FC) layer or a Multi-Layer Perceptron (MLP). While the FC head performs classification through a linear transformation of the extracted features, the MLP introduces additional non-linear transformations through one or more hidden layers. In both cases, only the classification head parameters are updated during training, while the pretrained backbone parameters remain frozen.
 
@@ -62,7 +62,7 @@ in the proposed method and describes their respective methodologies.
     % 2. Adapters
 
     \subsubsection{LoRA (Low-rank adaptation)}
-    Low-Rank Adaptation (LoRA) \cite{hu2021lora} is a PEFT finetuning method, that freezes the weights of the pretrained model and injects trainable low-rank matrices in the transformer layers to finetune the model. This approach enables the adaptation of pretrained models to downstream tasks without updating a large number of parameters, thereby mitigating catastrophic forgetting.
+    Low-Rank Adaptation (LoRA) \cite{hu2021lora} is a PEFT fine-tuning method that freezes the weights of the pretrained model and injects trainable low-rank matrices in the transformer layers to fine-tune the model. This approach enables the adaptation of pretrained models to downstream tasks without updating a large number of parameters, thereby mitigating catastrophic forgetting.
 
      In LoRA, instead of updating the entire pretrained weight matrix $W_0 \in \mathbb{R}^{d \times k}$, the weight update  $\Delta W$ is parameterised as the product of two trainable low-rank matrices, $A$ and $B$, such that
 
@@ -127,7 +127,7 @@ in the proposed method and describes their respective methodologies.
 
     \subsubsection{Adapters}
 
-    In this project we are using AdaptFormer \cite{chen2022adaptformer}, as one of the PEFT finetuning methods. In their work, Chen et al. propose an adapter architecture specifically designed for Vision Transformers (ViTs), targeting both image and video recognition tasks. The proposed approach is evaluated using ViT-Base models, with the image-based model pretrained on ImageNet-21K and the video-based model pretrained using VideoMAE.
+    In this project we are using AdaptFormer \cite{chen2022adaptformer} as one of the PEFT fine-tuning methods. In their work, Chen et al. propose an adapter architecture specifically designed for Vision Transformers (ViTs), targeting both image and video recognition tasks. The proposed approach is evaluated using ViT-Base models, with the image-based model pretrained on ImageNet-21K and the video-based model pretrained using VideoMAE.
 
     According to the experimental results presented in the paper, AdaptFormer, through its proposed AdaptMLP modules, improves the transferability of Vision Transformers compared to full fine-tuning and prompt tuning, while requiring only approximately 2\% of the total model parameters to be trained \cite{chen2022adaptformer}. By restricting fine-tuning to a small number of additional parameters, the method also helps mitigate catastrophic forgetting.
 

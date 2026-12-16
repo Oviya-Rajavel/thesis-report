@@ -4,7 +4,7 @@
 
 \chapter{Introduction}
 
-The user's attention, interest  and involvement in a task can be called as user engagement (UE), or engagement. It is a broad concept with multiple definitions \cite{o2008user} depending on the specific context or scenario. It can be divided into three main categories: cognitive engagement, behavioural engagement, and affective engagement. Cognitive engagement is stimulated by intellectual challenges or interests, it is the cognitive load/mental effort required to complete a particular task. The behavioural engagement develops through interactions. For instance, users may become more engaged when the robot communicates in a polite and encouraging manner \cite{o2016theoretical}. Affective engagement is associated with user's emotions and motivations, leading to a deeper emotional investment in the interaction \cite{o2008user}.  
+The user's attention, interest  and involvement in a task can be called user engagement (UE), or engagement. It is a broad concept with multiple definitions \cite{o2008user} depending on the specific context or scenario. It can be divided into three main categories: cognitive engagement, behavioural engagement, and affective engagement. Cognitive engagement is stimulated by intellectual challenges or interests; it is the cognitive load/mental effort required to complete a particular task. Behavioural engagement develops through interactions. For instance, users may become more engaged when the robot communicates in a polite and encouraging manner \cite{o2016theoretical}. Affective engagement is associated with the user's emotions and motivations, leading to a deeper emotional investment in the interaction \cite{o2008user}.  
 
 Engagement estimation refers to the process of assessing the extent to which an individual is engaged in a task or interaction. It plays an important role in Social Human Robot Interaction (HRI), where both verbal and non-verbal communication contribute to effective interaction between humans and robots \cite{mataric2016socially}. The ability to estimate user engagement during an interaction can enable robotic systems to adapt their behaviour and interaction strategies according to the user's engagement state. Engagement estimation has applications in various domains, including teaching assistance \cite{de2020effects}, physical rehabilitation \cite{tsiakas2018task}, therapeutic interventions for children with Autism Spectrum Disorder (ASD) \cite{hadfield2019deep}, and elderly care \cite{zhang2022engagement}. Beyond HRI, engagement estimation is also relevant to online learning environments, where it can be used to assess students' engagement during learning activities \cite{alarefah2025transformer,mandia2025transformer}.
 
@@ -12,7 +12,7 @@ Engagement estimation refers to the process of assessing the extent to which an 
 
 
 
-Previous work for engagement estimation, has employed multiple approaches, including dynamic Bayesian networks, traditional machine learning techniques, and deep learning models. Recent studies indicate that transformer-based methods have achieved improved performance in this domain \cite{mandia2025transformer}.
+Previous work on engagement estimation has employed multiple approaches, including dynamic Bayesian networks, traditional machine learning techniques, and deep learning models. Recent studies indicate that transformer-based methods have achieved improved performance in this domain \cite{mandia2025transformer}.
 
 The introduction of the Transformer architecture marked a significant advancement in representation learning through its attention mechanism, which enables the modelling of long-range dependencies and relationships within input sequences \cite{vaswani2017attention}. Following their success in Natural Language Processing (NLP), transformer architectures have been extended to various domains, including computer vision, speech processing, and multimodal learning \cite{jamil2023comprehensive}. The introduction of the Vision Transformer (ViT) in 2020 demonstrated the applicability of transformer architectures to image processing, achieving competitive performance compared to Convolutional Neural Networks (CNNs) while relying less on convolution-specific inductive biases \cite{jamil2023comprehensive}. In the context of engagement estimation, vision transformers offer the potential to automatically extract spatial feature representations associated with engagement-related visual cues, reducing the reliance on manually engineered features.
 
@@ -21,7 +21,7 @@ Engagement is a dynamic state that may vary throughout an interaction, and indiv
 Fine-tuning refers to the process of adapting a pre-trained network to a specific task. In this project, Vision Transformer (ViT) and Video Transformer (VT) architectures are considered for fine-tuning in the context of engagement estimation. Fine-tuning is beneficial not only for improving classification accuracy but
 also for improving task-specific feature extraction \cite{mai2024fine}. By updating the model
 weights using engagement-labelled data, the model could become more sensitive
-to patterns relevant to engagement. Fine-tuning of transformer-based models can be performed using several strategies, including adaptation of the final classification layer, full fine-tuning, Parameter-Efficient Fine-Tuning (PEFT). Given the computational requirements of transformer architectures and the limited availability of annotated engagement datasets, PEFT provides an alternative to full fine-tuning by restricting training to a relatively small number of parameters.
+to patterns relevant to engagement. Fine-tuning of transformer-based models can be performed using several strategies, including adaptation of the final classification layer, full fine-tuning, and Parameter-Efficient Fine-Tuning (PEFT). Given the computational requirements of transformer architectures and the limited availability of annotated engagement datasets, PEFT provides an alternative to full fine-tuning by restricting training to a relatively small number of parameters.
 
 
 \section{Overview of the Project}
@@ -37,7 +37,7 @@ The collection of engagement recognition datasets involves several
 challenges, as these datasets often contain sensitive personal 
 information, such as facial images and video recordings of 
 individuals. The data collection must comply with privacy 
-regulations and ethical requirements. Collecting these datasets are time-consuming and expensive in nature.
+regulations and ethical requirements. Collecting these datasets is time-consuming and expensive in nature.
 
 
 \textbf{Adaptation of pretrained transformers:}
@@ -68,7 +68,7 @@ The remainder of this thesis is organised as follows:
 
 \textbf{Chapter 7 - Vision Transformer Results and Discussion} presents and discusses the experimental results of the vision transformers, comparing the effectiveness of adaptation strategies and cross-dataset generalisation performance.
 
-\textbf{Chapter 8 - Video Transformers Results and Discussion} presents and discusses the experimental results of the video transformers, examining the effectiveness of LoRA fine-tuning and and cross-dataset generalisation performance.
+\textbf{Chapter 8 - Video Transformers Results and Discussion} presents and discusses the experimental results of the video transformers, examining the effectiveness of LoRA fine-tuning and cross-dataset generalisation performance.
 
 Finally, \textbf{Chapter 9 - Conclusions} summarises the key findings of this thesis, discusses the limitations of the conducted experiments, and outlines potential directions for future research.
 
@@ -116,7 +116,7 @@ Finally, \textbf{Chapter 9 - Conclusions} summarises the key findings of this th
 %     \section{Thesis Outline}
 %     This section outlines the structure of this thesis
 
-%     \textbf{Chapter 2 - State of the Art}: presents the current state of the art of engagment estimation models, background of the selected models, and details of the available datasets and limitations of the state of the art 
+%     \textbf{Chapter 2 - State of the Art}: presents the current state of the art of engagement estimation models, background of the selected models, and details of the available datasets and limitations of the state of the art 
 
 %     \textbf{Chapter 3 - Problem Statement}: Defines the research problem addressed in this thesis and outlines 
 % the objectives and scope of the proposed work.
@@ -127,9 +127,9 @@ Finally, \textbf{Chapter 9 - Conclusions} summarises the key findings of this th
 % configurations.
 
 
-%     \textbf{Chapter 5 - Evaluation and Results:} presents the evalauation metrics,the experimental results obtained from the baseline models and parameter-efficient fine-tuning approaches.
+%     \textbf{Chapter 5 - Evaluation and Results:} presents the evaluation metrics,the experimental results obtained from the baseline models and parameter-efficient fine-tuning approaches.
 
-%     \textbf{Chapter 6 -  Discussion:} presents the comparision results of the models
+%     \textbf{Chapter 6 -  Discussion:} presents the comparison results of the models
     
 %     \textbf{Chapter 7 - Conclusions:} presents the contributions, findings and future work
 
@@ -138,7 +138,7 @@ Finally, \textbf{Chapter 9 - Conclusions} summarises the key findings of this th
 % \section{USE LATER REMOVE BEFORE SENDING}
 % \textbf{from swin paper:}
 
-%     the Transformer is notable for its use of attention to model long-range dependencies in the data. Its tremendous success in the language domain has led researchers to investigate its adaptation to computer vision, where it has recently demonstrated promising results on certain tasks, specifically image classification [19] and joint vision-language modeling [43]
+%     the Transformer is notable for its use of attention to model long-range dependencies in the data. Its tremendous success in the language domain has led researchers to investigate its adaptation to computer vision, where it has recently demonstrated promising results on certain tasks, specifically image classification [19] and joint vision-language modelling [43]
 
 %     We observe that significant challenges in transferring its high performance in the language domain to the visual domain can be explained by differences between the two modalities. One of these differences involves scale. Unlike the word tokens that serve as the basic elements of processing in language Transformers, visual elements can vary substantially in scale, a problem that receives attention in tasks such as object detection [38, 49, 50]. In existing Transformer-based models [58, 19], tokens are all of a fixed scale, a property unsuitable for these vision applications. Another difference is the much higher resolution of pixels in images compared to words in passages of text.
 
