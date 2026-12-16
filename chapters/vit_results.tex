@@ -85,7 +85,7 @@
     % \textbf{REMOVE THIS}
     % Despite these improvements, incorporating additional datasets does not consistently improve performance across all test datasets. This indicates a potential trade-off between dataset-specific classification performance and cross-dataset generalisation when using frozen pretrained representations.
 
-    \begin{table}[H]
+    \begin{table}[!htbp]
     \centering
     \caption{Classification performance of frozen vision transformers
     with a fully connected classification head across individual test
@@ -606,7 +606,7 @@ Table~\ref{tab:vit_mlp_pooled_balanced_accuracy} presents the pooled balanced ac
     On the DAiSEE test set, Shuffle achieves the highest balanced accuracy of 0.57 in Configuration 1, whereas Swin achieves the highest scores of 0.63 and 0.61 in Configurations 2 and 3, respectively. The inclusion of DAiSEE in training improves balanced accuracy for Swin, SwinV2, and XCiT, while Shuffle's performance remains unchanged. XCiT demonstrates improved classification performance on DAiSEE and SEMPI as additional datasets are introduced into the training set, while its balanced accuracy on EngageNet decreases slightly from 0.65 to 0.63 between Configurations 1 and 3.
 
     
-    \begin{table}[H]
+    \begin{table}[!htbp]
     \centering
     \caption{Classification performance of LoRA fine-tuned vision
     transformers with a fully connected (FC) classification head
@@ -815,7 +815,7 @@ Table~\ref{tab:vit_mlp_pooled_balanced_accuracy} presents the pooled balanced ac
 
     Overall, the results indicate that model performance varies across the individual test datasets and training configurations. Swin demonstrates strong performance on EngageNet and DAiSEE, particularly when trained on additional datasets, while XCiT and SwinV2 perform competitively on SEMPI. Shuffle also maintains relatively stable performance on DAiSEE across configurations. 
 
-    \begin{table}[!ht]
+    \begin{table}[!htbp]
     \centering
     \caption{Classification performance of LoRA fine-tuned vision
     transformers with an MLP classification head across individual
@@ -1015,7 +1015,7 @@ Interestingly, SwinV2 exhibits a different trend. Although its performance decre
 
 
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \caption{Classification performance of adapter fine-tuned vision
     transformers with a fully connected (FC) classification head
@@ -1215,7 +1215,7 @@ Overall, Swin and SwinV2 demonstrate the strongest pooled performance among the 
 
 
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \caption{Classification performance of adapter fine-tuned vision
     transformers with an MLP classification head across individual
@@ -1521,7 +1521,7 @@ parameter-efficient fine-tuned models under training Configuration 1. This compa
     }
 \end{table*}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
         \centering
         \includegraphics[width=0.9\textwidth]{images/peft_impact_configuration_vit.pdf}
         \caption{Change in pooled balanced accuracy for ViTs following
@@ -1645,7 +1645,7 @@ parameter-efficient fine-tuning methods across different transformer
 architectures and training configurations.
 
 
-\begin{table}[!ht]
+\begin{table}[!htbp]
     \centering
     \caption{Comparison of pooled balanced accuracy between LoRA
     and adapter fine-tuned vision transformers with an MLP
@@ -1743,7 +1743,7 @@ by the composition of the training data.
 
 
 
-\begin{table}[!ht]
+\begin{table}[!htbp]
     \centering
     \caption{Comparison of pooled balanced accuracy between LoRA
     and adapter fine-tuned vision transformers with a fully
@@ -1876,7 +1876,7 @@ This section evaluates the generalisation capabilities of the selected vision tr
 \subsection{Single-Dataset Training and Cross-Dataset Generalisation}
 Configuration 1 evaluates the generalisation capabilities of models trained exclusively on EngageNet and tested on EngageNet, DAiSEE and SEMPI.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
         \centering
         \includegraphics[width=1\textwidth]{images/vit_architecture_horizontal_bars.pdf}
         \caption{Architecture-wise cross-dataset generalisation performance of models trained on EngageNet (Configuration 1).}
@@ -1916,7 +1916,7 @@ configurations, changes in its balanced accuracy provide a direct
 measure of the effect of additional source-domain training data 
 on cross-dataset generalisation.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
         \centering
         \includegraphics[width=0.8\textwidth]{images/1Figure_dumbbell_shuffle.pdf}
         \caption{Effect of training dataset diversity on the 
@@ -1937,7 +1937,7 @@ under increased training dataset diversity.
 
 % Figure~\ref{fig:shuffle_dumbel} shows the changes in the perfromance of SEMPI dataset after the DAiSEE dataset is added to the training set. The baseline models performance increases slightly but execpt the LoRA finetuned model with MLP claffication head, rest of the SEMPI test set performance detoriate. The diffiernce annotation instead of helping the model to generalise could have confused it too. Only the LORA with mllp and baseline model with MLP performace increase by 2 points. For shuffle MLP head is better generalisation and in PEFT LoRA helps.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
         \centering
         \includegraphics[width=0.8\textwidth]{images/1Figure_dumbbell_swin.pdf}
         \caption{Effect of training dataset diversity on the 
@@ -1959,7 +1959,7 @@ diversification in Swin.
 
 % Figure~\ref{fig:swin_dumbel} shows the performance of SEMPI dataset, in Swin models, here the PEFT models imporves in performance and another thing to notice is the fully connected classification head generalises better than than MLP claffication head.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
         \centering
         \includegraphics[width=0.8\textwidth]{images/1Figure_dumbbell_swinv2.pdf}
         \caption{Effect of training dataset diversity on the 
@@ -1981,7 +1981,7 @@ single-domain transferability.
 
 % Figure~\ref{fig:swinv2_dumbel} shows the Swinv2 results of SEMPi dataset on the models trainined on EngageNet and DAiSEE. SwinV2 has mixed results in terms of generalisation when DAiSEE dataset is introduced. only Baslie and LOra model with MLP head has improvement in performance, wheras the rest reduce in performance on SEMPI test set.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
         \centering
         \includegraphics[width=0.8\textwidth]{images/1Figure_dumbbell_xcit.pdf}
         \caption{Effect of training dataset diversity on the 
@@ -2019,7 +2019,7 @@ training. The analysis therefore focuses on improvements
 on the newly introduced domain and performance retention on 
 the previously seen domains.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.8\textwidth]
     {images/performance_changes_baseline.pdf}
@@ -2043,7 +2043,7 @@ In contrast, XCiT with an FC head improves on EngageNet and
 DAiSEE while maintaining its performance on SEMPI, demonstrating 
 greater performance retention under multi-domain training.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.8\textwidth]
     {images/performance_changes_lora.pdf}
@@ -2068,7 +2068,7 @@ decreases by 10.5 pp. These results indicate that the MLP
 classification head is more effective in accommodating 
 multiple training domains under LoRA-based adaptation.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.8\textwidth]
     {images/performance_changes_adapter.pdf}
