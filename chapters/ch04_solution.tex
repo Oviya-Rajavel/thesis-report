@@ -24,6 +24,10 @@
 \chapter{Video Transformers Results and Discussion}
 
 \section{Baseline Results}
+
+% Section introduction drafted with Claude Code; to be reviewed by the author.
+This section presents the baseline results of the video transformers with frozen pretrained backbones. The results are first presented for a fully connected classification head and then for an MLP classification head, followed by a comparative discussion of both classification heads. Since MViTv2 achieved its best validation performance with the FC classification head, only Video Swin and ViViT are evaluated with an MLP classification head. For each classification head, the results are reported on the pooled test sets and on each individual test dataset.
+
         
 \subsection{Baseline Results for VT with a Fully-Connected layer for Classification
 Head}
@@ -405,6 +409,10 @@ Overall, the results suggest that the optimal classification head depends on the
 
 
 \section{LoRA Adaptation Results}
+
+% Section introduction drafted with Claude Code; to be reviewed by the author.
+This section presents the results of the video transformers fine-tuned using LoRA. As in the baseline experiments, the results are presented for a fully connected classification head and for an MLP classification head, and MViTv2 is evaluated only with the FC classification head. For each classification head, the results are reported on the pooled test sets and on each individual test dataset.
+
 
 
 \subsection{LoRA Fine-tuning Results for VT with a Fully-Connected Classification Head}
@@ -823,6 +831,10 @@ Overall, the results indicate that Video Swin achieves stronger performance on t
 
 
 \section{Comparison of Video Transformer Models}
+
+% Section introduction drafted with Claude Code; to be reviewed by the author.
+This section discusses the experimental results presented for video transformers, focusing on the performance of LoRA fine-tuning against the baseline models with the corresponding classification head. Pooled balanced accuracy is used as the evaluation metric for this comparison.
+
 
 \subsection{Comparison of Baseline and Parameter-Efficient Fine-Tuning}
 
