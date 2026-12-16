@@ -457,8 +457,6 @@ An interesting observation is the effect of adding training datasets. The inclus
 
 Across the individual test datasets, a more detailed comparison of the classification performance is provided in Table~\ref{tab:video_lora_fc_classification_performance}.
 
-on EngageNet dataset MviTV2 performs better in Configuration 1 and 2 wheas in Configuration 3 Video Swin has the better performance. whereas in DAiSEE dataset ViViT performs better in Configuration 1 and 2 whereas in Configuration 3 MViTV2 performance better. For SEMPI ViViT has better performance in Configuration in 1 and 2 , whereas in 3 Video Swin performs better by one point.
-
 For the EngageNet test set, MViTv2 achieves the highest balanced accuracy in Configurations 1 and 2, with scores of 0.75 and 0.74, respectively. In Configuration 3, however, Video Swin achieves the best performance with 0.78. This indicates that Video Swin benefits from the inclusion of all three datasets during training.
 
 For the DAiSEE test set, the results vary across configurations. In Configuration 1, Video Swin and ViViT achieve comparable balanced accuracy (0.60). In Configuration 2, ViViT performs best with 0.62, while in Configuration 3, MViTv2 achieves the highest score of 0.60. Notably, ViViT shows a considerable improvement when DAiSEE is included in the training data in Configuration 2.
@@ -892,7 +890,7 @@ and tested on EngageNet, DAiSEE and SEMPI.
         \label{fig:vt_single_generalisation}
 \end{figure}
 
-As illustrated in Figure 1, all VT architectures consistently achieve higher balanced accuracy on DAiSEE than on SEMPI when evaluated under cross-dataset conditions. This trend is observed across all available classification heads and fine-tuning strategies. 
+As illustrated in Figure~\ref{fig:vt_single_generalisation}, all VT architectures consistently achieve higher balanced accuracy on DAiSEE than on SEMPI when evaluated under cross-dataset conditions. This trend is observed across all available classification heads and fine-tuning strategies. 
 
 An interesting observation is that all VT architectures consistently achieve higher balanced accuracy on DAiSEE than on SEMPI, despite the differences in the type of engagement represented by these datasets. While EngageNet and SEMPI primarily focus on behavioural engagement, DAiSEE captures affective engagement. Therefore, the higher performance on DAiSEE is particularly noteworthy, as it suggests that similarities in the engagement category alone may not necessarily determine cross-dataset generalisation.
 
